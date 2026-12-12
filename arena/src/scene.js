@@ -4,13 +4,28 @@ import {actor,ball,preload} from './actors.js'
 import {scenery} from './stage.js'
 import {Fight} from './fight.js'
 const orbColors=['#56ff95','#ffe734','#35edff']
+const spectre=new T.MeshBasicMaterial({color:'#ffca55',transparent:true,opacity:.35,depthWrite:false})
 const dode=new T.DodecahedronGeometry(1),oct=new T.OctahedronGeometry(.31)
-function makeShot(parent,b){
+function makeShot(parent,b,actors){
  const g=group(parent),kind=b.kind,c=b.owner?.def.color||'#ffa125',bright='!'+c
  if(typeof kind==='number'){
   const col=orbColors[kind];add(g,oct,col);ring(g,'!'+col,0,0,0,.39,.021).rotation.y=.4
   if(kind===0){box(g,'!#ffffff',0,0,.26,.25,.067,.04);box(g,'!#ffffff',0,0,.26,.067,.25,.04)}
   glow(g,col,0,0,0,1.5)
+ }else if(kind==='peach'){
+  for(const j of [-1,1]){
+   oval(g,'#fc7786',j*.116,0,0,.238,.29,.26).rotation.z=-j*.25
+   oval(g,'#7ad54d',j*.15,.286,.04,.207,.061,.082).rotation.z=j*.51
+  }
+  oval(g,'!#ffdbb1',-.16,.083,.25,.061)
+  glow(g,'#ff934c',0,0,0,1.24)
+ }else if(kind==='echo'){
+  const ghost=actors[b.owner.i].root.children[0].clone()
+  ghost.position.set(0,-.9,0)
+  ghost.traverse(o=>{if(o.isMesh)o.material=spectre})
+  g.add(ghost)
+  ring(g,'!#ffcd54',0,-.88,0,.58,.023,true)
+  glow(g,'#ffca39',0,0,0,2.36,.52)
  }else if(kind==='rock'){
   add(g,dode,'#8c4d51').scale.set(1.55,1.29,1.21)
   for(let z of [-1,1])rod(g,'#edb669',[0,1,0],[.47*z,1.76,0],.1)
@@ -105,11 +120,16 @@ export class StageView{
   const live=new Set([...f.pulses,...f.drops])
   for(const [b,g] of this.shots)if(!live.has(b)){this.shots.delete(b);this.free(g)}
   for(const b of live){
-   if(!this.shots.has(b))this.shots.set(b,makeShot(this.world,b))
+   if(!this.shots.has(b))this.shots.set(b,makeShot(this.world,b,this.actors))
    const g=this.shots.get(b);g.position.set(b.x,b.y,.36)
    if(['mega','court','ball','flower'].includes(b.kind))g.rotation.z=-t*(Math.sign(b.vx)||1)*7
    else if(['vortex','petals','cyclone'].includes(b.kind))g.rotation.y=t*5
    else if(!b.owner){g.rotation.y=t*3;g.position.y+=sin(t*4)*.096}
+   if(b.kind==='echo'){
+    const a=clamp(1-b.delay/.25,0,1)
+    g.scale.setScalar(.14+.86*a)
+    g.rotation.y=b.delay>0?.45:0
+   }
    if(b.life<.16)g.scale.setScalar(Math.max(.05,b.life/.16))
   }
   this.web.render(this.world,cam)
@@ -142,7 +162,8 @@ export class StageView{
    const yy=Math.max(fs*1.7,y)
    c.fillStyle=col;c.beginPath();c.moveTo(x,yy);c.lineTo(x-6,yy-7);c.lineTo(x+6,yy-7);c.fill()
    label(p.i+1+'P',x,yy-10,fs,col)
-   if(p.slow||p.mark||p.idle>1.5&&p.c===1)label(p.mark?'紫印':p.slow?'减速':'休息 +2',x,yy-12-fs,fs*.8,'#fff')
+   if(p.hair)label('毫毛',x,yy-12-fs,fs*.8,'#ffdb66')
+   else if(p.slow||p.mark||p.idle>1.5&&p.c===1)label(p.mark?'紫印':p.slow?'减速':'休息 +2',x,yy-12-fs,fs*.8,'#fff')
    if(p.charge>0||p.guard){const v=p.guard?p.shield/100:p.charge;line(x-u*.53,yy+3,x-u*.53+u*1.06*v,yy+3,4,p.guard?'#33edff':'#ffcc08')}
   }
   for(const e of this.fx){
@@ -154,8 +175,12 @@ export class StageView{
     let r=u*clamp(e.r||1.3,.85,2.6)*(.57+.43*s)
     c.shadowColor=col;c.shadowBlur=u*.21
     if(e.k===6){
-     r=u*(e.c===2?5.35:e.c===0?4.25:2.35)*s
+     r=u*((e.c===2||e.c===5)?5.35:e.c===0?4.25:2.35)*s
      circle(x,y,r,col,u*.105,.56);circle(x,y,r*.94,'#fff',u*.046,.59)
+     if(e.c===5){
+      label('齐天',x,y-u*(.03+1.4*s),fs*2.3,'#fff2bc')
+      for(let i=0;i<20;i++)circle(x+r*sin(i*.314),y+.42*r*cos(i*.314),u*(.24+i%3*.084),'#ffdf77',u*.044,.68)
+     }
      if(e.c===2){
       for(let i=-5;i<=5;i++){
        c.beginPath();c.moveTo(x,y+.88*u);c.bezierCurveTo(x-i*12,y-3*u*s,x+i*r*.79/5,y-4*u*s,x+i*r*.71/5,y-.36*u*s)
@@ -163,6 +188,8 @@ export class StageView{
        for(let j=0;j<7;j++)circle(x+i*r*.71/5+sin(j)*.11*u,y-(.4+j*.28)*u*s,u*.072,'#ffddcd')
       }
      }
+    }else if(e.c===5&&(e.k===3||e.k===4)){
+     for(let j=0;j<11;j++)circle(x+sin(j*3.55)*u*(.5+s*.71)-dir*s*u*.5,y+u*(.63+.35*s+cos(j*1.51)*.14),u*(.13+j%4*.06),j%2?'#ffcb58':'#fff3ce',0,.64)
     }else if(e.k===5||e.k===1&&[1,2].includes(e.c)){
      circle(x,y+.59*u,r,col,u*.112,.29);circle(x,y+.53*u,r*.89,'white',u*.041,.3)
     }else if(e.k!==2){

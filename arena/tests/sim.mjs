@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import {Fight} from '../src/fight.js'
 const cfg={slots:[{char:0},{char:1}],lives:3,stage:0,time:100,items:true,hazards:true,seed:88}
 const run=(f,n,a,b)=>{for(let i=0;i<n;i++)f.update([a,b])}
-for(let c=0;c<5;c++){
+for(let c=0;c<6;c++){
  for(let k=0;k<7;k++){
   const f=new Fight({...cfg,slots:[{char:c},{char:1}]}),[p,q]=f.players
   p.x=-.5;q.x=.5;p.energy=100
@@ -20,7 +20,7 @@ f=new Fight(cfg);f.players[1].x=-2.25;run(f,8,{light:1},{guard:1})
 assert.equal(f.players[1].damage,0)
 f=new Fight(cfg);f.players[0].x=11;run(f,2);assert.equal(f.players[0].lives,2)
 for(let stage=0;stage<3;stage++)for(let count=2;count<=4;count++){
- f=new Fight({...cfg,stage,slots:Array.from({length:count},(_,i)=>({cpu:true,char:(stage+i)%5})),teams:count===4})
+ f=new Fight({...cfg,stage,slots:Array.from({length:count},(_,i)=>({cpu:true,char:(stage+i)%6})),teams:count===4})
  for(let n=0;n<9400&&!f.done;n++)f.update()
  assert(f.done)
  console.log(stage,count,f.winner,f.players.map(x=>[x.ko,Math.round(x.total)]))
@@ -62,3 +62,15 @@ for(let kind=0;kind<3;kind++){
  if(kind===2)assert.equal(f.pulses[0].kind,'court')
 }
 console.log('Passive effects, item pickups, hazards passed')
+{
+ const [f,p,q]=pair(5)
+ p.state='dodge';p.inv=.22;p.t=.03
+ f.hit(p,q,{k:0,dmg:6,power:5,angle:.4},1)
+ assert.equal(p.hair,1);assert.equal(p.damage,0)
+ f.begin(p,5);p.t=.14;f.active(p)
+ assert.equal(f.pulses.length,2)
+ assert.equal(p.hair,0)
+ assert(f.pulses.every(b=>b.kind==='echo'))
+ assert.equal(f.pulses[1].delay,.5)
+ console.log('Wukong dodge reward and extra echo passed')
+}

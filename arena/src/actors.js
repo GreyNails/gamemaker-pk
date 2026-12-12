@@ -1,4 +1,4 @@
-import {T,group,box,oval,rod,cyl,ring,glow,add,pi,tau,sin,cos,mat,soft} from './art.js'
+import {T,arc,group,box,oval,rod,cyl,ring,glow,add,pi,tau,sin,cos,mat,soft} from './art.js'
 import {asset,roster,colors,clamp} from './data.js'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {clone} from 'three/addons/utils/SkeletonUtils.js'
@@ -23,15 +23,50 @@ function fan(p,rose){
  oval(a,gold,0,0,0,.034)
  return a
 }
-// Two original pivot rigs. Their axes and rest positions match the imported skeletons.
+// Three original pivot rigs. Their axes and rest positions match the imported skeletons.
 function custom(c){
- const owl=c===4,ink='#141630',gold='#ffb443',main=owl?'#08747e':'#ef4909',light=owl?'!#5dffef':'!#ffed79',white='#fff5d5',edge=owl?'#40dccc':'#fea415'
+ const owl=c===4,monkey=c===5,ink='#141630',gold='#ffb443',main=owl?'#08747e':monkey?'#af2026':'#ef4909',light=owl?'!#5dffef':'!#ffed79',white='#fff5d5',edge=owl?'#40dccc':'#fea415'
  function part(p,name,...pos){const a=group(p,...pos);a.name=name;a.joint=true;return a}
  const root=new T.Group(),hip=part(root,'Hips',0,.87,0),back=part(hip,'Spine',0,.04,0),chest=part(back,'Spine2',0,.31,0),head=part(chest,'Head',0,.265,0)
  oval(hip,ink,0,.035,0,.212,.15,.165);cyl(back,main,0,.19,0,.238,.17,.37,9);cyl(back,gold,0,.047,0,.199,.199,.053,12)
  oval(chest,main,0,.01,0,.261,.179,.18)
  cyl(chest,ink,0,.153,0,.102,.096,.145)
- if(owl){
+ if(monkey){
+  const fur='#943410',skin='#ffb66f',red='#c81a25',peach='#ff8666'
+  oval(head,fur,0,.047,0,.256,.259,.219)
+  for(let s of [-1,1]){
+   oval(head,fur,s*.254,.048,.008,.102,.121,.071)
+   oval(head,skin,s*.269,.054,.05,.067,.081,.047)
+   oval(head,peach,s*.27,.051,.075,.041,.052,.028)
+   for(let j=0;j<3;j++){
+    const a=.09-j*.07
+    rod(head,j===1?'#ce5417':fur,[s*.156,a,.063],[s*(.32-j*.024),a-.092,.061],.077,.001)
+   }
+   oval(head,skin,s*.09,.071,.14,.131,.149,.096)
+   oval(head,white,s*.087,.054,.205,.079,.088,.049)
+   oval(head,ink,s*.079,.056,.222,.061,.079,.053)
+   oval(head,'#f19d1c',s*.074,.054,.259,.042,.054,.021)
+   oval(head,ink,s*.074,.058,.267,.033,.049,.018)
+   oval(head,'!#ffffff',s*.064,.082,.283,.014)
+   oval(head,'#411720',s*.106,.135,.237,.108,.024,.023).rotation.z=s*.329
+   rod(head,fur,[s*.057,.212,-.017],[s*.16,.354,-.13],.113,.007)
+   arc(head,gold,[[s*.18,.16,.148],[s*.1,.216,.196],[s*.028,.195,.222],[s*.036,.156,.224],[s*.081,.183,.202]],.016)
+   oval(chest,gold,s*.224,.102,0,.14,.069,.175).rotation.z=-s*.29
+   rod(chest,red,[s*.118,.136,-.109],[s*.17,.024,-.52],.063,.021)
+   rod(chest,gold,[s*.16,.065,.16],[s*.1,-.169,.178],.021)
+  }
+  rod(head,fur,[0,.23,0],[.023,.405,-.198],.13,.008)
+  oval(head,skin,0,-.055,.172,.178,.107,.098)
+  oval(head,'#752820',0,-.011,.26,.038,.021,.016)
+  arc(head,'#7c2925',[[-.08,-.056,.253],[-.024,-.077,.27],[.049,-.073,.259],[.094,-.042,.251]],.007)
+  ring(head,gold,0,.183,.002,.229,.024,true).scale.y=.905
+  cyl(chest,red,0,.15,0,.185,.196,.095)
+  oval(chest,gold,0,-.059,.194,.083,.084,.026)
+  ring(chest,red,0,-.059,.212,.052,.011)
+  const tail=part(hip,'Tail',0,.038,-.109)
+  arc(tail,fur,[[0,0,0],[.082,-.143,-.196],[.132,-.088,-.48],[.119,.22,-.576],[.076,.32,-.55],[0,.277,-.451]],.041)
+  oval(tail,gold,0,.277,-.451,.052)
+ }else if(owl){
   oval(head,ink,0,.067,0,.274,.259,.235)
   for(let s of [-1,1]){
    oval(head,white,.108*s,.067,.128,.146,.165,.125)
@@ -128,7 +163,7 @@ function cloth(mesh,uniform,colliders){
 }
 export async function actor(scene,c,i){
  const def=roster[c],root=group(scene),pivot=group(root),obj=c<3?clone((await models[c]).scene):custom(c)
- const scale=def.h/[1.82,1.4,1.68,1.82,1.88][c]
+ const scale=def.h/[1.82,1.4,1.68,1.82,1.88,1.88][c]
  pivot.scale.setScalar(scale);pivot.add(obj)
  const inverse=new T.Matrix4(),capsules=Array.from({length:6},()=>new T.Vector3()),bones={},gravity={value:new T.Vector4()},q=new T.Quaternion(),e=new T.Euler(),base=new T.Quaternion()
  obj.traverse(o=>{
@@ -180,6 +215,14 @@ export async function actor(scene,c,i){
   let lower=(star?.042:lin?.043:.121)*crouch+(run&&!lin?.042*Math.abs(walk):0)
   pivot.position.y=.008+.007*breathe-lower
   gravity.value.set(time,drag*.045,.028+lift*.008,pivot.position.y/scale)
+  if(c===5){
+   const roll=k===3?tau*clamp(p.t/.416,0,1):0
+   pivot.rotation.order='YXZ';pivot.rotation.x=roll
+   pivot.position.y+=def.h*.51*(1-cos(roll))+.148*Math.abs(sin(roll))
+   pivot.position.x=-.5*def.h*sin(roll)*sin(yaw)
+   pivot.position.z=-.5*def.h*sin(roll)*cos(yaw)
+   rotate('Tail',drag*21+sin(time*4)*11,16*breathe,11*walk)
+  }
   const goal=clamp(-p.vx*p.dir*.134,-1.32,1.32)
   speed+=(goal-drag)*132*dt;speed*=Math.exp(-dt*14);drag+=speed*dt
   lift+=(clamp(p.vy*.13,-1.6,1.6)-lift)*(1-Math.exp(-dt*10))
@@ -213,6 +256,12 @@ export async function actor(scene,c,i){
      if(k===5)pose=[31,22,14]
      if(k===6)pose=l?[-36,27,21]:[-64,14,14]
     }
+    if(c===5){
+     if(k===1)pose=l?[18,-27,15]:[14,64,71]
+     if(k===3)pose=[42,39,69]
+     if(k===4)pose=[-23,18,23]
+     if(k===5)pose=l?[39,-25,15]:[33,57,52]
+    }
     if(c===3){
      if(k===1||k===4)pose=l?[35,-14,15]:[-58+85*clamp((p.t-.12)/.19,0,1),50,17]
      if(k===2)pose=[-35,52,14]
@@ -228,6 +277,7 @@ export async function actor(scene,c,i){
    let thigh=leg*(star?23:lin?12:34)-crouch*32,knee=run?Math.max(0,-side*cos(p.run*2.88))*41:air?l?31:19:7
    if(lin){thigh*=.62;knee*=.3}
    knee+=crouch*(lin?29:53)
+   if(c===5&&k===3){thigh-=42*punch;knee+=76*punch}
    rotate(n+'UpLeg',thigh,side*8,side*(lin?1:star?3:7))
    rotate(n+'Leg',knee);rotate(n+'Foot',-(thigh+knee)*.69)
    rotate(n+'Sleeve',clamp(-drag*8+curl*.24,-15,19),0,side*lowerArm*.76)

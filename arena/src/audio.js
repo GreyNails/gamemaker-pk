@@ -42,10 +42,11 @@ export class Sound{
   }
  }
  fx({type,c=0,k=0,by,dmg}){
-  const n=(...a)=>this.note(...a),tone=[154,372,740,130,392][by??c],a=['sawtooth','sine','sine','triangle','triangle'][by??c]
+  const n=(...a)=>this.note(...a),tone=[154,372,740,130,392,525][by??c],a=['sawtooth','sine','sine','triangle','triangle','sine'][by??c]
   if(type==='cast'){
    const f=tone*[1.5,.81,1,1.27,1.85,.66,.52][k]
    n(f,f*(c===1||k===4?2.35:.59),k===6?.56:.21,c===0?.067:.149,a)
+   if(c===5){n(f*2,f*2,.16,.08,'triangle',.061);n(f*3,f*3,.12,.05,'sine',.085)}
    if(c===2||c===4)n(f*1.5,f*1.5,.39,.095,'sine',.06)
    if(c===3||c===1)n(185,58,.123,.21,'sine',.109)
    n(3200,k===4?5700:560,.235,.13,'noise')

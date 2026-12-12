@@ -10,7 +10,7 @@ export class Fight{
   this.players=cfg.slots.map((slot,i)=>{
    const c=slot.char,def=roster[c],x=[-3.3,3.3,-5.4,5.4][i]
    return {i,c,def,team:cfg.teams?i%2:i,slot,x,y:0,dir:-sign(x),vx:0,vy:0,ground:0,damage:0,energy:0,lives:cfg.lives,ko:0,falls:0,total:0,jumps:2,airSkill:true,
-    state:'idle',t:0,lock:0,move:null,last:{},buffer:{},stun:0,inv:0,out:0,slow:0,cd:0,icd:0,shield:100,guardTime:0,special:0,combo:0,chain:0,hitBy:null,hitAt:-100,idle:0,mark:0,markBy:-1,charge:0,run:0,ai:0,aiHeld:{},dodge:0,drop:0,aim:0,coyote:.1,buff:0,rest:0,guard:false}
+    state:'idle',t:0,lock:0,move:null,last:{},buffer:{},stun:0,inv:0,out:0,slow:0,cd:0,icd:0,shield:100,guardTime:0,special:0,combo:0,chain:0,hitBy:null,hitAt:-100,hair:0,idle:0,mark:0,markBy:-1,charge:0,run:0,ai:0,aiHeld:{},dodge:0,drop:0,aim:0,coyote:.1,buff:0,rest:0,guard:false}
   })
  }
  fx(type,p,o={}){this.emit({type,i:p?.i,c:p?.c,x:p?.x||0,y:p?.y||0,dir:p?.dir||1,...o})}
@@ -65,6 +65,7 @@ export class Fight{
    if(c===1){if(a){p.vy=-18;m.wind=.035;m.duration=.64;m.active=.48}else m.dmg=16}
    if(c===2||c===4){m.trap=true;m.range=0}
    if(c===3)m.projectile=true
+   if(c===5){m.range=0;m.dmg=7;m.power=5.4}
   }
   if(kind===6){
    p.energy=0;p.inv=1.01
@@ -76,8 +77,8 @@ export class Fight{
   this.fx('start',p,{k:kind})
  }
  projectile(p,m,extra={}){
-  let kind=['fire','bubble','flower','ball','feather'][p.c],sp=specs[p.c]
-  const b={owner:p,k:m.k,kind,x:p.x+.68*p.dir,y:p.y+(p.c===0?.28:.92),vx:p.dir*sp[0],vy:p.c===3?4.9:0,life:1.65,dmg:m.dmg,power:m.power,angle:.53,r:.39,hits:new Set,...extra}
+  let kind=['fire','bubble','flower','ball','feather','peach'][p.c],sp=specs[p.c]
+  const b={owner:p,k:m.k,kind,x:p.x+.68*p.dir,y:p.y+(p.c===0?.28:.92),vx:p.dir*sp[0],vy:p.c===3?4.9:p.c===5?2.95:0,life:1.65,dmg:m.dmg,power:m.power,angle:.53,r:.39,hits:new Set,...extra}
   this.pulses.push(b)
  }
  active(p){
@@ -89,6 +90,10 @@ export class Fight{
    this.fx('cast',p,{k:m.k,r:m.range})
    if(m.projectile)this.projectile(p,m,m.k===5?{vy:-6,vx:p.dir*5.25,power:9}:{})
    if(m.trap)this.projectile(p,m,{x:p.x,y:p.y+.28,vx:0,vy:0,kind:c===4?'vortex':'petals',r:1.75,life:2.6})
+   if(m.k===5&&c===5){
+    for(let j=0;j<=p.hair;j++)this.projectile(p,m,{kind:'echo',x:p.x+p.dir*(1.15+j*.53),y:p.y+.91,vx:0,vy:0,r:.93,delay:.25+j*.25,life:.5+j*.25})
+    p.hair=0
+   }
    if(m.k===6){
     if(c===1){const q=this.nearest(p)||p;this.projectile(p,m,{x:q.x,y:q.y+5.8,vy:-14,vx:0,life:1.05,kind:'rock',r:1.52});m.range=2}
     if(c===3||c===4){for(const dir of [-1,1])this.projectile(p,m,{kind:c===3?'mega':'cyclone',vx:dir*11,vy:0,life:1.35,r:1.32,dmg:23,power:13});m.range=0}
@@ -103,7 +108,11 @@ export class Fight{
   }
  }
  hit(q,p,m,dir){
-  if(q.inv>0||q.out>0||q.lives<=0)return false
+  if(q.out>0||q.lives<=0)return false
+  if(q.inv>0){
+   if(q.c===5&&q.state==='dodge'&&!q.hair&&q.t<.242){q.hair=1;this.fx('tag',q,{word:'毫毛 +1'})}
+   return false
+  }
   const parry=q.move?.counter&&q.t<.225
   if((q.guard||parry)&&m.k!==6){
    if(q.guardTime<.107||parry){
@@ -216,7 +225,7 @@ export class Fight{
    p.lives--;p.falls++
    if(p.hitBy&&this.time-p.hitAt<8)p.hitBy.ko++
    this.fx('ko',p,{source:p.hitBy?.i})
-   p.idle=p.chain=p.combo=p.guardTime=p.cd=0;p.state='jump';p.buffer={};p.last={}
+   p.hair=p.idle=p.chain=p.combo=p.guardTime=p.cd=0;p.state='jump';p.buffer={};p.last={}
    p.out=1.28;p.damage=0;p.stun=p.lock=p.mark=p.charge=p.slow=p.buff=0;p.move=null;p.hitBy=null;p.energy*=.5;p.guard=false;this.freeze=.075
   }
  }
@@ -251,7 +260,9 @@ export class Fight{
   })
   this.pulses=this.pulses.filter(b=>{
    b.life-=dt;b.x+=b.vx*dt;b.y+=b.vy*dt
-   if(b.kind==='ball'||b.kind==='court'){b.vy-=dt*19;if(b.y<b.r){b.vy=b.kind==='court'?8:7.5;b.y=b.r}}
+   if(b.delay>0){b.delay-=dt;return true}
+   if(b.kind==='peach'&&b.y<b.r&&b.bounced)return false
+   if(b.kind==='ball'||b.kind==='court'||b.kind==='peach'){b.vy-=dt*19;if(b.y<b.r){if(b.kind==='peach'&&b.bounced)return false;b.bounced=true;b.vy=b.kind==='court'?8:7.5;b.y=b.r}}
    if(b.kind==='flower')b.y+=.027*Math.cos(this.time*11)
    for(const q of this.players){
     if(!q.lives||q.out||b.hits.has(q)||b.owner?.team===q.team)continue

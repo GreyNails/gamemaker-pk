@@ -133,3 +133,9 @@ table{width:100%;border-collapse:collapse;text-align:center}th{color:#aab0d0;fon
 #count.go{top:22%;font-size:3.74rem}
 .moves>div{grid-template-columns:1fr 1.11fr 1.05fr;grid-template-rows:1.66em 1.26em;height:3.74rem;align-content:center}.moves small{color:#afb8d0;grid-column:1/-1;font-size:.82em}.moves kbd{padding:.21em .13em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:620px){.moves>div{height:4em}}
+.roster{grid-template-columns:repeat(6,minmax(0,1fr));height:clamp(154px,min(35vh,20.9vw),512px)}
+.pic.p5 img{transform:scale(1.12) translateY(-1%)}
+.cardtext{padding:0 .83rem}.cardtext b{font-size:min(1.84vw,2rem)}.cardtext small{right:.57rem;font-size:.72rem}
+.paper .pic:is(.p1,.p3,.p4,.p5){width:126%;left:-13%}
+@media(max-width:950px){.cardtext small{display:none}.cardtext b{font-size:2.24vw}.cardtext{padding:0 .68em}}
+@media(max-aspect-ratio:1/1){.roster{grid-template-columns:repeat(3,minmax(0,1fr));height:64vw;gap:.8em}.cardtext b{font-size:3.6vw}.cardtext{bottom:.74em}}

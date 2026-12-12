@@ -204,13 +204,13 @@ function boot(){
   if(e.repeat)return
   if(popup){
    if(k==='Enter'&&['end','pause'].includes(popup))action(popup==='end'?'start':'resume')
-   else if(popup==='guide'&&['ArrowLeft','ArrowRight'].includes(k))action('info '+((info+(k==='ArrowLeft'?4:1))%5))
+   else if(popup==='guide'&&['ArrowLeft','ArrowRight'].includes(k))action('info '+((info+(k==='ArrowLeft'?roster.length-1:1))%roster.length))
    return
   }
   if(mode!=='lobby')return
   if(k==='Tab'){e.preventDefault();action('seat '+(current+1)%cfg.count)}
   if(k==='Enter'){e.preventDefault();action('start')}
-  if(k==='ArrowLeft'||k==='ArrowRight')action('pick '+(cfg.slots[current].char+(k==='ArrowLeft'?4:1))%5)
+  if(k==='ArrowLeft'||k==='ArrowRight')action('pick '+(cfg.slots[current].char+(k==='ArrowLeft'?roster.length-1:1))%roster.length)
   if(k==='ArrowUp'||k==='ArrowDown')action('map '+(cfg.stage+(k==='ArrowUp'?2:1))%3)
  })
  window.rrKeyboard=(i,bits,joined)=>{
@@ -246,7 +246,7 @@ function boot(){
   if(k==='menu'){start();return}
   if(i<0)return
   current=i
-  if(k==='left'||k==='right')action('pick '+(cfg.slots[i].char+(k==='left'?4:1))%5)
+  if(k==='left'||k==='right')action('pick '+(cfg.slots[i].char+(k==='left'?roster.length-1:1))%roster.length)
   if(k==='down'||k==='up')action('map '+(cfg.stage+(k==='up'?2:1))%3)
   if(k==='light')action('guide')
  }
