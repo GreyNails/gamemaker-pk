@@ -1,0 +1,28 @@
+{
+  "upload": "codex-clipboard-7lBj2C.png",
+  "image": "全身图/04_八神庵.png",
+  "sha256": "c9b9718e6ac78387f6ff9c7c830abee62cf7c04d57f9ecdfa86c48eb3b7c42a2",
+  "params": {
+    "ai_model": "meshy-7.5",
+    "should_texture": true,
+    "texture_model": "meshy-7",
+    "enable_pbr": true,
+    "texture_resolution": "4k",
+    "pose_mode": "t-pose",
+    "should_remesh": true,
+    "topology": "triangle",
+    "target_polycount": 85000,
+    "target_formats": [
+      "glb",
+      "fbx"
+    ]
+  },
+  "id": "01a26adc-b797-70fc-a6fb-c26b32244528",
+  "status": "SUCCEEDED",
+  "created_at": 1797089182570,
+  "consumed_credits": 30,
+  "progress": 100,
+  "started_at": 1797089182582,
+  "finished_at": 1797089324764,
+  "task_error": null
+}

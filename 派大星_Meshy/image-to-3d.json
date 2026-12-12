@@ -1,0 +1,28 @@
+{
+  "upload": "codex-clipboard-CqklWx.png",
+  "image": "全身图/07_派大星.png",
+  "sha256": "067ade9c2e854c9b441cfa7b11d1bd94785ea36877e4cbefc37632be155ed9cd",
+  "params": {
+    "ai_model": "meshy-7.5",
+    "should_texture": true,
+    "texture_model": "meshy-7",
+    "enable_pbr": true,
+    "texture_resolution": "4k",
+    "pose_mode": "t-pose",
+    "should_remesh": true,
+    "topology": "triangle",
+    "target_polycount": 85000,
+    "target_formats": [
+      "glb",
+      "fbx"
+    ]
+  },
+  "id": "01a26adc-b8c5-7625-a14f-6fb0499ca09e",
+  "status": "SUCCEEDED",
+  "created_at": 1797089182218,
+  "consumed_credits": 30,
+  "progress": 100,
+  "started_at": 1797089182229,
+  "finished_at": 1797089320047,
+  "task_error": null
+}

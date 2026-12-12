@@ -1,0 +1,27 @@
+{
+  "image": "全身图/10_林黛玉.png",
+  "sha256": "0047fb2506bf72ea3b02b578acce9c100139d8b6c2f065ac063b2aeab4312d41",
+  "params": {
+    "ai_model": "meshy-7.5",
+    "should_texture": true,
+    "texture_model": "meshy-7",
+    "enable_pbr": true,
+    "texture_resolution": "4k",
+    "pose_mode": "t-pose",
+    "should_remesh": true,
+    "topology": "triangle",
+    "target_polycount": 85000,
+    "target_formats": [
+      "glb",
+      "fbx"
+    ]
+  },
+  "id": "01a26a5f-5921-7030-be4b-9f161d87364c",
+  "status": "SUCCEEDED",
+  "created_at": 1797080966426,
+  "consumed_credits": 30,
+  "progress": 100,
+  "started_at": 1797080966437,
+  "finished_at": 1797081087471,
+  "task_error": null
+}

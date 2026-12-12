@@ -1,0 +1,27 @@
+{
+  "image": "全身图/01_蔡徐坤.png",
+  "sha256": "e882075b5c1b120f79740203d2fda58e2db1e0a7d73d78afeae6369a0a7bc3cf",
+  "params": {
+    "ai_model": "meshy-7.5",
+    "should_texture": true,
+    "texture_model": "meshy-7",
+    "enable_pbr": true,
+    "texture_resolution": "4k",
+    "pose_mode": "t-pose",
+    "should_remesh": true,
+    "topology": "triangle",
+    "target_polycount": 85000,
+    "target_formats": [
+      "glb",
+      "fbx"
+    ]
+  },
+  "id": "01a26a78-a325-756c-9046-62751b0eda3a",
+  "status": "SUCCEEDED",
+  "created_at": 1797082624100,
+  "consumed_credits": 30,
+  "progress": 100,
+  "started_at": 1797082624110,
+  "finished_at": 1797082728021,
+  "task_error": null
+}

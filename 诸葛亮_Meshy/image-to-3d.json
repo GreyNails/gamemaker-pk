@@ -1,0 +1,27 @@
+{
+  "image": "全身图/09_诸葛亮.png",
+  "sha256": "96ef0d8834d32e7b3e08e07a1724ef9dc22b32c1a221d2c239f0dea0521419b5",
+  "params": {
+    "ai_model": "meshy-7.5",
+    "should_texture": true,
+    "texture_model": "meshy-7",
+    "enable_pbr": true,
+    "texture_resolution": "4k",
+    "pose_mode": "t-pose",
+    "should_remesh": true,
+    "topology": "triangle",
+    "target_polycount": 85000,
+    "target_formats": [
+      "glb",
+      "fbx"
+    ]
+  },
+  "id": "01a26a79-0c9b-71fb-bce6-66237afb3ea7",
+  "status": "SUCCEEDED",
+  "created_at": 1797082650440,
+  "consumed_credits": 30,
+  "progress": 100,
+  "started_at": 1797082650450,
+  "finished_at": 1797082757178,
+  "task_error": null
+}

@@ -1,0 +1,16 @@
+{
+  "params": {
+    "input_task_id": "01a26a5f-5921-7030-be4b-9f161d87364c",
+    "height_meters": 1.68,
+    "skeleton_template": "mixamo",
+    "include_fingers": true
+  },
+  "id": "01a26a62-5011-75ee-b260-4f8b3df46a3f",
+  "status": "SUCCEEDED",
+  "created_at": 1797081158959,
+  "consumed_credits": 5,
+  "progress": 100,
+  "started_at": 1797081158967,
+  "finished_at": 1797081227533,
+  "task_error": null
+}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>诸葛亮 · Meshy 3D 模型</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#100f15;color:#faeee5;font:1rem/1.5 "Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+main{display:grid;grid-template-columns:minmax(0,1fr) 310px;height:100vh;height:100dvh}
+#stage{position:relative;min-width:0;min-height:0;background:radial-gradient(ellipse 28% 3% at 50% 95%,#151219aa,transparent),radial-gradient(ellipse 55% 76% at 48% 45%,#445671,#24232b 67%,#15141a)}
+canvas{display:block;cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}
+aside{background:#1d1b21;border-left:1px solid #383339;overflow:auto;padding:clamp(20px,6vh,70px) 26px 24px}
+#loading{position:absolute;inset:0;display:grid;place-items:center;text-align:center;pointer-events:auto}
+header{border-bottom:1px solid #443b41;padding-bottom:22px}
+h1{margin:7px 0;color:#cce2ff;font:500 42px/1.37 "Noto Serif CJK SC",serif;letter-spacing:.17em}
+small{color:#89b7d1;font:12px/1.5 monospace;letter-spacing:.12em}
+p{margin:0;color:#ad9fa6;font-size:.875rem}
+fieldset{padding:0;border:0;margin:0;min-width:0}
+section{margin:22px 0}
+h2{margin:0 0 9px;font-size:.875rem;font-weight:500;color:#cfc0c0;letter-spacing:.06em}
+div.row{display:flex;gap:6px}
+button{cursor:pointer;flex:1;font:inherit;font-size:.875rem;background:#2d2930;color:#e8dfe0;border:1px solid #463e46;border-radius:6px;padding:9px 3px;white-space:nowrap}
+button:hover{border-color:#d3afa3}
+button[aria-pressed=true]{background:#bbd9ed;color:#2d1b18;border-color:#c4def0}
+input{width:100%;margin:3px 0;accent-color:#bbd9ed}
+output{float:right;font-family:monospace;color:#f6c9bc}
+a{color:#bbd9ed}
+.tip{font-size:12px;position:absolute;bottom:12px;left:0;right:0;text-align:center;color:#e0cfc7a8;pointer-events:none}
+@media(max-width:760px){main{grid-template-columns:1fr;grid-template-rows:minmax(360px,1fr) auto}aside{border-left:none;border-top:1px solid #403739;padding:14px 16px}header{padding:0 0 10px;display:flex;align-items:baseline;justify-content:space-between}h1{font-size:23px;margin:0}small{display:none}fieldset{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}section{margin:8px 0 0}h2{margin:0 0 5px;font-size:12px}button{font-size:.875rem;padding:9px 0;min-height:42px}input{margin:9px 0}.tip{bottom:3px}}
+
+#loading.fallback{grid-template-rows:minmax(0,1fr) auto;gap:10px;padding:12px;font-size:.875rem}
+#loading.fallback img{height:100%;width:100%;min-height:0;object-fit:contain}
+button:focus-visible,input:focus-visible{outline:2px solid #bbd9ed;outline-offset:2px}
+@media(max-width:760px){h2{font-size:.875rem}aside{padding:12px}fieldset{gap:6px 10px}}
+@media(max-width:365px){button{font-size:.8125rem}div.row{gap:3px}header p{font-size:.75rem}}
+.asset{display:flex;align-items:baseline;gap:12px;font-size:.9rem;padding-top:17px;border-top:1px solid #443b41}.asset a{text-underline-offset:4px}.asset small{display:inline;color:#c1a9a4;letter-spacing:0}
+@media(max-width:760px){.asset{margin-top:12px;padding-top:9px;justify-content:space-between}}
+.tip{text-shadow:0 1px 4px #000;color:#ffffffba} @media(max-width:380px){.asset{margin-top:8px;padding-top:5px}} </style>
+<main><div id="stage"><div id="loading" role="status">正在载入模型…</div><div class="tip">拖动旋转　·　滚轮或双指缩放</div></div>
+<aside><header><small>三国　·　MESHY 7.5</small><h1>诸葛亮</h1><p><span id="count">骨骼预览</span>　·　8.5 万三角面</p></header>
+<fieldset id="panel" disabled>
+<section><h2>姿势</h2><div class="row"><button data-pose="0">T 姿势</button><button data-pose="1">A 姿势</button><button data-pose="2">持扇</button></div></section>
+<section><h2>视角</h2><div class="row"><button id="front">正面</button><button id="back">背面</button><button id="bust">近景</button></div></section>
+<section><h2>显示</h2><div class="row"><button id="bone" aria-pressed="false">骨架</button><button id="wire" aria-pressed="false">线框</button><button id="prop" aria-pressed="true">羽扇</button></div></section>
+<section><h2><label for="turn">头部转动</label><output id="angle">0°</output></h2><input type="range" min="-32" max="32" id="turn" value="0"></section>
+</fieldset>
+<div class="asset"><a href="ZhugeLiang_Rigged.glb" download>下载绑骨模型</a><small>GLB · 38 MB</small></div></aside></main>
+<script src="./viewer.js"></script>
+</html>

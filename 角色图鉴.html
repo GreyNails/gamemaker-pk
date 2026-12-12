@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>明星大乱斗 · 角色图鉴</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--copper:#ffb578;--ivory:#fff5e5}
+body{background:#080c10;color:var(--ivory);margin:0;font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+main{display:grid;gap:clamp(5px,.8vw,14px);margin:auto;padding:clamp(8px,1.5vw,24px)}
+header,.portrait{position:relative;overflow:hidden;container-type:inline-size}
+header{background:radial-gradient(ellipse at left bottom,#352523 0%,transparent 65%),linear-gradient(125deg,#1d2228,#0c1318);box-shadow:inset 0 0 0 1px #ffffff1f}
+header:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-65deg,#ffbf7a0d 0 1px,transparent 1px 8px);clip-path:polygon(100% 0,100% 100%,50% 100%)}
+header div{position:absolute;inset:8%;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start}
+small,i{font:700 4cqw/1.3 ui-monospace,monospace;letter-spacing:.12em;color:var(--copper)}
+small:before{content:"";display:inline-block;vertical-align:middle;width:7cqw;height:1cqw;margin-right:3cqw;background:var(--copper)}
+h1{margin:0;font:900 15cqw/1.3 "Noto Serif CJK SC","Songti SC",serif;letter-spacing:.03em}
+h1 b{font-size:19.5cqw;display:block;line-height:1.25;color:var(--copper)}
+p{font-size:4cqw;letter-spacing:.06em;margin:0;color:#e4dad1}
+a{color:inherit;text-decoration:none}
+img{width:100%;height:auto;display:block}
+.portrait:hover,.portrait:focus-visible{outline:2px solid var(--copper);outline-offset:-2px}
+dialog{padding:0;border:1px solid #ffffff28;max-width:none;max-height:none}
+dialog::backdrop{background:#020406ee}
+nav{display:flex;align-items:center;padding:8px;gap:5px}
+nav b{margin:0 auto 0 6px;font-size:clamp(14px,3vw,18px)}
+nav button,nav a{border:none;color:var(--ivory);background:#21282e;padding:0 .7em;cursor:pointer;min-width:34px;text-align:center;font-weight:500;font-family:inherit;font-size:14px;line-height:38px}
+nav button:hover,nav a:hover{color:var(--copper);background:#32363b}
+main{grid-template-columns:repeat(6,minmax(0,1fr));max-width:1750px}
+header,.portrait{min-width:0}
+.portrait,dialog{background:radial-gradient(ellipse at 4% 40%,#483227,transparent 62%),radial-gradient(ellipse at 92% 52%,#12323f,transparent 68%),#0c1013}
+.portrait img{aspect-ratio:2/3;object-fit:contain}
+.portrait.web img{padding:4% 3%;object-position:50% 80%}
+.portrait span{display:flex;align-items:baseline;gap:4cqw;padding:4cqw 6cqw 5cqw;font-size:7.8cqw;letter-spacing:.09em;font-weight:700;background:#13181d;border-top:1px solid #ffffff12}
+.portrait i{font-size:5.2cqw}
+.portrait:is(:hover,:focus-visible) span{color:var(--copper)}
+header small{font-size:5.1cqw}
+header p{font-size:4.9cqw}
+.switch{display:flex;gap:2cqw;width:100%}
+.switch button{flex:1;font:inherit;font-size:6.3cqw;font-weight:700;letter-spacing:.12em;cursor:pointer;border:1px solid #bba39488;color:var(--ivory);background:#13181d;padding:3cqw 0}
+.switch button[aria-pressed="true"]{background:var(--copper);border-color:var(--copper);color:#23180e}
+main.face .portrait img{aspect-ratio:1;padding:0}
+main.face h1{line-height:1.05}
+main.face h1 b{font-size:17cqw}
+dialog{width:min(94vw,calc((95dvh - 104px)*2/3),1024px);margin:auto}
+dialog.face{width:min(94vw,calc(95dvh - 104px),1254px)}
+#full{aspect-ratio:2/3;object-fit:contain}
+dialog.face #full{aspect-ratio:1}
+nav{background:#11171c;flex-wrap:wrap}
+nav button,nav a{padding:0 9px}
+nav b{font-size:16px}
+#first{padding:0 16px 12px;background:#11171c;font-size:13px;color:var(--copper);text-decoration:underline;text-underline-offset:3px}
+#first:not([hidden]){display:block}
+@media(max-width:1150px){main{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:800px){main{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:590px){main{grid-template-columns:repeat(2,minmax(0,1fr))}header p{display:none}.switch button{font-size:7.8cqw}}
+@media(max-width:370px){nav{gap:3px;padding:5px}nav button,nav a{min-width:28px;padding:0 6px}nav b{font-size:14px;margin-left:1px}}
+</style>
+<main>
+  <header><div><small>角色图鉴　/　11 人</small><h1>明星大乱斗<b id="heading">全身立绘</b></h1>
+    <section class="switch" aria-label="图片类型"><button id="body" aria-pressed="true">全身</button><button id="face" aria-pressed="false">肖像</button></section>
+    <p>点击放大　·　左右键切换</p>
+  </div></header>
+  <a class="portrait" href="全身图/01_蔡徐坤.png" data-body="全身图/01_蔡徐坤.png" data-face="01_蔡徐坤.png"><img src="全身图/01_蔡徐坤.png" alt="蔡徐坤"><span><i>01</i>蔡徐坤</span></a>
+  <a class="portrait" href="全身图/02_卢本伟.png" data-body="全身图/02_卢本伟.png" data-face="02_卢本伟.png"><img src="全身图/02_卢本伟.png" alt="卢本伟"><span><i>02</i>卢本伟</span></a>
+  <a class="portrait" href="全身图/03_赵本山.png" data-body="全身图/03_赵本山.png" data-face="03_赵本山.png"><img src="全身图/03_赵本山.png" alt="赵本山"><span><i>03</i>赵本山</span></a>
+  <a class="portrait" href="全身图/04_八神庵.png" data-body="全身图/04_八神庵.png" data-face="04_八神庵.png"><img src="全身图/04_八神庵.png" alt="八神庵"><span><i>04</i>八神庵</span></a>
+  <a class="portrait" href="全身图/05_吴亦凡.png" data-body="全身图/05_吴亦凡.png" data-face="05_吴亦凡.png"><img src="全身图/05_吴亦凡.png" alt="吴亦凡"><span><i>05</i>吴亦凡</span></a>
+  <a class="portrait" href="全身图/06_波澜哥.png" data-body="全身图/06_波澜哥.png" data-face="06_波澜哥.png"><img src="全身图/06_波澜哥.png" alt="波澜哥"><span><i>06</i>波澜哥</span></a>
+  <a class="portrait web" href="全身图/07_派大星.png" data-body="全身图/07_派大星.png" data-face="网络原图/07_派大星_肖像.png" data-first="07_派大星.png"><img src="全身图/07_派大星.png" alt="派大星"><span><i>07</i>派大星</span></a>
+  <a class="portrait web" href="全身图/08_史蒂夫.png" data-body="全身图/08_史蒂夫.png" data-face="网络原图/08_史蒂夫_肖像.png" data-first="08_史蒂夫.png"><img src="全身图/08_史蒂夫.png" alt="史蒂夫"><span><i>08</i>史蒂夫</span></a>
+  <a class="portrait" href="全身图/09_诸葛亮.png" data-body="全身图/09_诸葛亮.png" data-face="09_诸葛亮.png"><img src="全身图/09_诸葛亮.png" alt="诸葛亮"><span><i>09</i>诸葛亮</span></a>
+  <a class="portrait" href="全身图/10_林黛玉.png" data-body="全身图/10_林黛玉.png" data-face="10_林黛玉.png"><img src="全身图/10_林黛玉.png" alt="林黛玉"><span><i>10</i>林黛玉</span></a>
+  <a class="portrait" href="全身图/11_孙悟空.png" data-body="全身图/11_孙悟空.png" data-face="11_孙悟空.png"><img src="全身图/11_孙悟空.png" alt="孙悟空"><span><i>11</i>孙悟空</span></a>
+</main>
+<dialog aria-labelledby="name">
+ <img id="full" alt="">
+ <nav><b id="name" aria-live="polite"></b><button aria-label="上一张" id="prev">←</button><button aria-label="下一张" id="next">→</button><button id="swap">看肖像</button><a id="original" target="_blank" rel="noopener">原图</a><button id="close" aria-label="关闭">✕</button></nav>
+ <a id="first" target="_blank" rel="noopener" hidden>查看首版生成肖像</a>
+</dialog>
+<script>
+const items = Array.from(document.querySelectorAll('.portrait'))
+const dialog = document.querySelector('dialog')
+const byId = id => document.getElementById(id)
+let current = 0
+let mode = 'body'
+function choose(type) {
+  mode = type
+  document.querySelector('main').classList.toggle('face',mode === 'face')
+  byId('heading').textContent = mode === 'face' ? '角色肖像' : '全身立绘'
+  for (const choice of ['body','face']) byId(choice).setAttribute('aria-pressed',String(choice === mode))
+  for (const item of items) {
+    item.href = item.dataset[mode]
+    item.querySelector('img').src = item.href
+  }
+  if (dialog.open) show(current)
+}
+function show(index) {
+  current = (index + items.length) % items.length
+  const item = items[current]
+  const image = byId('full')
+  image.src = item.href
+  image.alt = item.querySelector('img').alt
+  byId('name').textContent = image.alt
+  byId('original').href = item.href
+  byId('swap').textContent = mode === 'face' ? '看全身' : '看肖像'
+  byId('first').hidden = !item.dataset.first
+  if (item.dataset.first) byId('first').href = item.dataset.first
+  dialog.classList.toggle('face', mode === 'face')
+  if (!dialog.open) dialog.showModal()
+}
+byId('body').onclick = () => choose('body')
+byId('face').onclick = () => choose('face')
+byId('swap').onclick = () => choose(mode === 'face' ? 'body' : 'face')
+if (dialog.showModal) items.forEach((item,n) => item.onclick = event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey) return
+  event.preventDefault()
+  show(n)
+})
+byId('prev').onclick = () => show(current-1)
+byId('next').onclick = () => show(current+1)
+byId('close').onclick = () => dialog.close()
+dialog.onclick = event => { if (event.target === dialog) dialog.close() }
+dialog.onkeydown = event => {
+  if (event.key === 'ArrowLeft') show(current-1)
+  if (event.key === 'ArrowRight') show(current+1)
+}
+</script>
+</html>

@@ -1,0 +1,6 @@
+*.png binary
+*.glb binary
+*.fbx binary
+*.blend binary
+*_离线预览.html -text -diff -merge
+模型预览.html -text -diff -merge

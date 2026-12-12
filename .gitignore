@@ -1,0 +1,20 @@
+# Local authentication and hosting settings
+apikey.txt
+.env
+.env.*
+!.env.example
+.route
+.openai/
+*.pem
+*.key
+
+# Browser, editor and render caches
+.DS_Store
+Thumbs.db
+__pycache__/
+*.py[cod]
+node_modules/
+*.blend[0-9]*
+*.part
+*.log
+*.pid
