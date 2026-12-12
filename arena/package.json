@@ -1,0 +1,5 @@
+{
+ "name":"rift-rumble", "version":"1.0.0","private":true,"type":"module",
+ "scripts":{"build":"node tools/build.cjs && node tools/offline.cjs","assets":"node tools/pack.mjs && node tools/weights.mjs","start":"python3 serve.py","test":"node tests/sim.mjs"},
+ "dependencies":{"three":"0.180.0"},"devDependencies":{"esbuild":"0.28.2","playwright":"1.61.1"}
+}

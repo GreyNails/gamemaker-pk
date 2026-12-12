@@ -4,3 +4,6 @@
 *.blend binary
 *_离线预览.html -text -diff -merge
 模型预览.html -text -diff -merge
+
+arena/Rift-Rumble.html -text -diff -merge linguist-generated
+arena/dist/arena.js -text -diff -merge linguist-generated
