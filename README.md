@@ -1,12 +1,18 @@
 # 次元擂台 · 1V1
 
-[43 秒完整对战](arena/Showcase.mp4)　·　[角色与裁判试听](arena/Voice-Check.mp3)　·　[离线游戏包](arena/Rift-Rumble.zip)
+[![立即游玩次元擂台](arena/art/play.svg)](https://greynails.github.io/gamemaker-pk/)
+
+**[网页直接开玩](https://greynails.github.io/gamemaker-pk/)**　·　[招式放映厅](https://greynails.github.io/gamemaker-pk/Theatre.html)　·　[对白试听](https://greynails.github.io/gamemaker-pk/?voices=lin)　·　[下载离线游戏包](https://github.com/GreyNails/gamemaker-pk/raw/refs/heads/main/arena/Rift-Rumble.zip)
+
+用支持 WebGL 2 的桌面浏览器打开，按 Enter 确认，Esc 返回，对战时按 F1 查看出招表。单人可以直接和电脑对战，双人共用一台设备。首次选人需要加载 3D 模型。
 
 主菜单可进入单人对战、同屏双人、训练道场、招式试演和设置。网页版还可看放映厅。三位可操作角色、八个敬请期待席位。默认 90 秒三局两胜，实战每回合 25 点初始能量。训练道场能量自动补满。进入「设置 → 台词试听与替换」可逐条试听 94 段合成配音。
 
-[按角色点播](arena/Theatre.html)　·　[24 段奇招](arena/New-Moves.mp4)　·　[全部 53 段](arena/All-Moves.mp4)　·　[林黛玉 · 倒拔垂杨柳](arena/Daiyu-Willow.mp4)　·　[下载单文件游戏](arena/Rift-Rumble.html)　·　[操作指南](arena/README.md)　·　[招式和场景](arena/设计.md)
+[43 秒完整对战](arena/Showcase.mp4)　·　[24 段奇招](arena/New-Moves.mp4)　·　[全部 53 段](arena/All-Moves.mp4)　·　[林黛玉 · 倒拔垂杨柳](arena/Daiyu-Willow.mp4)　·　[下载单文件游戏](arena/Rift-Rumble.html)　·　[操作指南](arena/README.md)　·　[招式和场景](arena/设计.md)
 
-下载 HTML 并在本机浏览器打开。选择「招式试演」可慢放、逐帧查看、切换左右站位，也可点「练这招」亲自操作。林黛玉、八神庵、派大星各有七招基础动作和六招奇招。键盘 1 按 O，键盘 2 按小键盘 6，手柄按 RT。配合前、后、上、下方向切换招式，先跳再按可发动空中奇招。
+选择「招式试演」可慢放、逐帧查看、切换左右站位，也可点「练这招」亲自操作。林黛玉、八神庵、派大星各有七招基础动作和六招奇招。键盘 1 按 O，键盘 2 按小键盘 6，手柄按 RT。配合前、后、上、下方向切换招式，先跳再按可发动空中奇招。
+
+要离线游玩，请解压后打开 `Rift-Rumble/Rift-Rumble.html`。网页版的 720p 放映厅按需加载，离线游戏内保留 53 段实时试演。另可试听[角色与裁判混剪](arena/Voice-Check.mp3)，开发者可查看[网页打包与验证](arena/PAGES.md)。
 
 派大星半血进入[肌肉形态](派大星_Meshy/肌肉形态/使用说明.md)。八神庵已移除右手常驻紫焰，出招仍有短暂火焰效果。四套带动画的模型和导入指南在[动作库](arena/moves/使用说明.md)，合成配音分轨和台词表在[声音包](arena/Voice-Lines.zip)。下方为独立保存的原始素材库。
 

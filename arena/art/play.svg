@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="588" height="92" viewBox="0 0 588 92" role="img" aria-labelledby="buttonTitle">
+<title id="buttonTitle">点击进入次元擂台，浏览器直接游玩</title>
+<defs>
+ <linearGradient id="back" x2="1" y2=".1">
+  <stop stop-color="#2b211a"/><stop offset=".48" stop-color="#111418"/><stop offset="1" stop-color="#17151b"/>
+ </linearGradient>
+ <linearGradient id="gold" x2=".97" y2=".12">
+  <stop stop-color="#bd8447"/><stop offset=".33" stop-color="#ffe8b0"/><stop offset=".72" stop-color="#c9904d"/><stop offset="1" stop-color="#ffe0a2"/>
+ </linearGradient>
+ <radialGradient id="flare">
+  <stop stop-color="#f2ae52" stop-opacity=".65"/><stop offset="1" stop-color="#b2621a" stop-opacity="0"/>
+ </radialGradient>
+ <clipPath id="clip"><path d="M11 1H577L587 11V81L577 91H11L1 81V11Z"/></clipPath>
+</defs>
+<g clip-path="url(#clip)">
+ <rect width="588" height="92" fill="url(#back)"/>
+ <ellipse cx="488" cy="45" rx="150" ry="74" fill="url(#flare)" opacity=".45"/>
+ <g fill="none" stroke="#e4bd74" opacity=".42">
+  <circle cx="488" cy="46" r="66"/><circle cx="488" cy="46" r="73" stroke-dasharray=".8 5.75" stroke-width="5"/>
+  <circle cx="488" cy="46" r="81"/><path d="M402 46H578M488 0V92"/>
+ </g>
+ <path d="M352 -16L286 109H318L382 -16M390 -16L328 108" fill="none" stroke="#ffc970" stroke-width="1" opacity=".18"/>
+ <circle cx="488" cy="46" r="56" fill="url(#flare)"/>
+ <circle cx="488" cy="46" r="34" fill="#181615" stroke="url(#gold)" stroke-width="1.6"/>
+ <path fill="url(#gold)" d="M479 30L505 46L479 62Z"/>
+ <g font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif">
+  <text x="36" y="60" font-weight="bold" font-size="35" letter-spacing="5" fill="#ffedc8">立即游玩</text>
+  <text x="225" y="40" font-family="Georgia,serif" font-size="17" fill="#f4d39b" letter-spacing="3.4">PLAY</text>
+  <text x="225" y="62" font-size="11" letter-spacing="3.3" fill="#c5af87">1 V 1</text>
+ </g>
+ <path d="M207 26V66" stroke="url(#gold)"/>
+</g>
+<path d="M11 1H577L587 11V81L577 91H11L1 81V11Z" fill="none" stroke="url(#gold)" stroke-width="1.6"/>
+</svg>
