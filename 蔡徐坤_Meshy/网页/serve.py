@@ -33,6 +33,11 @@ class Preview(BaseHTTPRequestHandler):
     try:copyfileobj(file,self.wfile)
     except (BrokenPipeError,ConnectionResetError):pass
 if __name__=='__main__':
- with ThreadingHTTPServer(('10.15.88.69',17529),Preview) as srv:
-  print('http://10.15.88.69:17529'+prefix,flush=True)
+ import argparse
+ parser=argparse.ArgumentParser()
+ parser.add_argument('--host',default='127.0.0.1',help='Local IPv4 address for this model preview')
+ parser.add_argument('--port',type=int,default=17529)
+ args=parser.parse_args()
+ with ThreadingHTTPServer((args.host,args.port),Preview) as srv:
+  print(f'http://{args.host}:{srv.server_port}'+prefix,flush=True)
   srv.serve_forever()
