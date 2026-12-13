@@ -1,0 +1,4 @@
+interface:
+  display_name: "次元擂台 · 新增角色"
+  short_description: "为次元擂台接入可操作角色，检查模型、招式、动画、音效和试演"
+  default_prompt: "请用 $add-arena-fighter 把我提供的新角色素材接入次元擂台并验证双向出招。"

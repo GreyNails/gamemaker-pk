@@ -1,20 +1,50 @@
 # 次元擂台 · 1V1
 
-[![立即游玩次元擂台](arena/art/play.svg)](https://greynails.github.io/gamemaker-pk/)
+林黛玉倒拔垂杨柳，八神庵用贝斯打连击。派大星半血变身，举着考卷追你做算术。
 
 **[网页直接开玩](https://greynails.github.io/gamemaker-pk/)**　·　[招式放映厅](https://greynails.github.io/gamemaker-pk/Theatre.html)　·　[对白试听](https://greynails.github.io/gamemaker-pk/?voices=lin)　·　[下载离线游戏包](https://github.com/GreyNails/gamemaker-pk/raw/refs/heads/main/arena/Rift-Rumble.zip)
 
-用支持 WebGL 2 的桌面浏览器打开，按 Enter 确认，Esc 返回，对战时按 F1 查看出招表。单人可以直接和电脑对战，双人共用一台设备。首次选人需要加载 3D 模型。
+[![次元擂台主菜单，日蚀下的山门与石阵。点击进入游戏](arena/art/screens/menu.webp)](https://greynails.github.io/gamemaker-pk/)
 
-主菜单可进入单人对战、同屏双人、训练道场、招式试演和设置。网页版还可看放映厅。三位可操作角色、八个敬请期待席位。默认 90 秒三局两胜，实战每回合 25 点初始能量。训练道场能量自动补满。进入「设置 → 台词试听与替换」可逐条试听 94 段合成配音。
+用支持 WebGL 2 的桌面浏览器打开，选「单人对战」挑战电脑，或选「双人对战」同屏交手。按 `Enter` 确认，`Esc` 返回，实战中按 `F1` 查看出招表。首次选人需要加载 3D 模型。
 
-[43 秒完整对战](arena/Showcase.mp4)　·　[24 段奇招](arena/New-Moves.mp4)　·　[全部 53 段](arena/All-Moves.mp4)　·　[林黛玉 · 倒拔垂杨柳](arena/Daiyu-Willow.mp4)　·　[下载单文件游戏](arena/Rift-Rumble.html)　·　[操作指南](arena/README.md)　·　[招式和场景](arena/设计.md)
+## 实机画面
 
-选择「招式试演」可慢放、逐帧查看、切换左右站位，也可点「练这招」亲自操作。林黛玉、八神庵、派大星各有七招基础动作和六招奇招。键盘 1 按 O，键盘 2 按小键盘 6，手柄按 RT。配合前、后、上、下方向切换招式，先跳再按可发动空中奇招。
+| 同屏对战<br>选择斗士 | 泡泡环礁<br>精准招架 |
+| :---: | :---: |
+| ![选人界面展示林黛玉和派大星，其他候选角色在下方排列](arena/art/screens/select.webp) | ![林黛玉挥扇，派大星的泡泡在两人之间折返](arena/art/screens/deflect.webp) |
 
-要离线游玩，请解压后打开 `Rift-Rumble/Rift-Rumble.html`。网页版的 720p 放映厅按需加载，离线游戏内保留 53 段实时试演。另可试听[角色与裁判混剪](arena/Voice-Check.mp3)，开发者可查看[网页打包与验证](arena/PAGES.md)。
+点击下方招式截图进入对应试演。可以慢放、逐帧查看、切换站位，也可以点「练这招」自己上手。
 
-派大星半血进入[肌肉形态](派大星_Meshy/肌肉形态/使用说明.md)。八神庵已移除右手常驻紫焰，出招仍有短暂火焰效果。四套带动画的模型和导入指南在[动作库](arena/moves/使用说明.md)，合成配音分轨和台词表在[声音包](arena/Voice-Lines.zip)。下方为独立保存的原始素材库。
+| 林黛玉<br>倒拔垂杨柳 | 八神庵<br>月亮惹的祸 |
+| :---: | :---: |
+| [![林黛玉双手抱住柳树，将树根拔出擂台](arena/art/screens/willow.webp)](https://greynails.github.io/gamemaker-pk/?preview=lin&move=6&vs=star&side=2) | [![八神庵召出紫色弦月，将空中的对手拉向月面](arena/art/screens/moon.webp)](https://greynails.github.io/gamemaker-pk/?preview=iori&move=11) |
+| **派大星**<br>**喂？这里是派大星** | **肌肉派大星**<br>**知识就是肌肉** |
+| [![派大星用红色电话线缠住林黛玉，将她拉向自己](arena/art/screens/phone.webp)](https://greynails.github.io/gamemaker-pk/?preview=star&move=12&side=2) | [![变身后的派大星甩出考卷，林黛玉答对算术题减免 10 点伤害](arena/art/screens/quiz.webp)](https://greynails.github.io/gamemaker-pk/?preview=star2&move=13) |
+
+## 游玩与录像
+
+- **对战**　林黛玉、八神庵、派大星可操作，选人界面另有八个预告席位。默认每回合 90 秒，三局两胜，开局 25 点能量。训练道场自动补满能量。
+- **出招**　每位角色有七招基础动作和六招奇招。奇招键是键盘 1 的 `O`、键盘 2 的小键盘 `6` 或手柄 `RT`。配合前、后、上、下方向切换招式，先跳再按可发动空中奇招。
+- **声音**　在「设置 → 台词试听与替换」逐条试听 94 段合成配音，也可听[角色与裁判混剪](arena/Voice-Check.mp3)或下载[声音包](arena/Voice-Lines.zip)。
+- **离线**　解压游戏包后打开 `Rift-Rumble/Rift-Rumble.html`，或[下载单文件游戏](arena/Rift-Rumble.html)。离线版保留 53 段实时试演，网页放映厅按需加载 720p 录像。
+
+[43 秒完整对战](arena/Showcase.mp4)　·　[24 段奇招](arena/New-Moves.mp4)　·　[全部 53 段](arena/All-Moves.mp4)　·　[林黛玉 · 倒拔垂杨柳](arena/Daiyu-Willow.mp4)　·　[操作指南](arena/README.md)　·　[招式和场景](arena/设计.md)
+
+## 新增角色
+
+用 Codex 打开本仓库，调用 [`$add-arena-fighter`](.agents/skills/add-arena-fighter/SKILL.md)。下面的示例假设已绑骨的 GLB 和立绘 PNG 位于 `素材/` 目录。
+
+> $add-arena-fighter 把 `素材/云雀.glb` 和 `素材/云雀.png` 接成可选角色「云雀」，ID 用 `lark`。主打空中变向和反击。请验证左右站位、同角色对战和招式试演。
+
+也可以在仓库根目录用 Node.js 22 直接[运行检查](.agents/skills/add-arena-fighter/scripts/check-fighter.mjs)。第一条检查一个模型，第二条检查现有角色的资源、动作、配音和双向出招。安装项目依赖和 Chromium 后，在第二条命令末尾加上 `--browser` 还能验证选人、同角色开局、试听和试演。
+
+```sh
+node .agents/skills/add-arena-fighter/scripts/check-fighter.mjs --model arena/dist/media/lin.glb
+node .agents/skills/add-arena-fighter/scripts/check-fighter.mjs all
+```
+
+角色改动涉及的文件见[接入清单](.agents/skills/add-arena-fighter/references/integration.md)。现有四套带动画模型和导入方法见[动作库](arena/moves/使用说明.md)。派大星半血进入[肌肉形态](派大星_Meshy/肌肉形态/使用说明.md)，八神庵只在出招时出现紫焰。[网页打包与验证](arena/PAGES.md)介绍了发布流程。
 
 ## 大乱斗角色素材库
 
