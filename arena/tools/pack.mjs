@@ -3,7 +3,8 @@ import {execFileSync as exec} from "node:child_process"
 const root='dist/media/'
 mkdirSync(root,{recursive:true})
 const characters={
- iori:['八神庵_Meshy/IoriYagami_Rigged','全身图/04_八神庵'],
+ star2:['派大星_Meshy/肌肉形态/StarPower_Rigged',null],
+ iori:['八神庵_Meshy/IoriYagami_Rigged','全身图/04_八神庵_无焰'],
  star:['派大星_Meshy/PatrickStar_Rigged','全身图/07_派大星'],
  lin:['林黛玉_Meshy/LinDaiyu_Fixed','10_林黛玉']
 }
@@ -18,7 +19,9 @@ function glb(name,path){
   let blob=body.subarray(v.byteOffset||0,(v.byteOffset||0)+v.byteLength)
   if(img){
     const col=img.mimeType==='image/jpeg'
-    blob=tex(blob,col?1536:768,['-c:v','mjpeg','-pix_fmt','yuvj444p','-q:v',col?'3':'5'])
+    const closeup=name==='lin'||name==='iori'
+    const size=closeup?(col?3072:1536):(col?1536:768)
+    blob=tex(blob,size,['-c:v','mjpeg','-pix_fmt','yuvj444p','-q:v',closeup?(col?'2':'3'):(col?'3':'5')])
     img.mimeType='image/jpeg'
   }
   v.byteOffset=off;v.byteLength=blob.length;off+=blob.length;chunks.push(blob)
@@ -33,6 +36,8 @@ function glb(name,path){
  console.log(name,off)
 }
 for(const [name,[model,portrait]] of Object.entries(characters)){
+ if(process.argv[2]&&name!==process.argv[2])continue
  glb(name,model)
+ if(!portrait)continue
  write(root+name+'.webp',tex(read('../'+portrait+'.png'),640,['-c:v','libwebp','-quality','92']))
 }

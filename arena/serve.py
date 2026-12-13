@@ -6,7 +6,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from secrets import token_urlsafe
 import os
-import shutil
+import re
 import webbrowser
 
 base = Path(__file__).resolve().parent
@@ -14,11 +14,25 @@ root = base / 'dist'
 routes = {f: root / f for f in ('style.css', 'arena.js', 'index.html', 'three-LICENSE.txt')}
 routes[''] = routes['index.html']
 for path in (root/'media').iterdir():
-    if path.suffix in ('.glb','.webp','.jpg','.png'):
+    if path.suffix in ('.glb','.webp','.jpg','.png','.woff2'):
         routes['media/' + path.name] = path
 routes['Rift-Rumble.html'] = base/'Rift-Rumble.html'
 routes['Rift-Rumble.zip'] = base/'Rift-Rumble.zip'
+routes['Rift-Studio.blend'] = base/'Rift-Studio.blend'
+routes['Daiyu-Willow.mp4'] = base/'Daiyu-Willow.mp4'
+routes['Showcase.mp4'] = base/'Showcase.mp4'
+routes['Voice-Check.mp3'] = base/'Voice-Check.mp3'
+routes['All-Moves.mp4'] = base/'All-Moves.mp4'
+routes['Theatre.html'] = base/'Theatre.html'
+routes['New-Moves.mp4'] = base/'New-Moves.mp4'
+routes['All-Moves-HD.mp4'] = base/'All-Moves-HD.mp4'
+routes['New-Moves-HD.mp4'] = base/'New-Moves-HD.mp4'
+routes['Fighter-Clips.zip'] = base/'Fighter-Clips.zip'
+routes['Voice-Lines.zip'] = base/'Voice-Lines.zip'
+routes['StarPower_Rigged.glb'] = base/'moves'/'star2.glb'
+routes['Iori_Rigged.glb'] = base/'moves'/'iori.glb'
 types = {'.js':'text/javascript; charset=utf-8', '.html':'text/html; charset=utf-8',
+         '.mp4':'video/mp4', '.mp3':'audio/mpeg', '.blend':'application/octet-stream', '.woff2':'font/woff2',
          '.css':'text/css; charset=utf-8', '.glb':'model/gltf-binary', '.png':'image/png',
          '.jpg':'image/jpeg', '.webp':'image/webp', '.zip':'application/zip', '.txt':'text/plain; charset=utf-8'}
 
@@ -37,18 +51,46 @@ class Game(BaseHTTPRequestHandler):
             self.send_error(404)
             return
         with file.open('rb') as handle:
-            self.send_response(200)
+            size = os.fstat(handle.fileno()).st_size
+            start, end = 0, size - 1
+            span = re.fullmatch(r'bytes=(\d{0,18})-(\d{0,18})', self.headers.get('Range', ''))
+            if span and any(span.groups()):
+                first, last = span.groups()
+                if first:
+                    start = int(first)
+                    if last:
+                        end = min(int(last), end)
+                else:
+                    start = max(0, size - int(last))
+                if start > end:
+                    self.send_response(416)
+                    self.send_header('Content-Range', f'bytes */{size}')
+                    self.send_header('Content-Length', '0')
+                    self.end_headers()
+                    return
+                self.send_response(206)
+                self.send_header('Content-Range', f'bytes {start}-{end}/{size}')
+            else:
+                self.send_response(200)
+            self.send_header('Accept-Ranges','bytes')
             self.send_header('Content-Type', types[file.suffix])
-            if file.name.startswith('Rift-Rumble'):
+            if file.name.startswith('Rift-Rumble') or file.suffix in ('.blend','.zip') or file.parent == base/'moves':
                 self.send_header('Content-Disposition','attachment; filename="'+file.name+'"')
             self.send_header('Cache-Control','private, no-cache')
             self.send_header('Referrer-Policy','no-referrer')
             self.send_header('X-Content-Type-Options','nosniff')
-            self.send_header('Content-Length',str(os.fstat(handle.fileno()).st_size))
+            remaining = end - start + 1
+            self.send_header('Content-Length',str(remaining))
             self.end_headers()
             if body:
                 try:
-                    shutil.copyfileobj(handle, self.wfile)
+                    handle.seek(start)
+                    while remaining:
+                        chunk = handle.read(min(remaining, 256 * 1024))
+                        if not chunk:
+                            break
+                        self.wfile.write(chunk)
+                        remaining -= len(chunk)
                 except (ConnectionResetError,BrokenPipeError):
                     pass
 

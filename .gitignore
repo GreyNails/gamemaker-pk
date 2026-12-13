@@ -19,5 +19,8 @@ node_modules/
 *.log
 *.pid
 
-# Rebuild with python3 tools/package.py
-/arena/Rift-Rumble.zip
+# The offline ZIP linked from the README is kept alongside the playable HTML.
+
+# Regenerated 1080p masters. Keep the smaller chaptered versions in the project.
+/arena/All-Moves-HD.mp4
+/arena/New-Moves-HD.mp4

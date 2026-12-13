@@ -1,0 +1,24 @@
+{
+  "image": "reference.png",
+  "sha256": "c77509873aa02fed67eb7ce6ba1f5db11900fb3d699a860d83bb0dde26961a6d",
+  "params": {
+    "ai_model": "meshy-7.5",
+    "should_texture": true,
+    "texture_model": "meshy-7",
+    "enable_pbr": true,
+    "texture_resolution": "4k",
+    "pose_mode": "t-pose",
+    "should_remesh": true,
+    "topology": "triangle",
+    "target_polycount": 85000,
+    "target_formats": [
+      "glb"
+    ]
+  },
+  "id": "01a26bab-3244-70b4-8f1a-e3f04e00b6e9",
+  "status": "SUCCEEDED",
+  "progress": 100,
+  "created_at": 1797102713854,
+  "finished_at": 1797102834432,
+  "consumed_credits": 30
+}

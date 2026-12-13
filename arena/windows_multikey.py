@@ -1,4 +1,4 @@
-"""Optional local Windows player. Each physical keyboard is one 10-button gamepad.
+"""Optional local Windows player. Each physical keyboard is one 11-button gamepad.
 
 Only the foreground game window receives device messages. No hooks, background
 input, text capture, persistence of device IDs or network bridge.
@@ -6,20 +6,20 @@ input, text capture, persistence of device IDs or network bridge.
 import sys
 from pathlib import Path
 
-BUTTONS = {ord(c):i for i,c in enumerate('ADWS JKLIU')}
+BUTTONS = {ord(c):i for i,c in enumerate('ADWS JKLIUO')}
 
 
 class Seats:
     def __init__(self):
         self.devices = {}
-        self.masks = [0]*4
+        self.masks = [0]*2
 
     def button(self, device, code, down):
         if not device or code not in BUTTONS:
             return None
         joined = False
         if device not in self.devices:
-            if not down or code != ord('J') or len(self.devices) >= 4:
+            if not down or code != ord('J') or len(self.devices) >= len(self.masks):
                 return None
             self.devices[device] = len(self.devices)
             joined = True

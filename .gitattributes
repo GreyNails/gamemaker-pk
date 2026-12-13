@@ -7,3 +7,6 @@
 
 arena/Rift-Rumble.html -text -diff -merge linguist-generated
 arena/dist/arena.js -text -diff -merge linguist-generated
+arena/Theatre.html -text -diff -merge linguist-generated
+arena/src/voice-takes.json -text -diff -merge linguist-generated
+arena/src/calls.json -text -diff -merge linguist-generated

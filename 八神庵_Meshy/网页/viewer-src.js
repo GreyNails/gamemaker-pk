@@ -62,16 +62,6 @@ function start(){
    }
    if(o.isMesh){o.frustumCulled=false;wire.push(o.material)}
   })
-  const prop=model.getObjectByName('VioletFlame')
-  const glow=new T.PointLight(0x9030ff,.17,.52,1.7)
-  glow.position.y=.06
-  prop.add(glow)
-  prop.traverse(o=>{if(o.isMesh)o.material.depthWrite=!o.material.transparent})
-  $('prop').onclick=()=>{
-   prop.visible=!prop.visible
-   $('prop').setAttribute('aria-pressed',prop.visible)
-   draw()
-  }
   const helper=new T.SkeletonHelper(model)
   helper.material.depthTest=false
   helper.material.depthWrite=false
@@ -106,7 +96,6 @@ function start(){
     }
     if(attack){rotate(bones.Head,axisX,8);rotate(bones.Spine2,axisY,-9)}
    }
-   prop.quaternion.copy(prop.parent.getWorldQuaternion(new T.Quaternion()).invert())
    for(const [key,bone] of Object.entries(bones)) base[key]=bone.quaternion.clone()
    for(const b of document.querySelectorAll('[data-pose]'))b.setAttribute('aria-pressed',b.dataset.pose==n)
    $('turn').value=0
@@ -142,7 +131,7 @@ function start(){
   pose(2)
   frame()
  },e=>{
-  const total=e.total||31156168
+  const total=e.total||31028384
   const pct=Math.min(Math.floor(100*e.loaded/total),100)
   $('loading').textContent=pct<100?'正在载入模型　'+pct+'%':'正在准备骨骼与材质…'
  },fail)

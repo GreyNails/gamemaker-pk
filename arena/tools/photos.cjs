@@ -12,7 +12,6 @@ const PW=require('playwright'),path=require('path')
  if(process.env.W)await shot('stage=0',1280,720,process.env.W+'/test.jpg')
  if(!process.env.TEST_ONLY){
  for(let i=0;i<3;i++)await shot('stage='+i+'&empty',768,432,'dist/media/stage'+i+'.jpg')
- for(let i=3;i<6;i++)await shot('face='+i,570,670,'dist/media/'+(i===3?'beat':i===4?'sage':'monkey')+'.png')
  }
  }finally{await browser.close()}
 })()
