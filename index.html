@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>次元擂台 · Rift Rumble</title><meta name="theme-color" content="#101114">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="seal.svg" type="image/svg+xml"><style>
+html{background:#090d11}
+#rrBoot{position:fixed;inset:0;z-index:10000;background:radial-gradient(ellipse at 50% 43%,#29221b,#0a0e13 62%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#ead7b3;font:15px/1.6 serif;letter-spacing:.17em}
+#rrBoot .ring{width:65px;height:65px;border:1px solid #b2844b;border-radius:50%;box-shadow:0 0 31px #f4a54630;position:relative}
+#rrBoot .ring:before{content:"";position:absolute;inset:-4px;border:2px solid transparent;border-top-color:#f9db92;border-radius:50%;animation:arc 1.4s linear infinite}
+#rrBoot h1{margin:.65em 0 .5em;font:normal clamp(30px,6vw,48px) serif;letter-spacing:.25em;padding-left:.25em}
+#rrBoot span{color:#ac9e86;font-size:13px}
+#rrBoot a,#rrBoot button{background:none;font:inherit;color:#ffe4ad;border:none;padding:8px;text-decoration:underline;cursor:pointer}
+@keyframes arc{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){#rrBoot .ring:before{animation:none}}
+</style><link rel="preload" href="media/eclipse.webp" as="image"><link rel="stylesheet" href="style.css?v=554bf3f18532"><script>
+function rrFailed(){
+ const node=document.getElementById('rrBoot')
+ if(!node)return
+ document.getElementById('rrWait').hidden=true
+ document.getElementById('rrRetry').hidden=false
+}
+function rrLoaded(){document.getElementById('rrBoot')?.remove()}
+setTimeout(rrFailed,35000)
+</script><script defer src="arena.js?v=238678b1f706" onload="rrLoaded()" onerror="rrFailed()"></script></head>
+<body><section id="rrBoot" role="status" aria-live="polite">
+<div class="ring"></div>
+<h1>次元擂台</h1>
+<span id="rrWait">正在载入游戏</span>
+<div id="rrRetry" hidden>连接中断　<button onclick="location.reload()">重新加载</button>　<a href="Theatre.html">观看招式</a></div>
+<noscript>请启用 JavaScript 进入游戏</noscript>
+</section><canvas id="world"></canvas><canvas id="fx"></canvas><div id="app"></div><div id="modal"></div><div id="toast"></div></body></html>
