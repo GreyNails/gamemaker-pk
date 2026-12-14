@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<title>林黛玉 VS 派大星 · 次元擂台对战回放</title>
+<style>
+@font-face{font-family:"Rift";src:url("media/title.woff2"),url("dist/media/title.woff2");font-display:swap}
+@font-face{font-family:"Cinzel";src:url("media/cinzel.woff2"),url("dist/media/cinzel.woff2");font-display:swap}
+:root{color-scheme:dark;--gold:#f1d6a1;--edge:#373735;--muted:#abb0b5;--bg:#0b0e12;--ink:#f0ece4;--rose:#f3b6c2;--sea:#95d6e9;--serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","STSong","SimSun",serif}
+*{box-sizing:border-box}
+html{background:#090b10}
+body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.42 system-ui,"Microsoft YaHei","Noto Sans CJK SC",sans-serif;-webkit-font-smoothing:antialiased;background:radial-gradient(74% 68% at 15% -10%,#37272980,transparent),radial-gradient(55% 80% at 91% 10%,#13273486,transparent),linear-gradient(140deg,#090a0e,#0e1014 57%,#090b0e)}
+button,select,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button,a,select{cursor:pointer;touch-action:manipulation}
+button{display:inline-flex;align-items:center;justify-content:center;padding:0;border:0;background:transparent}
+select{border:0;background:transparent;border-radius:2px;outline-offset:4px}
+option{background:#111519;color:var(--ink)}
+a{text-decoration:none}svg{flex-shrink:0;vertical-align:middle}
+:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+button:disabled{opacity:.5}
+::selection{background:#795a38;color:white}
+.shell{width:min(95%,1840px);margin:auto;padding-top:clamp(6px,2.1vh,26px);padding-bottom:24px}
+.head,.identity,.actions,.match,.action,.row,.ribbon,.cue,.transport,.foot,.sideTitle,.status,.section,.section span{display:flex;align-items:center}
+.head,.ribbon,.foot,.sideTitle{justify-content:space-between}
+.head{min-height:76px;gap:15px;margin-bottom:clamp(12px,2.1vh,27px)}
+.identity{gap:24px}
+.brand{color:var(--gold);min-width:max-content;line-height:1}
+.brand strong{display:block;font:400 clamp(26px,2.26vw,38px)/1 Rift,var(--serif);letter-spacing:.08em}
+.brand small{display:block;font:600 10px/1.3 Cinzel,Georgia,serif;letter-spacing:.29em;text-align:center;margin-top:5px;color:#bda984}
+.heading{border-left:1px solid #ba9b6890;padding-left:25px}
+h1,h2,p{margin:0}
+.match{gap:14px;font:600 clamp(24px,2.18vw,40px)/1.24 var(--serif);letter-spacing:.055em}
+.match b{color:var(--gold);font:700 .66em/1 Cinzel,Georgia,serif;letter-spacing:-.04em;transform:skew(-10deg)}
+.sub{display:flex;align-items:center;font-size:12px;color:#b7b8bd;gap:12px;margin-top:5px;letter-spacing:.09em}
+.sub em{height:3px;width:3px;background:#9c8661;transform:rotate(45deg)}
+.actions{gap:12px;white-space:nowrap}
+.action,.button{min-height:42px;gap:10px;font-size:14px;letter-spacing:.03em;padding:0 14px;border:1px solid #3e4449;background:#101419b8;border-radius:4px}
+.button{display:inline-flex;align-items:center;border-color:#8e7958;color:#f6d9a6;background:linear-gradient(110deg,#d3ac6b21,#e6bc850a)}
+.button:hover,.action:hover{border-color:#f0d2a1;color:#fff1cd}
+.action select{height:38px;min-width:104px;text-align:center}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(326px,26vw,435px);gap:clamp(15px,1.45vw,28px);align-items:stretch}
+.watch{min-width:0;align-self:start}
+.viewer{background:black;border-radius:5px;box-shadow:0 17px 55px #0005;overflow:hidden;position:relative;aspect-ratio:16/9;isolation:isolate}
+.viewer:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px #d5c49533;pointer-events:none;border-radius:inherit}
+video{display:block;width:100%;height:100%;background:black;object-fit:contain}
+.start{position:absolute;inset:0;width:100%;height:100%;background:linear-gradient(transparent 56%,#0607094a 100%);z-index:2}
+.start[hidden],.message[hidden]{display:none}
+.start>span{display:flex;align-items:center;gap:11px;position:absolute;top:67%;left:50%;transform:translate(-50%,-50%);background:linear-gradient(114deg,#f9e7bd,#d5b27d);color:#21190f;padding:13px 24px;border:1px solid #ffebc1;box-shadow:0 4px 22px #0007,0 0 0 4px #090b0f7a;white-space:nowrap;font-size:16px;font-weight:650;letter-spacing:.06em;border-radius:3px}
+.start small{font-size:13px;font-weight:500;border-left:1px solid #67481d5a;padding-left:12px;letter-spacing:0;font-variant-numeric:tabular-nums}
+.start:hover>span{filter:brightness(1.11)}
+.message{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:20px;z-index:3;font-size:14px;line-height:1.9;background:#080b0fe8}
+.ribbon{padding:14px 2px;gap:13px;min-height:63px}
+.cue{gap:13px;min-width:0}
+.cue i{background:#ad9363;height:17px;width:1px;opacity:.7}
+#place{font:600 15px/1.4 var(--serif);color:var(--gold);white-space:nowrap;letter-spacing:.08em}
+#move{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#actor{font-size:13px;color:var(--sea);white-space:nowrap}
+#actor:empty{display:none}
+.transport{gap:7px;font-size:13px;flex-shrink:0}
+.transport button{border:1px solid #383c41;height:33px;padding:0 10px;color:#d4d7dc;gap:6px;border-radius:3px}
+.transport button:hover{color:var(--gold);border-color:#c0a270}
+.transport select{border:1px solid #383c41;padding-left:8px;height:33px;min-width:70px;color:#d4d7dc;text-align:center}
+.rounds{display:flex;gap:6px}
+.rounds button{justify-content:flex-start;position:relative;flex:1;color:var(--muted);gap:8px;padding:12px clamp(9px,1vw,21px);border-radius:2px;background:#ffffff07;border-top:2px solid #373b40;transition:background-color .16s;text-align:left;white-space:nowrap}
+.rounds button[aria-current=true]{color:var(--gold);border-color:#eac481;background:linear-gradient(100deg,#ddad5b24,#ecd9b911)}
+.rounds button:hover{color:#fff4db;background-color:#ffffff10}
+.rounds button b{font-size:14px;font-weight:550}
+.rounds small{margin-left:auto;color:#a4a6ab;font:12px/1.5 ui-monospace,monospace}
+.side{min-width:0;display:grid;grid-template-rows:auto auto minmax(0,1fr);background:#101318e8;border:1px solid #343839;border-radius:5px;overflow:hidden}
+.sideTitle{padding:18px 17px 14px;gap:8px}
+.sideTitle h2{font:600 20px var(--serif);letter-spacing:.07em}
+.sideTitle span{color:var(--muted);font-size:12px}
+.tabs{display:flex;align-items:stretch;justify-content:space-between;padding:0 9px;border-bottom:1px solid #343839}
+.tab{flex:1;font-size:14px;white-space:nowrap;position:relative;padding:7px 4px 13px;color:#c2c6ca}
+.tab[aria-selected=true]{color:var(--gold);font-weight:600}
+.tab[aria-selected=true]:before{content:"";position:absolute;left:9%;width:82%;bottom:-1px;height:2px;background:var(--gold)}
+.tab:hover{color:#fff6da}
+.list{position:relative;min-height:0}
+.entries{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;padding:5px 6px 9px;scrollbar-color:#55585c transparent;scrollbar-width:thin}
+.entries::-webkit-scrollbar{width:5px}
+.entries::-webkit-scrollbar-thumb{background:#55585c}
+.entry{display:grid;grid-template-columns:clamp(84px,6.5vw,112px) minmax(0,1fr) auto;gap:12px;width:100%;text-align:left;padding:10px 9px;border-bottom:1px solid #ffffff0d;border-left:2px solid transparent}
+.entry[aria-current=true]{border-left-color:#ecc78b;background:linear-gradient(90deg,#a6804636,#a6804611)}
+.entry:hover{background-color:#ffffff0a}
+.shot{width:100%;aspect-ratio:16/9;display:block;background:#1e2328 url("Duel-Index.jpg") no-repeat;background-size:400% 1300%;border-radius:3px;box-shadow:0 0 0 1px #ffffff14 inset}
+.entry[aria-current=true] .shot{box-shadow:0 0 0 1px #e1b873 inset}
+.desc{display:block;min-width:0}
+.desc strong{display:block;font-size:14px;line-height:1.38;font-weight:560;text-wrap:pretty}
+.desc small{display:block;margin-top:4px;font-size:12px;color:var(--muted);line-height:1.4}
+.entry time{color:#b9b8b3;font:13px/1 ui-monospace,"SFMono-Regular",monospace;font-variant-numeric:tabular-nums}
+.entry[aria-current=true] strong,.entry[aria-current=true] time{color:var(--gold)}
+.foot{color:#999fab;font-size:12px;line-height:1.6;margin-top:19px;gap:6px 13px;letter-spacing:.03em}
+.foot span{white-space:nowrap}
+@media (min-width:1000px) and (max-height:900px){
+.shell{max-width:clamp(940px,calc(177.7vh - 84px),1700px);padding-top:6px}.head{min-height:67px;margin-bottom:11px}.ribbon{padding:10px 0;min-height:54px}.foot{margin-top:13px}
+}
+@media (max-width:1320px){.rounds small{display:none}.rounds button{justify-content:center}.entry{gap:9px}.heading{padding-left:16px}.identity{gap:14px}.layout{gap:15px}.entry time{font-size:12px}.cue{gap:9px}}
+@media (max-width:1000px){
+.shell{width:min(96%,890px)}.layout{display:block}.side{margin-top:17px}.entries{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:473px;gap:1px 8px}.head{min-height:61px;margin-bottom:12px}.sideTitle{padding:16px 16px 12px}.entry{grid-template-columns:92px minmax(0,1fr) auto}.entry time{font-size:13px}.tabs{padding:0 12px}.sideTitle h2{font-size:18px}.tab{padding:9px 0 14px}.foot{flex-wrap:wrap}.shell{padding-top:12px}
+}
+@media (max-width:720px){
+.shell{width:100%;padding:0 0 max(22px,env(safe-area-inset-bottom))}.head{margin:0;padding:14px 12px;gap:4px}.identity{gap:0}.brand{display:none}.heading{border:0;padding:0}.match{font-size:clamp(19px,5.3vw,27px);gap:6px;letter-spacing:.02em}.sub{font-size:11px;letter-spacing:.05em;gap:6px;margin-top:3px}
+.actions{gap:7px}.actions .button span,.action svg,.transport button span{display:none}.button,.action{min-height:36px;padding:0 8px;font-size:13px}.action select{height:34px;min-width:0;max-width:100px}.viewer{border-radius:0}.start>span{font-size:13px;gap:6px;padding:9px 14px;top:67%}.start small{font-size:11px;padding-left:7px}
+.ribbon{padding:10px 12px;gap:7px;min-height:55px}.cue{flex:1;gap:5px;flex-wrap:wrap;line-height:1.15}#place{font-size:13px}#actor{font-size:12px}#move{font-size:13px;white-space:normal}.cue i{height:12px}.rounds{margin:0 10px;gap:3px}.rounds button{padding:9px 2px}.rounds button b{font-size:12px}.transport button{padding:0 6px}.transport select{min-width:58px;padding:0 2px;font-size:12px}.side{margin:14px 9px 0}.sideTitle h2{font-size:17px}.entries{grid-template-columns:1fr;max-height:52vh}.entry{grid-template-columns:clamp(82px,25vw,130px) minmax(0,1fr) auto;padding:9px 8px;gap:12px}.foot{padding:0 14px;font-size:11px}.foot span:first-child{white-space:normal}.foot span:last-child{display:none}.tab{font-size:14px}.sideTitle{padding:12px 14px 8px}.tab{padding-bottom:11px}
+}
+@media (max-width:369px){.action select{max-width:79px}.head{padding:11px 8px}.match{font-size:18px}.entry{gap:8px}.tab{font-size:13px}.transport{gap:4px}}
+
+.start{isolation:isolate;background:#080c10}
+.start:before,.start:after{content:"";position:absolute;pointer-events:none;background:url("Duel-Cover.jpg") center/contain no-repeat;inset:0}
+.start:before{inset:-15px;background-size:cover;filter:blur(21px) brightness(.32)}
+.start>span{top:52%;z-index:1;padding:11px 18px;font-size:15px}
+.start small{font-size:12px}
+.posterFile{font-size:13px;color:var(--gold);white-space:nowrap;padding:6px 1px;text-decoration:underline;text-decoration-color:#957c5455;text-underline-offset:5px}
+.posterFile:hover{color:#fff2cb;text-decoration-color:currentColor}
+@media(max-width:800px){.start>span{top:49%;padding:8px 11px;gap:7px;font-size:13px}.start small{display:none}.foot{flex-wrap:wrap}.posterFile{font-size:12px}}
+@media(max-width:580px){.start>span{font-size:0;border-radius:50%;width:44px;height:44px;padding:0 0 0 2px;gap:0;justify-content:center}.start>span svg{width:16px;height:18px}.foot{margin-top:12px}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="head">
+<div class="identity">
+<div class="brand"><strong>次元擂台</strong><small>RIFT RUMBLE</small></div>
+<div class="heading"><h1 class="match">林黛玉 <b>VS</b> 派大星</h1>
+<div class="sub">泡泡环礁<em></em>五局三胜<em></em>60 FPS</div></div>
+</div>
+<div class="actions">
+<label class="action">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8"/></svg>
+<select id="quality" aria-label="画质"><option value="720p">流畅 720p</option><option value="1080p" selected>高清 1080p</option><option value="4K">超清 4K</option></select>
+</label>
+<a class="button" id="download" href="Daiyu-vs-Patrick.mp4" download aria-label="下载录像">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v14m-5-5 5 5 5-5M3 16v5h18v-5"/></svg>
+<span>下载录像</span></a>
+</div>
+</header>
+<div class="layout">
+<section class="watch" aria-label="对战录像">
+<div class="viewer">
+<video preload="metadata" id="film" playsinline controls poster="Duel-Cover.jpg" aria-label="林黛玉与派大星五局对决"></video>
+<button type="button" class="start" id="play" aria-label="播放完整对决">
+<span><svg width="14" height="14" viewBox="0 0 15 16" fill="currentColor" aria-hidden="true"><path d="M1 0 15 8 1 16z"/></svg>播放对决 <small>03:09</small></span>
+</button>
+<div id="message" class="message" hidden>视频载入失败。请切换画质或下载录像观看。</div>
+</div>
+<div class="ribbon">
+<div class="cue"><span id="place">开场</span><i></i><span id="actor"></span><span id="move">主菜单</span></div>
+<div class="transport">
+<button id="replay" title="重看当前招式或片段" aria-label="重看当前招式或片段">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 .8 6"/></svg><span>重看</span>
+</button>
+<select id="speed" aria-label="播放速度"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1.0×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2.0×</option></select>
+</div>
+</div>
+<nav class="rounds" id="rounds" aria-label="回合"></nav>
+</section>
+<aside class="side" aria-label="对决索引">
+<div class="sideTitle"><h2>回放索引</h2><span id="amount">12 个片段</span></div>
+<div class="tabs" role="tablist" aria-label="按进度或角色浏览">
+<button class="tab" role="tab" data-id="chapters" aria-selected="true">看点</button>
+<button class="tab" role="tab" data-id="lin" aria-selected="false">林黛玉</button>
+<button class="tab" role="tab" data-id="star" aria-selected="false">派大星</button>
+<button class="tab" role="tab" data-id="star2" aria-selected="false">肌肉形态</button>
+</div>
+<div class="list"><div class="entries" id="entries" role="tabpanel" aria-label="回放片段"></div></div>
+</aside>
+</div>
+<footer class="foot"><a class="posterFile" href="Duel-Cover.jpg" download="林黛玉VS派大星-4比3封面.jpg">下载 4∶3 封面</a><span>双人按键编排 · 实机录制　点击招式可从起手前回看</span><span>空格 播放或暂停　 ← → 快退或快进 5 秒</span></footer>
+</main>
+<script>
+const {frames,chapters,skill,cues}={"chapters":[{"key":"ch-0","frame":0,"seek":0,"still":78,"name":"主菜单","label":"双人对战","short":"菜单","tile":0},{"key":"ch-1","frame":111,"seek":111,"still":354,"name":"选择斗士","label":"林黛玉 VS 派大星","short":"选人","tile":1},{"key":"ch-2","frame":395,"seek":395,"still":664,"name":"选择场景","label":"泡泡环礁","short":"场景","tile":2},{"key":"ch-3","frame":783,"seek":783,"still":1026,"name":"第一局","label":"来电与屏风反击","short":"一","tile":3},{"key":"ch-4","frame":2398,"seek":2398,"still":3692,"name":"第二局","label":"半血变身与空中奇招","short":"二","tile":4},{"key":"ch-5","frame":4560,"seek":4560,"still":5360,"name":"第三局","label":"空投考卷与左右颠倒","short":"三","tile":5},{"key":"ch-6","frame":6680,"seek":6680,"still":6717,"name":"极限招架","label":"只剩 2 点体力","short":"","tile":6},{"key":"ch-7","frame":6973,"seek":6973,"still":7225,"name":"第四局","label":"水牢与断连","short":"四","tile":7},{"key":"ch-8","frame":7474,"seek":7474,"still":7531,"name":"原物奉还","label":"风墙弹回泡泡","short":"","tile":8},{"key":"ch-9","frame":8883,"seek":8883,"still":10005,"name":"决胜局","label":"再答一题","short":"五","tile":9},{"key":"ch-10","frame":10370,"seek":10370,"still":10685,"name":"倒拔垂杨柳","label":"满能量必杀","short":"","tile":10},{"key":"ch-11","frame":11098,"seek":11098,"still":766,"name":"赛后结算","label":"五局比分与连击统计","short":"结算","tile":11}],"skill":[{"key":"lin-0","id":"lin","k":0,"frame":3016,"seek":2983,"hit":3040,"still":3043,"stop":3080,"name":"绢扇拂花","label":"轻击 · 三连","r":2,"tile":12},{"key":"lin-1","id":"lin","k":1,"frame":1506,"seek":1433,"hit":1523,"still":1526,"stop":1563,"name":"葬花回风","label":"蓄力重击","r":1,"tile":13},{"key":"lin-2","id":"lin","k":2,"frame":4702,"seek":4669,"hit":4727,"still":4720,"stop":4767,"name":"落花笺","label":"原地技能","r":3,"tile":14},{"key":"lin-3","id":"lin","k":3,"frame":4988,"seek":4955,"hit":4993,"still":4994,"stop":5033,"name":"穿花步","label":"侧向技能","r":3,"tile":15},{"key":"lin-4","id":"lin","k":4,"frame":3520,"seek":3487,"hit":3522,"still":3527,"stop":3562,"name":"柳絮扶风","label":"上方技能","r":2,"tile":16},{"key":"lin-5","id":"lin","k":5,"frame":3418,"seek":3385,"hit":3425,"still":3428,"stop":3465,"name":"潇湘花阵","label":"下方技能","r":2,"tile":17},{"key":"lin-6","id":"lin","k":6,"frame":10447,"seek":10386,"hit":10713,"still":10690,"stop":10903,"name":"倒拔垂杨柳","label":"满能量必杀","r":5,"tile":18},{"key":"lin-8","id":"lin","k":8,"frame":2754,"seek":2721,"hit":2908,"still":2874,"stop":2965,"name":"黛玉葬花，连盆带人","label":"原地奇招","r":2,"tile":19},{"key":"lin-9","id":"lin","k":9,"frame":7509,"seek":7463,"hit":7657,"still":7570,"stop":7706,"name":"弱不禁十二级风","label":"向前奇招","r":4,"tile":20},{"key":"lin-10","id":"lin","k":10,"frame":1125,"seek":1104,"hit":1252,"still":1228,"stop":1300,"name":"早知你来，我就不来","label":"向后奇招","r":1,"tile":21},{"key":"lin-11","id":"lin","k":11,"frame":7111,"seek":7078,"hit":7258,"still":7216,"stop":7315,"name":"绛珠还泪，水漫大观园","label":"上方奇招","r":4,"tile":22},{"key":"lin-12","id":"lin","k":12,"frame":5466,"seek":5433,"hit":5589,"still":5573,"stop":5637,"name":"横竖都是你有理","label":"下方奇招","r":3,"tile":23},{"key":"lin-13","id":"lin","k":13,"frame":4082,"seek":4041,"hit":4226,"still":4168,"stop":4291,"name":"天上掉下个林妹妹","label":"空中奇招","r":2,"tile":24},{"key":"star-0","id":"star","k":0,"frame":1327,"seek":1294,"hit":1360,"still":1363,"stop":1400,"name":"点赞连拍","label":"轻击 · 三连","r":1,"tile":25},{"key":"star-1","id":"star","k":1,"frame":1998,"seek":1926,"hit":2015,"still":2017,"stop":2055,"name":"海星大回旋","label":"蓄力重击","r":1,"tile":26},{"key":"star-2","id":"star","k":2,"frame":1621,"seek":1588,"hit":1656,"still":1646,"stop":1696,"name":"打错电话啦","label":"原地技能","r":1,"tile":27},{"key":"star-3","id":"star","k":3,"frame":2974,"seek":2941,"hit":2980,"still":2982,"stop":3020,"name":"石头滑行","label":"侧向技能","r":2,"tile":28},{"key":"star-4","id":"star","k":4,"frame":3315,"seek":3282,"hit":3318,"still":3326,"stop":3358,"name":"水母升空","label":"上方技能","r":2,"tile":29},{"key":"star-5","id":"star","k":5,"frame":5143,"seek":5098,"hit":5146,"still":5148,"stop":5186,"name":"海星坐墩","label":"下方技能","r":3,"tile":30},{"key":"star-6","id":"star","k":6,"frame":2113,"seek":2088,"hit":2203,"still":2199,"stop":2243,"name":"石头砸场","label":"满能量必杀","r":1,"tile":31},{"key":"star-7","id":"star","k":7,"frame":3617,"seek":3545,"hit":3617,"still":3673,"stop":3704,"name":"半血变身","label":"第二阶段","r":2,"tile":32},{"key":"star-8","id":"star","k":8,"frame":2541,"seek":2508,"hit":2691,"still":2654,"stop":2740,"name":"蛋黄酱算乐器吗","label":"原地奇招","r":2,"tile":33},{"key":"star-9","id":"star","k":9,"frame":1758,"seek":1725,"hit":1874,"still":1840,"stop":1921,"name":"这不是我的钱包","label":"向前奇招","r":1,"tile":34},{"key":"star-10","id":"star","k":10,"frame":4768,"seek":4735,"hit":4930,"still":4909,"stop":4977,"name":"脑子寄存在家","label":"向后奇招","r":3,"tile":35},{"key":"star-11","id":"star","k":11,"frame":3130,"seek":3097,"hit":3254,"still":3192,"stop":3302,"name":"捞到一只大水母","label":"上方奇招","r":2,"tile":36},{"key":"star-12","id":"star","k":12,"frame":929,"seek":896,"hit":1063,"still":1024,"stop":1110,"name":"喂？这里是派大星","label":"下方奇招","r":1,"tile":37},{"key":"star-13","id":"star","k":13,"frame":5210,"seek":5164,"hit":5409,"still":5348,"stop":5459,"name":"一加一等于派大星","label":"空中奇招","r":3,"tile":38},{"key":"star2-0","id":"star2","k":0,"frame":3931,"seek":3898,"hit":3964,"still":3966,"stop":4004,"name":"点赞连拍","label":"轻击 · 三连","r":2,"tile":39},{"key":"star2-1","id":"star2","k":1,"frame":8171,"seek":8138,"hit":8182,"still":8185,"stop":8222,"name":"海星大回旋","label":"蓄力重击","r":4,"tile":40},{"key":"star2-2","id":"star2","k":2,"frame":9751,"seek":9718,"hit":9770,"still":9764,"stop":9810,"name":"打错电话啦","label":"原地技能","r":5,"tile":41},{"key":"star2-3","id":"star2","k":3,"frame":5930,"seek":5897,"hit":5934,"still":5937,"stop":5974,"name":"石头滑行","label":"侧向技能","r":3,"tile":42},{"key":"star2-4","id":"star2","k":4,"frame":10273,"seek":10240,"hit":10276,"still":10288,"stop":10316,"name":"水母升空","label":"上方技能","r":5,"tile":43},{"key":"star2-5","id":"star2","k":5,"frame":10128,"seek":10095,"hit":10135,"still":10138,"stop":10175,"name":"海星坐墩","label":"下方技能","r":5,"tile":44},{"key":"star2-6","id":"star2","k":6,"frame":8598,"seek":8565,"hit":8688,"still":8647,"stop":8728,"name":"石头砸场","label":"满能量必杀","r":4,"tile":45},{"key":"star2-8","id":"star2","k":8,"frame":7946,"seek":7913,"hit":8096,"still":8051,"stop":8145,"name":"吨装蛋黄酱","label":"原地奇招","r":4,"tile":46},{"key":"star2-9","id":"star2","k":9,"frame":5981,"seek":5948,"hit":6097,"still":6060,"stop":6144,"name":"健身卡也不是我的","label":"向前奇招","r":3,"tile":47},{"key":"star2-10","id":"star2","k":10,"frame":6480,"seek":6447,"hit":6642,"still":6601,"stop":6689,"name":"脑肌急转弯","label":"向后奇招","r":3,"tile":48},{"key":"star2-11","id":"star2","k":11,"frame":8309,"seek":8276,"hit":8456,"still":8436,"stop":8481,"name":"水母硬拉世界纪录","label":"上方奇招","r":4,"tile":49},{"key":"star2-12","id":"star2","k":12,"frame":3725,"seek":3692,"hit":3856,"still":3813,"stop":3903,"name":"拨号拔河冠军","label":"下方奇招","r":2,"tile":50},{"key":"star2-13","id":"star2","k":13,"frame":9856,"seek":9807,"hit":10055,"still":10006,"stop":10105,"name":"知识就是肌肉","label":"空中奇招","r":5,"tile":51}],"frames":11321,"cues":[{"a":0,"b":111,"actor":"","line":"双人对战","keys":[]},{"a":111,"b":395,"actor":"","line":"选择斗士","keys":[]},{"a":395,"b":701,"actor":"","line":"选择场景 · 泡泡环礁","keys":[]},{"a":701,"b":783,"actor":"","line":"林黛玉 VS 派大星","keys":[]},{"a":783,"b":914,"actor":"","line":"第一局","keys":[]},{"a":923,"b":1110,"actor":"派大星","line":"喂？这里是派大星","keys":["star-12"]},{"a":1122,"b":1301,"actor":"林黛玉","line":"早知你来，我就不来","keys":["lin-10"]},{"a":1322,"b":1416,"actor":"派大星","line":"点赞连拍","keys":["star-0"]},{"a":1461,"b":1595,"actor":"林黛玉","line":"葬花回风","keys":["lin-1"]},{"a":1616,"b":1698,"actor":"派大星","line":"打错电话啦","keys":["star-2"]},{"a":1703,"b":1755,"actor":"林黛玉","line":"近身拆投","keys":[]},{"a":1755,"b":1922,"actor":"派大星","line":"这不是我的钱包","keys":["star-9"]},{"a":1928,"b":1966,"actor":"派大星","line":"精准招架","keys":[]},{"a":1966,"b":2084,"actor":"派大星","line":"海星大回旋","keys":["star-1"]},{"a":2110,"b":2210,"actor":"派大星","line":"石头砸场","keys":["star-6"]},{"a":2398,"b":2533,"actor":"","line":"第二局","keys":[]},{"a":2538,"b":2740,"actor":"派大星","line":"蛋黄酱算乐器吗","keys":["star-8"]},{"a":2751,"b":2966,"actor":"林黛玉","line":"黛玉葬花，连盆带人","keys":["lin-8"]},{"a":2969,"b":3016,"actor":"派大星","line":"石头滑行","keys":["star-3"]},{"a":3016,"b":3116,"actor":"林黛玉","line":"绢扇拂花","keys":["lin-0"]},{"a":3127,"b":3302,"actor":"派大星","line":"捞到一只大水母","keys":["star-11"]},{"a":3310,"b":3390,"actor":"派大星","line":"水母升空","keys":["star-4"]},{"a":3413,"b":3493,"actor":"林黛玉","line":"潇湘花阵","keys":["lin-5"]},{"a":3516,"b":3602,"actor":"林黛玉","line":"柳絮扶风","keys":["lin-4"]},{"a":3617,"b":3707,"actor":"派大星","line":"半血变身","keys":["star-7"]},{"a":3720,"b":3904,"actor":"肌肉派大星","line":"拨号拔河冠军","keys":["star2-12"]},{"a":3928,"b":4047,"actor":"肌肉派大星","line":"点赞连拍","keys":["star2-0"]},{"a":4056,"b":4294,"actor":"林黛玉","line":"天上掉下个林妹妹","keys":["lin-13"]},{"a":4310,"b":4411,"actor":"林黛玉","line":"绢扇拂花 → 葬花回风 → 强化穿花步","keys":[]},{"a":4560,"b":4693,"actor":"","line":"第三局","keys":[]},{"a":4699,"b":4765,"actor":"林黛玉","line":"落花笺","keys":["lin-2"]},{"a":4765,"b":4970,"actor":"派大星","line":"脑子寄存在家","keys":["star-10"]},{"a":4980,"b":5027,"actor":"林黛玉","line":"穿花步","keys":["lin-3"]},{"a":5027,"b":5100,"actor":"林黛玉","line":"近身背投","keys":[]},{"a":5113,"b":5189,"actor":"派大星","line":"海星坐墩","keys":["star-5"]},{"a":5192,"b":5459,"actor":"派大星","line":"一加一等于派大星","keys":["star-13"]},{"a":5463,"b":5644,"actor":"林黛玉","line":"横竖都是你有理","keys":["lin-12"]},{"a":5652,"b":5731,"actor":"派大星","line":"近身背投","keys":[]},{"a":5745,"b":5823,"actor":"林黛玉","line":"扇缘低扫","keys":[]},{"a":5828,"b":5920,"actor":"派大星","line":"半血变身","keys":[]},{"a":5926,"b":5978,"actor":"肌肉派大星","line":"石头滑行","keys":["star2-3"]},{"a":5978,"b":6142,"actor":"肌肉派大星","line":"健身卡也不是我的","keys":["star2-9"]},{"a":6142,"b":6333,"actor":"林黛玉","line":"弱不禁十二级风","keys":["lin-9"]},{"a":6368,"b":6439,"actor":"林黛玉","line":"空中轻击","keys":[]},{"a":6476,"b":6687,"actor":"肌肉派大星","line":"脑肌急转弯","keys":["star2-10"]},{"a":6698,"b":6802,"actor":"林黛玉","line":"精准招架 → 蓄力葬花回风","keys":[]},{"a":6973,"b":7104,"actor":"","line":"第四局","keys":[]},{"a":7107,"b":7315,"actor":"林黛玉","line":"绛珠还泪，水漫大观园","keys":["lin-11"]},{"a":7336,"b":7414,"actor":"派大星","line":"强化打错电话啦","keys":[]},{"a":7424,"b":7489,"actor":"林黛玉","line":"断连反击","keys":[]},{"a":7498,"b":7702,"actor":"林黛玉","line":"弱不禁十二级风 · 原物奉还","keys":["lin-9"]},{"a":7737,"b":7827,"actor":"林黛玉","line":"近身背投","keys":[]},{"a":7836,"b":7932,"actor":"派大星","line":"半血变身","keys":[]},{"a":7943,"b":8151,"actor":"肌肉派大星","line":"吨装蛋黄酱","keys":["star2-8"]},{"a":8160,"b":8238,"actor":"肌肉派大星","line":"海星大回旋","keys":["star2-1"]},{"a":8238,"b":8306,"actor":"林黛玉","line":"强化落花笺","keys":[]},{"a":8306,"b":8498,"actor":"肌肉派大星","line":"水母硬拉世界纪录","keys":["star2-11"]},{"a":8508,"b":8590,"actor":"林黛玉","line":"绢扇拂花 → 穿花步","keys":[]},{"a":8595,"b":8695,"actor":"肌肉派大星","line":"石头砸场","keys":["star2-6"]},{"a":8883,"b":9020,"actor":"","line":"决胜局","keys":[]},{"a":9030,"b":9101,"actor":"林黛玉","line":"跳过泡泡 · 空中轻击","keys":[]},{"a":9104,"b":9174,"actor":"派大星","line":"低扫","keys":[]},{"a":9187,"b":9279,"actor":"派大星","line":"点赞连拍 → 海星大回旋","keys":[]},{"a":9290,"b":9479,"actor":"林黛玉","line":"早知你来，我就不来","keys":[]},{"a":9500,"b":9607,"actor":"林黛玉","line":"绢扇拂花 → 葬花回风 → 强化柳絮扶风","keys":[]},{"a":9647,"b":9745,"actor":"派大星","line":"半血变身","keys":[]},{"a":9746,"b":9829,"actor":"肌肉派大星","line":"打错电话啦","keys":["star2-2"]},{"a":9831,"b":10108,"actor":"肌肉派大星","line":"知识就是肌肉","keys":["star2-13"]},{"a":10123,"b":10182,"actor":"肌肉派大星","line":"海星坐墩","keys":["star2-5"]},{"a":10182,"b":10258,"actor":"林黛玉","line":"葬花回风","keys":[]},{"a":10268,"b":10372,"actor":"肌肉派大星","line":"水母升空","keys":["star2-4"]},{"a":10438,"b":10904,"actor":"林黛玉","line":"倒拔垂杨柳","keys":["lin-6"]},{"a":11098,"b":11277,"actor":"","line":"赛后结算","keys":[]}]}
+
+const $=id=>document.getElementById(id)
+const film=$('film'),quality=$('quality'),speed=$('speed'),entries=$('entries'),play=$('play')
+const files={'1080p':'Daiyu-vs-Patrick.mp4','720p':'Daiyu-vs-Patrick-720p.mp4','4K':'Daiyu-vs-Patrick-4K.mp4'}
+const sizes={'1080p':'368 MB','720p':'95 MB','4K':'1.90 GB'}
+const roundList=chapters.filter(c=>[0,3,4,5,7,9,11].includes(c.tile))
+const tabBtns=[...document.querySelectorAll('.tab')]
+const timer=f=>String(Math.floor(Math.round(f/60)/60)).padStart(2,'0')+':'+String(Math.round(f/60)%60).padStart(2,'0')
+const small=matchMedia('(max-width:720px)')
+const find=(arr,f)=>arr.reduce((last,s)=>s.frame<=f?s:last,arr[0])
+let pane='chapters',tabKey='',selected=null,previousCue=null,take=null,started=false,clipStart=0
+let waitFor=null,revision=0,manualUntil=0,trackingFrame
+const fps=60
+function currentChapter(f){
+ const c=find(roundList,f)
+ return c.tile===0?'开场':c.tile===11?'结算':c.name
+}
+function selectRow(key,follow=true){
+ if(key===tabKey)return
+ tabKey=key
+ let active
+ for(const btn of entries.children){
+  const on=btn.dataset.key===key
+  btn.setAttribute('aria-current',String(on))
+  if(on)active=btn
+ }
+ if(active&&follow&&Date.now()>manualUntil&&!entries.contains(document.activeElement)){
+  const top=active.offsetTop,bottom=top+active.offsetHeight
+  if(top<entries.scrollTop||bottom>entries.scrollTop+entries.clientHeight)
+   entries.scrollTop=Math.max(0,top-entries.clientHeight*.33)
+ }
+}
+function show(f=Math.round(film.currentTime*fps)){
+ const ch=find(chapters,f),r=find(roundList,f)
+ let mark=cues.find(c=>c.a<=f&&c.b>f)
+ const segment=skill.find(s=>s.frame<=f&&s.stop>f)
+ if(selected&&(f<selected.seek-3||f>(selected.stop??selected.seek+60)))selected=null
+ if(selected?.id&&f>=selected.seek&&f<selected.frame){
+  mark=cues.find(c=>c.keys.includes(selected.key)&&c.a<=selected.frame&&c.b>selected.frame)||mark
+ }
+ const key=pane==='chapters'?ch.key:(selected?.id===pane?selected.key:segment?.id===pane?segment.key:'')
+ selectRow(key,pane==='chapters')
+ if(take!==r){
+  take=r
+  $('place').textContent=currentChapter(f)
+  for(const btn of $('rounds').children)btn.setAttribute('aria-current',String(btn.dataset.key===r.key))
+ }
+ const now=mark||ch
+ if(previousCue!==now){
+  previousCue=now
+  $('actor').textContent=mark?.actor||''
+  $('actor').style.color=mark?.actor==='林黛玉'?'var(--rose)':'var(--sea)'
+  $('move').textContent=mark?.line||((r.tile===11||f<783)?ch.name:r.label)
+  const byMove=mark?.keys.length?skill.find(s=>s.key===mark.keys[0]):null
+  clipStart=byMove&&Math.abs(byMove.frame-mark.a)<55?byMove.seek:mark?Math.max(0,mark.a-(mark.actor?30:0)):ch.frame
+ }
+}
+function watch(){
+ cancelAnimationFrame(trackingFrame)
+ show()
+ if(!film.paused&&!film.ended)trackingFrame=requestAnimationFrame(watch)
+}
+function begin(){
+ if(film.error)return
+ play.hidden=true
+ film.controls=true
+ started=true
+ const r=revision
+ film.playbackRate=Number(speed.value)
+ film.play().catch(err=>{
+  if(r!==revision||err.name==='AbortError')return
+  film.controls=true
+  if(!film.error)play.hidden=false
+ })
+}
+function jump(frame,autostart=true){
+ const t=Math.max(0,Math.min((frames-1)/fps,frame/fps))
+ if(film.readyState===0)waitFor=t
+ else{waitFor=null;film.currentTime=t}
+ show(Math.round(t*fps))
+ if(autostart)begin()
+}
+function pick(s){
+ selected=s
+ jump(s.seek)
+ if(small.matches&&film.getBoundingClientRect().top<-30)document.querySelector('.viewer').scrollIntoView({block:'start'})
+}
+function build(id){
+ pane=id
+ for(const tab of tabBtns){
+  tab.setAttribute('aria-selected',String(tab.dataset.id===id))
+  tab.tabIndex=tab.dataset.id===id?0:-1
+ }
+ const group=id==='chapters'?chapters:skill.filter(s=>s.id===id).sort((a,b)=>a.frame-b.frame)
+ $('amount').textContent=id==='chapters'?'39 招 · 1 次变身':id==='star'?'13 招 · 1 次变身':'13 招'
+ entries.replaceChildren()
+ entries.setAttribute('aria-label',tabBtns.find(t=>t.dataset.id===id).textContent+'回放列表')
+ for(const s of group){
+  const row=document.createElement('button')
+  row.className='entry'
+  row.dataset.key=s.key
+  const pos=(s.tile%4)*100/3+'% '+Math.floor(s.tile/4)*100/12+'%'
+  const desc=id==='chapters'?s.label:currentChapter(s.frame)+' · '+s.label
+  row.innerHTML=`<span class="shot" style="background-position:${pos}" aria-hidden="true"></span><span class="desc"><strong>${s.name}</strong><small>${desc}</small></span><time>${timer(s.seek)}</time>`
+  row.addEventListener('click',()=>pick(s))
+  entries.append(row)
+ }
+ entries.scrollTop=0
+ tabKey='-'
+ show()
+ const focused=entries.querySelector('[aria-current=true]')
+ if(focused)entries.scrollTop=Math.max(0,focused.offsetTop-entries.clientHeight*.28)
+}
+function source(id){
+ const oldTime=waitFor??film.currentTime
+ const resume=started&&!film.paused&&!film.ended
+ revision++
+ quality.value=id
+ $('message').hidden=true
+ $('download').href=files[id]
+ $('download').title='下载 '+id+' · '+sizes[id]
+ $('download').setAttribute('aria-label',$('download').title)
+ waitFor=oldTime
+ film.src=files[id]
+ film.load()
+ if(resume)begin()
+}
+for(const [i,b] of tabBtns.entries()){
+ b.onclick=()=>build(b.dataset.id)
+ b.onkeydown=e=>{
+  if(!['ArrowLeft','ArrowRight'].includes(e.code))return
+  e.preventDefault()
+  const tab=tabBtns[(i+(e.code==='ArrowLeft'?3:1))%4]
+  tab.focus();tab.click()
+ }
+}
+for(const [i,s] of roundList.entries()){
+ const b=document.createElement('button')
+ b.dataset.key=s.key
+ b.innerHTML=`<b>${i===0?'开场':i===6?'结算':s.name}</b><small>${timer(s.seek)}</small>`
+ b.onclick=()=>pick(s)
+ $('rounds').append(b)
+}
+entries.addEventListener('wheel',()=>manualUntil=Date.now()+7000,{passive:true})
+entries.addEventListener('touchstart',()=>manualUntil=Date.now()+7000,{passive:true})
+film.addEventListener('loadedmetadata',()=>{
+ if(waitFor!==null){
+  const t=waitFor
+  waitFor=null
+  if(t>0)film.currentTime=t
+ }
+ film.playbackRate=Number(speed.value)
+ show()
+})
+film.addEventListener('playing',()=>{play.hidden=true;film.controls=true;watch()})
+film.addEventListener('timeupdate',()=>show())
+film.addEventListener('seeked',()=>show())
+film.addEventListener('pause',()=>show())
+film.addEventListener('error',()=>{if(film.error)$('message').hidden=false})
+film.addEventListener('ratechange',()=>{
+ if(film.readyState>0&&[...speed.options].some(o=>+o.value===film.playbackRate))speed.value=String(film.playbackRate)
+})
+film.controls=false
+play.onclick=()=>{begin();play.blur()}
+$('replay').onclick=()=>jump(selected?.seek??clipStart)
+quality.onchange=()=>source(quality.value)
+speed.onchange=()=>{film.defaultPlaybackRate=film.playbackRate=Number(speed.value)}
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('video,input,select,button,a'))return
+ if(e.code==='Space'){e.preventDefault();film.paused?begin():film.pause()}
+ if(['ArrowLeft','ArrowRight'].includes(e.code)){
+  e.preventDefault()
+  jump(film.currentTime*fps+(e.code==='ArrowLeft'?-300:300),!film.paused)
+ }
+})
+build(pane)
+source(small.matches||navigator.connection?.saveData?'720p':'1080p')
+function hashCue(){
+ const item=[...skill,...chapters].find(s=>s.key===location.hash.slice(1))
+ if(!item)return
+ build(item.id||'chapters')
+ selected=item
+ play.hidden=true;film.controls=true
+ jump(item.seek,false)
+}
+hashCue()
+window.addEventListener('hashchange',hashCue)
+</script>
+</body>
+</html>

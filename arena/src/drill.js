@@ -16,9 +16,9 @@ export function trial(act,emit,alternate=false,mirror=false){
   // Still animate idle and the stage, without a time limit.
   if(age<0)f.left=99
   const partner={}
-  if(id==='salon'&&age>=0)partner.guard=true
+  if(['salon','bag','solo','desk'].includes(id)&&age>=0)partner.guard=true
   if(age===9&&id==='screen')partner.light=true
-  if(age===1&&['luna','jelly','flood'].includes(id))partner.jump=true
+  if(age===1&&['luna','jelly','flood','lanterns','rocket','tipoff'].includes(id))partner.jump=true
   const old=f.cut
   if(f.cut?.quiz){partner.left=input.left;partner.right=input.right}
   f.update([age===0?input:{trick:!!input.trick,jump:act.k===13&&age<0&&input.jump},partner])

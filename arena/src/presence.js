@@ -5,6 +5,7 @@ const mix=(a,b,w)=>a+(b-a)*w
 function blend(out,pose,weight){
  for(let i=0;i<12;i++)out[i]+=weight*(pose[i]-out[i])
 }
+import {rests,onStage} from './recruit-motion.js'
 const atEase=[
  [9,-16,-4,.29,.14, .27,-.64,.21, -.21,-.11,.63,21],
  [4,-6,-2,.09,.1, .41,-.49,.62, .35,-.36,.58,8],
@@ -28,6 +29,8 @@ const choose=[
  [.87,-2,14,-4,.05,.02,.43,-.56,.56,.37,-.56,.19,36],
  [1.46,2,10,-3,.13,.04,.36,-.65,.54,.21,-.6,.19,21]]
 ]
+atEase.push(...rests)
+choose.push(...onStage)
 export function selection(body,p){
  const a=p.presentation,c=p.c,d=p.dir,star=c===1
  const t=a.still?.35:a.time,enter=a.still?0:1-ramp(a.entry,0,.49),locked=a.hold?(a.still?1:ramp(a.mark,.01,.24)):0
@@ -43,7 +46,7 @@ export function selection(body,p){
  body[6]+=.058*sin(t*2.84+p.i+.63);body[7]+=.041*tilt
  body[9]+=.056*sin(t*2.84+p.i+2.06);body[10]+=.053*breath
  body[11]+=(c===2?10:4)*sin(t*1.64+.6)
- return {face:d*([.51,.36,.41][c]+.067*tilt+enter*.29-locked*.07),
+ return {face:d*([.51,.36,.41,.39,.44,.33][c]+.067*tilt+enter*.29-locked*.07),
   chin:enter*14+breath*1.43+(star?-2:c===2?4:8)+(a.hold?7*sin(beat*7)*Math.exp(-beat*1.9):0),
   gaze:d*(star?9:15)+2*sin(t*1.76),lift:star?(a.hold&&!a.still?.083*max(0,sin((a.mark-.25)*8))*ramp(.73-a.mark,0,.09):.012+.014*breath):0}
 }

@@ -35,14 +35,15 @@ const picker=`
  #showcase .heading{display:none}
  #showcase select{padding:.44em .4em;font-size:.91rem}
  #showcase header,#showcase footer{gap:.4em;padding-inline:2vw}
- #showcase .pick{gap:.3em}
+ #showcase .pick{gap:.3em;min-width:0}
+ #showcase .pick select{min-width:0;text-overflow:ellipsis}
  #showcase header button,#showcase footer button{min-width:3em;padding:.43em}
  #showcase button#leave{font-size:.92rem}
 }
 @media(max-width:575px){
  #showcase header{flex-wrap:wrap}
- #showcase .pick{width:100%;justify-content:space-between}
- #showcase select{max-width:35vw;font-size:12px}
+ #showcase .pick{width:100%;display:grid;grid-template-columns:2.1em minmax(0,.84fr) minmax(0,1.27fr) 2.1em 3.7em 4.45em}
+ #showcase select{max-width:100%;width:100%;font-size:12px}
  #showcase #leave{margin-left:auto}
  #showcase output{display:none}
  #showcase .pick button{min-width:1.75em;padding:.38em}
@@ -79,7 +80,7 @@ export async function preview(view,params){
  let mirror=params.get('side')==='2'
  let demo,act=getAct(params),playing=false,speed=1,stamped=0,last=0,frame=0,quiet=0,busy=true,all=false
  document.body.className='previewing'
- $('#app').innerHTML='<style>'+style+picker+settings+'</style><div id="showcase"><header><div class="heading"><p></p><h2></h2></div><div class="pick"><button id="prev" aria-label="上一招">‹</button><select id="performer" aria-label="角色形态"><option value="lin">林黛玉</option><option value="iori">八神庵</option><option value="star">派大星</option><option value="star2">派大星 · 肌肉</option></select><select id="technique" aria-label="选择招式"></select><button id="next" aria-label="下一招">›</button><button id="flip" aria-pressed="false" title="左右换边">换边</button><button id="series" aria-pressed="false">连播</button></div><button id="leave">返回对战</button></header><button id="still" disabled>布景中…</button><div id="moveInfo" hidden></div><footer><button id="play" disabled>播放</button><button id="again" disabled>重播</button><input id="seek" type="range" value="0" min="0" step="1" aria-label="动作时间轴"><output></output><button id="rate">1 ×</button><button id="boothBtn">配音</button><button id="voice">声音开</button></footer></div>'
+ $('#app').innerHTML='<style>'+style+picker+settings+'</style><div id="showcase"><header><div class="heading"><p></p><h2></h2></div><div class="pick"><button id="prev" aria-label="上一招">‹</button><select id="performer" aria-label="角色形态"><option value="lin">林黛玉</option><option value="iori">八神庵</option><option value="star">派大星</option><option value="star2">派大星 · 肌肉</option><option value="zhuge">诸葛亮</option><option value="cai">蔡徐坤 · 篮球精灵</option><option value="lu">卢本伟 · 直播机甲</option></select><select id="technique" aria-label="选择招式"></select><button id="next" aria-label="下一招">›</button><button id="flip" aria-pressed="false" title="左右换边">换边</button><button id="series" aria-pressed="false">连播</button></div><button id="leave">返回对战</button></header><button id="still" disabled>布景中…</button><div id="moveInfo" hidden></div><footer><button id="play" disabled>播放</button><button id="again" disabled>重播</button><input id="seek" type="range" value="0" min="0" step="1" aria-label="动作时间轴"><output></output><button id="rate">1 ×</button><button id="boothBtn">配音</button><button id="voice">声音开</button></footer></div>'
  const panel=$('#showcase'),still=$('#still'),slider=$('#seek'),play=$('#play')
  if(capture)panel.style.display='none'
  const box=capture?null:booth(panel,sound,view,()=>act,pause)

@@ -13,6 +13,9 @@ export const gestures={
  draw:[['chime',.111,1.16],['glint',.071,1.24,.054],['flipPage',.158,1.27,0,-.65,1.2]],
  lin:[['qin',.193,1.31],['leaf',.169,.91,.02,.51,-1.16],['silk',.14,.74,.084],['chime',.091,1.69,.18]],
  star:[['splat',.154,.85],['bubble',.137,.73,.058],['bubble',.13,1.33,.15],['spring',.081,1.3,.173]],
+ zhuge:[['plume',.183,1.12],['bamboo',.109,.95,.056],['qin',.13,.87,.146]],
+ cai:[['dribble',.168,1.17],['sneaker',.109,1.27,.104],['dribble',.14,.93,.207]],
+ lu:[['clack',.144,1.01],['clack',.128,1.26,.048],['login',.153,.94,.127]],
  iori:[['chain',.12,.91],['slapBass',.193,.81,.032],['ember',.142,.96,.061,-.33,.61],['flare',.098,1.31,.13]],
  court:[['reed',.136,.98],['leaf',.15,.93,.023,-.5,1],['qin',.161,1.18,.14],['chime',.071,.93,.35]],
  reef:[['tide',.185,.87,0,.52,-1.1],['bubble',.12,1.68,.15],['bubble',.1,.86,.22],['foam',.066,.69,.23]],
@@ -36,7 +39,7 @@ export const gestures={
  bell:[['watchBell',.186,1],['grit',.049,1.48,.021]],
  recover:[['glint',.087,1.29],['silk',.115,1.31,.036],['chime',.065,1.59,.122]],
 }
-const ui=('tick in out seal block draw lin star iori court reef neon vs round').split(' ')
+const ui=('tick in out seal block draw lin star iori zhuge cai lu court reef neon vs round').split(' ')
 export class RingAudio{
  constructor(s){this.s=s;this.cache=new Map();this.reset()}
  reset(){

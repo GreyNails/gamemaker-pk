@@ -1,5 +1,5 @@
 """Legacy 53-take importer for the old Mandarin-only pack.
-For the current 94-take game, use tools/prepare-dialogue.py instead.
+For the current 148-take game, use tools/prepare-dialogue.py instead.
 
 Use one WAV per performed take under the folder passed on the command line.
 The runtime also accepts individual audio overrides without this build step.

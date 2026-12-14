@@ -1,5 +1,6 @@
 // Slots 0–6 are the original attacks, slot 7 is reserved for the transformation.
 // Directions are relative to the rival, even when walking backwards.
+import {newLines,newCuts} from './expansion.js'
 export const cuts=[
  [
   ['riff','暴走贝斯独奏','节奏连击','中距离命中后跟着三个拍点再按奇招，每拍追加 2 点。',3.58,2.35,16,10,2.94],
@@ -22,7 +23,8 @@ export const cuts=[
   ['flood','绛珠还泪，水漫大观园','水牢压落','一滴泪化水牢，把空中目标压落，浪头推到场边。',4.65,3.42,27,14,2.96],
   ['ink','横竖都是你有理','落印封招','横竖两笔打落红印，封住技能、奇招和必杀 2.4 秒。防御会损失 74 点护盾。',2.77,2.08,20,12,2.53],
   ['sister','天上掉下个林妹妹','高空定点','跳起后乘云锁定落点，起手越高伤害越大，最高追加 6 点。离开花影可躲。',4.45,3.18,27,11,3.05]
- ]
+ ],
+ ...newCuts
 ].map((row,c)=>row.map(([id,name,type,tip,range,span,wind,damage,length],j)=>({
  id,name,type,tip,range,span,wind,damage,frames:Math.round(length*60),k:8+j,c
 })))
@@ -32,8 +34,9 @@ export const cutLabels=['原地奇招','向前奇招','向后奇招','上方奇�
 export const cutButtons=[{}, {right:true},{left:true},{up:true},{down:true},{}]
 export const cutOf=(c,k)=>cuts[c][k-8]
 export const cutName=(c,k,powered=false)=>c===1&&powered?muscleNames[k-8]:cutOf(c,k).name
-export const voiceId=(c,phase=1)=>c===0?'iori':c===2?'lin':phase===2?'star2':'star'
+export const voiceId=(c,phase=1)=>c===1&&phase===2?'star2':['iori','star','lin','zhuge','cai','lu'][c]
 export const lines={
+ ...newLines,
  lin:['瞧招。','你也配？','接着。','借过。','风起。','花落。','今日不葬花，拔柳！','',
   '花落了，你也下去吧。','我身子弱，风得大些。','早知你来，我就不来了。','欠的眼泪，今儿一并还你！','横竖，都是你有理。','天上掉下个林妹妹，接住了！'],
  iori:['滚！','让开！','走。','慢了。','上去！','中计了。','月亮，熄灯了。','',

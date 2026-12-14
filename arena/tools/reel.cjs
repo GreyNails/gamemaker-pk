@@ -13,7 +13,7 @@ function card(a,n){
  layer.width=scene.width;layer.height=scene.height
  const ctx=layer.getContext('2d')
  ctx.drawImage(scene,0,0);ctx.drawImage(document.querySelector('#fx'),0,0);ctx.scale(layer.width/1280,layer.height/720)
- const t=n/a.frames,accent=['#d19dfa','#8eedf1','#ffbdd0'][a.c]
+ const t=n/a.frames,accent=['#d19dfa','#8eedf1','#ffbdd0','#83f7cf','#ffab55','#73c8ff'][a.c]
  const shade=ctx.createLinearGradient(0,720,0,555)
  shade.addColorStop(0,'#030814ef');shade.addColorStop(.54,'#03081488');shade.addColorStop(1,'#03081400')
  ctx.fillStyle=shade;ctx.fillRect(0,555,1280,165)
@@ -25,7 +25,7 @@ function card(a,n){
  ctx.textAlign='right';ctx.font='bold 20px "Noto Sans CJK SC",sans-serif'
  ctx.fillText(a.entry?'生命值 ≤ 50':(['J × 3','K　长按','L','→ ＋ L','↑ ＋ L','↓ ＋ L','U','','O','前 ＋ O','后 ＋ O','↑ ＋ O','↓ ＋ O','起跳后 O'][a.k]),1230,668)
  ctx.font='bold 15px Arial';ctx.fillStyle='#f7dfaa'
- ctx.fillText(String(a.index+1).padStart(2,'0')+'    /    '+a.total,1230,633)
+ ctx.fillText(String(a.number).padStart(2,'0')+'    /    '+a.total,1230,633)
  ctx.shadowBlur=0
  ctx.fillStyle='#fff3da48';ctx.fillRect(48,695,1182,2)
  ctx.fillStyle=a.powered?'#ffce7e':accent;ctx.fillRect(48,695,1182*t,2)
@@ -33,12 +33,15 @@ function card(a,n){
 }
 ;(async()=>{
  const {acts,stageAct}=await import('../src/demonstration.js')
- const events=[],times=[],timeline=[]
+ // The original 53 chapters and the expansion are separate downloads.
+ // Keep absolute chapter ids for the engine and local times for each MP4.
+ const reel=acts.filter(a=>(a.c>=3)===!!process.env.RECRUITS)
+ const events=[],times=[]
  let offset=0
- for(const a of acts){
+ for(const a of reel){
   let n=0
   const {f,step}=stageAct(a,e=>events.push({at:(offset+n)/60,e}))
-  a.offset=offset;a.total=acts.length
+  a.offset=offset;a.total=reel.length;a.number=times.length+1
   times.push([a.index,offset/60,a.fighter,a.name])
   for(n=1;n<a.frames;n++)step(n)
   if(!a.entry&&f.players[0].total===0)throw Error('Missed '+a.name)
@@ -48,7 +51,8 @@ function card(a,n){
  if(!process.env.NOMETA)fs.writeFileSync(path.join(folder,'chapters.json'),JSON.stringify(times))
  console.log('frames',offset/stride,'duration',offset/60,'events',events.length)
  if(process.env.META)return
- const list=process.env.ACTS?process.env.ACTS.split(',').map(Number):acts.map(a=>a.index)
+ const list=process.env.ACTS?process.env.ACTS.split(',').map(Number):reel.map(a=>a.index)
+ if(!list.length||list.some(i=>!reel.includes(acts[i])))throw Error('Check ACTS and RECRUITS for this reel')
  const renderer=process.env.ARENA_GPU==='vulkan'?
   ['--use-angle=vulkan','--enable-features=Vulkan','--disable-vulkan-surface','--disable-features=UseSkiaRenderer','--disable-software-rasterizer','--enable-gpu','--ignore-gpu-blocklist']:
   ['--use-angle=swiftshader','--enable-unsafe-swiftshader']

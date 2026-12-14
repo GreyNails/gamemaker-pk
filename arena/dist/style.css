@@ -729,6 +729,18 @@ body.audioOnly{min-height:100dvh;background:linear-gradient(90deg,#07060bea,#080
 .audioOnly .noRenderer :is(a,button){display:inline-block;vertical-align:middle;background:#190f0be6;border:1px solid var(--ore);color:#f1d291;margin:.3em .9em .3em 0;padding:.63em 1.3em;min-height:2.7em;font:700 1em var(--serif)}
 .audioOnly .noRenderer :is(a,button):hover{background:#61311e}
 .audioOnly .recordCaption button{display:none}
+/* Studio portraits have different framing from the standing gallery art. */
+.faceTile .who3 img{width:213%;left:-56.5%;top:-1%}
+.faceTile .who4 img,.faceTile .who5 img{width:151%;left:-25.5%;top:-10%}
+.thumb.who3{background:radial-gradient(ellipse at center,#416b5a,#142020)}
+.thumb.who4{background:radial-gradient(ellipse at center,#825131,#241711)}
+.thumb.who5{background:radial-gradient(ellipse at center,#2f4680,#191f29)}
+.split .thumb.who3 img{width:163%;left:-31.5%;top:-2%}
+.split .thumb.who4 img,.split .thumb.who5 img{width:122%;left:-11%;top:0}
+@media(max-aspect-ratio:1/1){
+ .split .thumb.who3 img{width:270%;left:-85%}
+ .split .thumb.who4 img,.split .thumb.who5 img{width:186%;left:-43%;top:5%}
+}
 
 /* Fight overlay. Keep the centre of the frame clear for footwork, including
    the per-player bars on 4:3 cabinets. */
@@ -935,4 +947,17 @@ body.playing #app {isolation:isolate}
  #modal .voiceLink,#modal .recordCaption{font-size:.9em;line-height:1.45}
  .takeTable{height:clamp(11em,32vh,25em)}
  #modal .takeTable button.recordLine{gap:.5em;padding:.9em .25em .9em .5em;grid-template-columns:1.45em 30% 1fr 1em}
+}
+.crestFace.zhuge img{width:394%;--crop-y:36%}
+.crestFace.cai img,.crestFace.lu img{width:213%;--crop-y:28%}
+.recordArt.zhuge img,.recordArt.cai img,.recordArt.lu img{object-position:50% 4%}
+.castTabs,.recordArt + .tabs{flex-wrap:wrap}
+.tabs.playback{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.33em}
+.tabs.playback button{padding:.36em .2em}
+.tabs.playback button:last-child{grid-column:span 2}
+.tabs.roleTabs button{padding:.4rem .44rem}
+@media(max-width:800px){
+ .tabs.roleTabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.29em}
+ .tabs.roleTabs button{padding:.37rem .1rem}
+ .guide .castTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.33em}
 }

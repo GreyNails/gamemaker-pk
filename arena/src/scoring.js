@@ -1,6 +1,15 @@
 // Four cue points per cut. Pitch follows the action, pan follows the
 // performer, and every hit is driven by its own simulation frame.
 const themes={
+ fleet:['plume','tide','wood','gong'],gate:['hinge','qin','bamboo','hinge'],
+ debate:['bamboo','flipPage','ink','gong'],lanterns:['chime','rise','glint','reed'],
+ bag:['silk','buckle','coin','chime'],tripod:['plume','rush','ink','earth'],
+ clock:['hat','slapBass','dribble','kick'],crossover:['dribble','sneaker','dribble','slapBass'],
+ encore:['dial','staticZap','spring','continue'],tipoff:['sneaker','rise','dribble','iron'],
+ solo:['hat','kick','slapBass','kick'],buzzer:['dribble','rush','iron','handBell'],
+ coffee:['porcelain','goop','foam','porcelain'],double:['clack','till','coin','continue'],
+ disconnect:['login','staticZap','buckle','dial'],rocket:['handBell','rise','rush','thunder'],
+ desk:['clack','piston','wood','splinter'],parachute:['login','silk','buckle','earth'],
  sister:['silk','qin','chime','gong'],
  council:['buckle','flare','rollCall','thunder'],
  quiz:['flipPage','rush','flipPage','wood'],
@@ -36,7 +45,7 @@ export function featureSound(s,e,t){
  }else if(type==='trick'){
   s.duck(t,.28,.615)
   sound(tone[0],id==='riff'?.176:.116,mod*(id==='ink'?.808:1))
-  sound(['arc','spring','silk'][e.c],.063,mod*1.12,.033,pan-d,d)
+  sound(['arc','spring','silk','plume','sneaker','clack'][e.c],.063,mod*1.12,.033,pan-d,d)
   if(big)sound('flex',.085,.826,.061)
  }else if(type==='launch'){
   sound(tone[1],.12,mod*1.14,0,pan,d*1.84)
@@ -49,9 +58,16 @@ export function featureSound(s,e,t){
    sound('hat',.114,1.18,.2917)
    sound('kick',.117,.93)
   }else{
-   sound(['bass','bell','qin'][e.c],.064,(big?.713:1.09)*semis(e.k-10))
+   sound(['bass','bell','qin','reed','kick','login'][e.c],.064,(big?.713:1.09)*semis(e.k-10))
    sound('pad',.033,mod*.791,.031)
   }
+  if(id==='gate'||id==='lanterns')for(const [j,n] of [0,7,14,12,9,7,4].entries())sound(id==='gate'?'qin':'chime',.103,semis(n)*(id==='gate'?.83:1.19),.118+j*.188,pan+d*(j%2))
+  if(id==='clock'||id==='solo')for(let j=0;j<8;j++)sound(j%2?'hat':'kick',.096,1.09+(j%3)*.15,.08+j*.194,pan-d,d*1.43)
+  if(id==='crossover')for(let j=0;j<4;j++)sound('dribble',.127,1.1-j*.058,.077+j*.287,pan+d*(j%2?1:-1))
+  if(id==='encore')sound('dial',.107,.68,.641,pan+d,-d*3)
+  if(id==='coffee')sound('goop',.127,.79,.282,pan,d)
+  if(id==='disconnect')sound('staticZap',.13,.74,.637,pan,-d*2)
+  if(id==='rocket')sound('rush',.174,.66,.381,pan,d)
   if(id==='screen')sound('hinge',.193,1.132,.19,pan,d*3)
   if(id==='salon')sound('blower',.142,.978,.891,pan,d)
   if(id==='pot')sound('porcelain',.173,.811,.044)
@@ -79,7 +95,7 @@ export function featureSound(s,e,t){
    if(which===1)sound('drum',.118,1.33,.146)
   }else{
    sound(tone[2],.154,mod*semis(n-2),0,pan-d,d)
-   sound(['iron','bubble','leaf'][e.c],.068,1.14+.13*which,.036,pan,d*.82)
+   sound(['iron','bubble','leaf','bamboo','hat','clack'][e.c],.068,1.14+.13*which,.036,pan,d*.82)
    if(big)sound('piston',.128,.88,.016)
    if(id==='jelly')sound('staticZap',.133,mod*.713,.081)
    if(id==='credit')sound('coin',.081,1.48,.063)

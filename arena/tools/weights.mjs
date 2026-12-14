@@ -1,5 +1,5 @@
 import fs from 'node:fs'
-for(const id of ['lin','iori']){
+for(const id of ['lin','iori','zhuge']){
  const file='dist/media/'+id+'.glb',data=fs.readFileSync(file),len=data.readUInt32LE(12)
  const json=JSON.parse(data.subarray(20,20+len)),bin=data.subarray(28+len)
  const attr=json.meshes[0].primitives[0].attributes

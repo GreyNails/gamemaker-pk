@@ -48,7 +48,7 @@ const js=buildSync({
     check(!takes.has(v.hash),'duplicate '+name)
     takes.add(v.hash)
    }
-   check(takes.size===94&&Object.keys(calls).length===26,'voice manifest')
+   check(takes.size===148&&Object.keys(calls).length===26,'voice manifest')
    for(const key of Object.keys(gestures)){
     const m=create(1.75)
     m.caller.cue(key,0,.1)

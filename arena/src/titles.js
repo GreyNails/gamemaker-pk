@@ -2,8 +2,11 @@ import {ramp,unit} from './duel.js'
 import {beats,examStart,examEnd} from './tricks.js'
 import {cutName} from './repertoire.js'
 import {speechCue,speechOffset,takeLength,hasRecording} from './voice.js'
-const palette=[['#e9b3ff','#9323bb'],['#9efff1','#08777d'],['#fbd6bf','#aa243c']]
+const palette=[['#e9b3ff','#9323bb'],['#9efff1','#08777d'],['#fbd6bf','#aa243c'],['#9cffe5','#11675d'],['#ffe89f','#aa461b'],['#b2f6ff','#563594']]
 const jokes={
+ fleet:'一借不还',gate:'请君入城',debate:'无言以对',lanterns:'七星齐明',bag:'别急，还有',tripod:'三分天下',
+ clock:'练习达标',crossover:'过人成功',encore:'再来一遍',tipoff:'全场喝彩',solo:'全场独舞',buzzer:'压哨命中',
+ coffee:'奶泡拉满',double:'超级加倍',disconnect:'正在重连',rocket:'感谢礼物',desk:'键帽起飞',parachute:'安全着陆',
  sister:'妹妹驾到',council:'全票通过',quiz:'交卷时间',
  riff:'低音主角',strap:'禁止迈腿',credit:'续关成功',luna:'月球退货',salon:'同款刘海',
  mayo:'调味成功',wallet:'转账成功',brain:'左右颠倒',jelly:'今天加餐',phone:'来电自取',

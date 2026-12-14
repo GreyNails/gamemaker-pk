@@ -204,3 +204,16 @@ body.playing #app {isolation:isolate}
  .takeTable{height:clamp(11em,32vh,25em)}
  #modal .takeTable button.recordLine{gap:.5em;padding:.9em .25em .9em .5em;grid-template-columns:1.45em 30% 1fr 1em}
 }
+.crestFace.zhuge img{width:394%;--crop-y:36%}
+.crestFace.cai img,.crestFace.lu img{width:213%;--crop-y:28%}
+.recordArt.zhuge img,.recordArt.cai img,.recordArt.lu img{object-position:50% 4%}
+.castTabs,.recordArt + .tabs{flex-wrap:wrap}
+.tabs.playback{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.33em}
+.tabs.playback button{padding:.36em .2em}
+.tabs.playback button:last-child{grid-column:span 2}
+.tabs.roleTabs button{padding:.4rem .44rem}
+@media(max-width:800px){
+ .tabs.roleTabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.29em}
+ .tabs.roleTabs button{padding:.37rem .1rem}
+ .guide .castTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.33em}
+}

@@ -6,6 +6,7 @@ import {contactFrames} from './blocking.js'
 import {garden} from './garden.js'
 import {nightClub} from './night-club.js'
 import {lagoon} from './lagoon.js'
+import {liveArt,closeup,telegraph} from './recruit-art.js'
 import {airborne} from './airborne.js'
 const {exp,min,max,abs}=Math
 export const mix=(a,b,k)=>a+(b-a)*k
@@ -75,7 +76,7 @@ export class Feature{
    const age=(n-j)/60
    if(age<0||age>.544)continue
    const final=j===hits.at(-1)
-   const floor=final&&['strap','jelly','mayo','ink','flood','luna','sister'].includes(a.id)
+   const floor=final&&['strap','jelly','mayo','ink','flood','luna','sister','tripod','tipoff','solo','desk','rocket','parachute'].includes(a.id)
    const h=a.id==='quiz'?q.def.h:a.id==='salon'||a.id==='brain'?q.def.h*.86:q.def.h*.56
    const x=q.x-d*.16,y=floor?.142:q.y+h,z=q.cue.z+.36
    const r=final?1.24:.77,k=exp(-age*11)
@@ -98,12 +99,14 @@ export class Feature{
    const col=s.powered?0xffbe44:tint[s.a.id],id=s.a.id
    this.fx.brush.clock.value=f.time+s.t
    this.light(p.x+.36*s.d,1.86,-.68,col,1.36*life(s.u,0,.1,.75,.975))
-   if(s.a.k===13)airborne(this,s,p,q,h,g,actors[s.i])
+   if(p.c>=3)closeup(this,s,p,q,h,g)
+   else if(s.a.k===13)airborne(this,s,p,q,h,g,actors[s.i])
    else if(p.c===2)garden(this,s,p,q,h,g)
    else if(p.c===0)nightClub(this,s,p,q,h,g)
    else lagoon(this,s,p,q,h,g)
    this.boom(s,p,q)
   }else{
+   liveArt(this,f,actors,this.fx.t)
    for(const p of f.players)if(p.prep)this.prep(p,actors[p.i].anchors)
    for(const b of f.gags)this.live(b)
    for(const p of f.players)if(!p.out&&p.lives)this.status(p,actors[p.i].anchors,f.time)
@@ -115,6 +118,7 @@ export class Feature{
   const fade=ramp(u,0,.5)*hold,r=h.right,l=h.left
   const x=p.x,y=p.y
   this.glow(r.x,r.y,r.z,.35,col,.67*fade)
+  if(p.c>=3){telegraph(this,p,h,fade,u);return}
   if(id==='sister'){
    this.ring(tx,.043,0,1.11,col,fade,.032)
    this.petals(tx,0,0,.96,1.24,t,43,fade)

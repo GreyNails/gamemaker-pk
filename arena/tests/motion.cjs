@@ -2,10 +2,9 @@
 // MOTION_SHOTS for LAN playback, a local Chromium, or viewport captures.
 const {chromium}=require('playwright'),{buildSync}=require('esbuild')
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict')
-const {pathToFileURL}=require('node:url')
 const out=process.env.MOTION_SHOTS
 if(out)fs.mkdirSync(out,{recursive:true})
-const code=buildSync({entryPoints:[path.join(__dirname,'motion-page.js')],write:false,bundle:true,format:'iife',nodePaths:[process.env.NODE_PATH].filter(Boolean)}).outputFiles[0].text
+const code=buildSync({entryPoints:[path.join(__dirname,'motion-page.js')],write:false,bundle:true,format:'iife',nodePaths:(process.env.NODE_PATH||'').split(path.delimiter).filter(Boolean)}).outputFiles[0].text
 const roll=[
  ['forward',[2,0,0],[0,5,11,18,24,28,33,38,41,46,55,68,82,87]],
  ['back',[0,2,0],[4,11,19,25,30,34,38,42,46,55,69,77,86,90]],
@@ -28,9 +27,15 @@ const roll=[
  ['run',[1,0,0,4],[0,4,7,12,19,26,32,40,47,53,61,69,74,80]],
  ['run',[2,0,0,4],[0,4,7,12,19,26,32,40,47,53,61,69,74,80]],
  ['run',[1,0,0,4,2],[0,4,7,12,19,26,32,40,47,53,61,69,74,80]],
- ...[0,1,2].map(c=>['willow',[2,c,0,3,c===1?2:1],[244,272,304,322,329,344,392,455,462,485,550]]),
- ...[0,1,2].map(c=>['air',[c,0,0,3],[4,12,16,26,35,42,50,59]]),
- ...[0,1,2].map(c=>['dash',[c,0,0,3],[4,8,12,14,18,21,26,33,42,53]]),
+ ...[0,1,2,3,4,5].map(c=>['willow',[2,c,0,3,c===1?2:1],[244,272,304,322,329,344,392,455,462,485,550]]),
+ ...[0,1,2,3,4,5].map(c=>['air',[c,0,0,3],[4,12,16,26,35,42,50,59]]),
+ ...[0,1,2,3,4,5].map(c=>['dash',[c,0,0,3],[4,8,12,14,18,21,26,33,42,53]]),
+ ...[3,4,5].flatMap(c=>[
+  ['run',[c,0,0,4],[0,4,7,12,19,26,32,40,47,53,61,69,74,80]],
+  ['ko',[0,c,1,1.08,1,-1],[24,36,44,51,59,75,102]],
+  ['throwko',[0,c,2,1.08,1,1],[19,25,32,46,56,73,105]],
+  ['forward',[c,2,0,1.08],[0,5,11,18,24,28,33,38,41,46,55,68,82,87]]
+ ]),
  ...[1,-1].flatMap(d=>[
   ['sweep',[0,1,1,1.08,1,d],[28,31,38,44,50,58,62,70,82]],
   ['ko',[0,1,1,1.08,2,d],[24,36,44,51,59,75,102]],
@@ -65,8 +70,14 @@ function skating(all){
   const errors=[]
   p.on('pageerror',e=>errors.push(e.message))
   p.on('console',msg=>{if(msg.type()==='error')errors.push(msg.text().slice(0,100))})
+  // Keep local GLB fetches same-origin without disabling browser file isolation.
+  if(!process.env.GAME_URL)await p.route('https://motion.test/**',r=>{
+   const file=new URL(r.request().url()).pathname.slice(1)
+   return /^(index\.html|style\.css|media\/[\w.-]+)$/.test(file)?
+    r.fulfill({path:path.resolve('dist',file)}):r.fulfill({status:204})
+  })
   await p.route('**/arena.js',r=>r.fulfill({contentType:'application/javascript',body:code}))
-  await p.goto(process.env.GAME_URL||pathToFileURL(path.resolve('dist/index.html')).href)
+  await p.goto(process.env.GAME_URL||'https://motion.test/index.html')
   let frames=0,fold=0,grip=0,contacts=0
   for(const [i,[kind,init,times]] of roll.entries()){
    const all=[]
@@ -91,6 +102,10 @@ function skating(all){
      const r=frame[key],last=all[Math.max(0,n-1)][key]
      for(const point of Object.values(r))assert(point.every(Number.isFinite),'coordinate '+[i,n,key])
      assert(dist(r.head,last.head)<.5,'head jump '+[i,n,key])
+     if(r.feather){
+      const pin=Object.keys(r).find(k=>k.endsWith('RightHand'))
+      assert(dist(r.feather,r[pin])<.17,'loose feather fan '+[i,n,key])
+     }
      if(r.prop){
       const hand=Object.keys(r).find(k=>k.endsWith('RightHand'))
       grip=Math.max(grip,dist(r.prop,r[hand]))
@@ -99,7 +114,7 @@ function skating(all){
     }
    }
    const last=all.at(-1)
-   if(kind==='run')skating(all)
+   if(kind==='run'){console.log('Run',init[0],init[4]||1);skating(all)}
    if(['throwko','ko','willow'].includes(kind)){
     assert(last.def&&last.states[1]==='down'&&last.down!=null)
     assert(last.b.head[1]<.82)

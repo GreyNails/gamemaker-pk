@@ -7,6 +7,7 @@ const sign=Math.sign,abs=Math.abs,max=Math.max,min=Math.min
 export const tick=1/60
 const transformFrames=87,transformSwitch=36
 const mulberry=seed=>()=>{let t=seed+=0x6D2B79F5;t=Math.imul(t^t>>>15,t|1); t^=t+Math.imul(t^t>>>7,t|61);return ((t^t>>>14)>>>0)/4294967296}
+import * as tactics from './tactics.js'
 export class Fight{
  constructor(cfg,emit=()=>{}){
   this.cut=null;this.gags=[];this.intro=null;this.movie=null;this.transform=null;this.cfg=cfg;this.emit=emit;this.rnd=mulberry(cfg.seed??Date.now());this.stage=stages[cfg.stage]
@@ -15,7 +16,7 @@ export class Fight{
   this.players=cfg.slots.slice(0,2).map((slot,i)=>{
    const c=slot.char,def=roster[c],x=[-1.49,1.49][i]
    return {i,c,def,phase:1,pendingTransform:false,transformTime:undefined,team:i,slot,x,y:0,dir:-sign(x),vx:0,vy:0,ground:0,damage:0,energy:c===2?100:0,lives:cfg.lives,ko:0,falls:0,total:0,jumps:2,airSkill:true,
-    trickCD:0,mute:0,tie:0,muddle:0,fringe:0,cue:null,prep:null,state:'idle',impact:null,streak:0,streakDmg:0,streakOwner:null,streakTime:0,t:0,lock:0,move:null,last:{},buffer:{},stun:0,inv:0,out:0,slow:0,cd:0,icd:0,shield:100,guardTime:0,special:0,combo:0,chain:0,hitBy:null,hitAt:-100,hair:0,idle:0,mark:0,markBy:-1,charge:0,run:0,ai:0,aiHeld:{},dodge:0,drop:0,aim:0,coyote:.1,buff:0,rest:0,guard:false}
+    plans:0,beatClock:0,comeback:0,behind:false,trickCD:0,mute:0,tie:0,muddle:0,fringe:0,cue:null,prep:null,state:'idle',impact:null,streak:0,streakDmg:0,streakOwner:null,streakTime:0,t:0,lock:0,move:null,last:{},buffer:{},stun:0,inv:0,out:0,slow:0,cd:0,icd:0,shield:100,guardTime:0,special:0,combo:0,chain:0,hitBy:null,hitAt:-100,hair:0,idle:0,mark:0,markBy:-1,charge:0,run:0,ai:0,aiHeld:{},dodge:0,drop:0,aim:0,coyote:.1,buff:0,rest:0,guard:false}
   })
   this.poseTime=0;this.grapple=null
   if(cfg.versus)for(const p of this.players)vs.prepare(this,p)
@@ -68,7 +69,7 @@ export class Fight{
   const item=this.drops.find(v=>abs(p.x-v.x)<3&&v.y<3)
   if(item&&q&&abs(q.x-p.x)>2)target=item
   let dx=(outside?0:target.x)-p.x,dy=target.y-p.y,dist=abs(dx)
-  if(outside||dist>(this.cfg.versus&&p.c===2?1.43:1.12))a[dx>0?'right':'left']=true
+  if(outside||dist>(this.cfg.versus&&(p.c===2||p.c===3)?1.43:1.12))a[dx>0?'right':'left']=true
   if(outside){
    if(p.vy<1&&p.y<1.6){if(p.jumps)a.jump=true;else if(p.airSkill){a.up=true;a.skill=true}}
   }else if(q){
@@ -90,6 +91,15 @@ export class Fight{
      if(dist>1.7&&dist<4.7&&p.cd<=0&&!p.mute&&!p.last.skill&&r()<.45)return p.aiHeld={skill:true}
      if(q.slow&&dist>1.72&&dist<4.9&&p.cd<=0&&!p.tie&&!p.mute)return p.aiHeld={[dx>0?'right':'left']:true,skill:true}
     }
+    if(p.c>=3){
+     const choice=tactics.botChoice(p,q,d,r)
+     if(choice){
+      // Tap on a confirmed link. Holding a charge past the link window
+      // would give the defender time to recover before the follow-up.
+      p.aiHeld=choice.heavy?{}:choice
+      return choice
+     }
+    }
     if(p.stun&&p.energy>=50&&p.streak>=2&&r()<.12+.15*d)return p.aiHeld={guard:true,heavy:true}
     if(dist<1.18&&!p.stun&&!p.lock&&(q.guard||r()<.051)&&r()<.28+d*.17)return p.aiHeld={light:true,heavy:true}
     if(p.allow&&p.move&&r()<.26+d*.29){
@@ -100,7 +110,7 @@ export class Fight{
     if(p.energy>=25&&dist>2.2&&!p.cd&&r()<.05+d*.028)return p.aiHeld={guard:true,skill:true}
    }
    const trick=botTrick(this,p,q,r,d)
-   if(!p.mute&&p.energy>=100&&dist<4)a.ult=true
+   if(!p.mute&&p.energy>=100&&dist<(p.c===3?5.5:p.c===4?3.3:p.c===5?4.8:4))a.ult=true
    else if(trick)return p.aiHeld=trick
    else if(q.move&&dist<2.4&&r()<.18+d*.15)a.guard=true
    else if(dist<1.83&&abs(dy)<1.6){
@@ -151,13 +161,17 @@ export class Fight{
   }
   if(c===1&&p.phase===2){m.dmg=Math.round(m.dmg*1.2);m.power*=1.06}
   if(kind>=2&&kind<6)p.cd=kind===4?.24:kind===5?1.45:kind===2?.76:.88
+  if(c>=3)tactics.configure(p,m)
   if(this.cfg.versus)vs.adapt(this,p,m)
+  if((c===4&&(kind===2||kind===5))||c===3&&kind===5)m.tier='low'
   p.move=m;p.lock=m.duration;p.t=0;p.state='skill'+kind;p.charge=0;p.guard=false
   if(kind!==6)this.fx('start',p,{k:kind,combo:m.combo,charged:m.charged,air:m.air,wind:m.wind,duration:m.duration})
  }
  projectile(p,m,extra={}){
-  let kind=['fire','bubble','flower'][p.c],sp=specs[p.c]
+  let kind=['fire','bubble','flower','scroll','basket','chat'][p.c],sp=specs[p.c]
   const b={owner:p,k:m.k,tier:m.tier,ex:m.ex,wind:m.wind,sourcePhase:m.sourcePhase??p.phase,kind,x:p.x+.68*p.dir,y:p.y+(p.c===0?.28:.92),vx:p.dir*sp[0],vy:0,life:1.65,dmg:m.dmg,power:m.power,angle:.53,r:.39,hits:new Set,...extra}
+  if(b.kind==='formation')b.base=p.y
+  if(kind==='basket'&&m.k===2){b.base=p.y;b.y=b.base+.46;b.age=0;b.r=.265}
   this.pulses.push(b)
  }
  active(p,contacts){
@@ -168,7 +182,7 @@ export class Fight{
    m.started=true
    this.fx('cast',p,{k:m.k,r:m.range,combo:m.combo,charged:m.charged,air:m.air,tier:m.tier,ex:m.ex})
    if(m.projectile)this.projectile(p,m)
-   if(m.trap)this.projectile(p,m,{x:p.x,y:p.y+.28,vx:0,vy:0,kind:'petals',r:1.75,life:2.6})
+   if(m.trap)this.projectile(p,m,{x:p.x,y:p.y+.28,vx:0,vy:0,kind:c===3?'formation':'petals',r:1.75,life:c===3?2.4:2.6})
    if(m.k===6){
     if(c===1){const q=this.nearest(p)||p;this.projectile(p,m,{x:q.x,y:q.y+5.8,vy:-14,vx:0,life:1.05,kind:'rock',tier:'over',r:1.52});m.range=0}
    }
@@ -213,6 +227,10 @@ export class Fight{
   if(status)Object.assign(contact,status)
   let dmg=m.dmg,boost=1,word=''
   if(p){
+   if(p.c>=3){
+    const effect=tactics.onContact(this,p,q,m)
+    word=effect.word;dmg+=effect.bonus
+   }
    if(p.c===0){if(m.k===2){q.mark=4;q.markBy=p.i}else if(q.mark>0&&q.markBy===p.i){dmg+=6;boost=1.17;q.mark=0;word='紫印'}}
    if(battle&&p.c===2&&m.k<6&&m.kind!=='throw'){
     // The last handspan of the fan is a spacing reward. A spent petal
@@ -274,6 +292,7 @@ export class Fight{
   p.t+=dt
   if(p.impact){p.impact.age+=dt;if(p.impact.age>1)p.impact=null}
   if(p.state==='takeoff'&&!p.lock&&!p.stun)this.jump(p)
+  if(p.c>=3)tactics.clock(this,p,dt)
   const x=+!!a.right-+!!a.left,air=p.ground===-1
   if(a.trick&&!p.last.trick){
    const side=Math.sign((this.nearest(p)?.x??p.x)-p.x)||p.dir
@@ -379,6 +398,7 @@ export class Fight{
    this.fx('ko',p,{source:p.hitBy?.i,sourcePhase:p.hitBy?.phase,vx:p.vx,vy:p.vy});p.impact=null;p.streakOwner=null
    p.pendingTransform=false;clearTricks(p)
    p.hair=p.idle=p.chain=p.combo=p.guardTime=p.cd=0;p.state='jump';p.buffer={};p.last={}
+   p.plans=p.beatClock=p.comeback=0;p.behind=false
    p.out=1.28;if(p.lives)p.damage=0;p.stun=p.lock=p.mark=p.charge=p.slow=p.buff=0;p.move=null;p.hitBy=null;p.energy*=.5;p.guard=false;this.freeze=.075
   }
  }
@@ -417,9 +437,13 @@ export class Fight{
    if(b.delay>0){b.delay-=dt;return true}
    if(b.kind==='court'){b.vy-=dt*19;if(b.y<b.r){b.vy=8;b.y=b.r
     this.fx('bounce',b.owner,{x:b.x,y:b.y,kind:b.kind,dir:sign(b.vx)})}}
+   if(b.kind==='basket'){
+    b.age+=dt;const t=(b.age*2.89+.84)%1
+    b.y=b.base+.211+1.34*t*(1-t)
+   }
    if(b.kind==='flower')b.y+=.027*Math.cos(this.time*11)
    for(const q of this.players){
-    if(!q.lives||q.out||b.hits.has(q)||b.owner?.team===q.team)continue
+    if(!q.lives||q.out||(b.kind==='basket'||b.kind==='formation')&&q.y>(b.base??0)+.57||b.hits.has(q)||b.owner?.team===q.team)continue
     if(Math.hypot(b.x-q.x,max(0,abs(b.y-q.y-q.def.h*.48)-.51))<b.r+.34&&this.hit(q,b.owner,b,sign(b.vx)||sign(q.x-b.x)||1)){
      b.hits.add(q);if(b.r<1)return false
     }

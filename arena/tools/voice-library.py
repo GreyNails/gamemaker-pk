@@ -29,7 +29,7 @@ for(const {id,name} of roster) for(const [k,line] of Object.entries(entrances[id
 for(const [k,line] of Object.entries(calls)) moves.push(['ref-'+k,'英文裁判',k,line])
 console.log(JSON.stringify(moves))
 """],cwd=root))
-assert {r[0] for r in rows} == set(takes) and len(rows)==94 and all(all(r) for r in rows)
+assert {r[0] for r in rows} == set(takes) and len(rows)==148 and all(all(r) for r in rows)
 def decode(i):
     v = (~i)&255
     magnitude = ((((v&15)*8+132)<<((v>>4)&7))-132)
@@ -44,15 +44,15 @@ writer = csv.writer(table)
 writer.writerow(['文件','角色','招式或场合','台词','秒'])
 doc = """# 次元擂台 · 配音分轨
 
-本包提供 53 条中文招式配音、15 条角色登场及实战台词、26 条英文报幕。每段为 24 kHz、16 位、单声道 WAV。文件名与游戏内编号一致，招式名称与台词见「台词表.csv」。
+本包提供 92 条中文招式配音、30 条角色登场及实战台词、26 条英文报幕。每段为 24 kHz、16 位、单声道 WAV。文件名与游戏内编号一致，招式名称与台词见「台词表.csv」。
 
-这是为本项目合成的表演。林黛玉和派大星分别参考 [央视网 1987 版《红楼梦》](https://tv.cctv.com/2009/12/27/VIDE1355623946576347.shtml) 和 [央视网《新海绵宝宝》](https://tv.cctv.com/2017/02/16/VIDENe66KMNgzQLeAHFMHIfo170216.shtml) 的人物对白。英文裁判与八神庵使用独立设计的声音。全程使用 [Qwen3-TTS](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base) 合成新台词，并做动态处理、均衡和混响。本包只收录合成结果。角色声音未由原配音演员录制或背书。
+这是为本项目合成的表演。林黛玉和派大星分别参考 [央视网 1987 版《红楼梦》](https://tv.cctv.com/2009/12/27/VIDE1355623946576347.shtml) 和 [央视网《新海绵宝宝》](https://tv.cctv.com/2017/02/16/VIDENe66KMNgzQLeAHFMHIfo170216.shtml) 的人物对白。诸葛亮使用沉稳的军师声线。蔡徐坤、卢本伟席位分别由篮球精灵和直播机甲发声。两套吉祥物配音均为独立合成，未模仿真人。英文裁判与八神庵使用独立设计的声音。全程使用 [Qwen3-TTS](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base) 合成新台词，并做动态处理、均衡和混响。本包只收录合成结果。角色声音未由原配音演员录制或背书。
 
 WAV 从游戏内的 μ-law 音频解码，保留实机播放前的分轨。音乐和出招音效由游戏另行混合。
 
 要换成自己的录音，在「设置 → 台词试听与替换」中选择角色或裁判与台词，点击「替换录音」。录音保存在当前浏览器，点击「恢复内置」可以还原。轻击在第三段发声，必杀和奇招在起手时发声。短台词建议控制在 1.4 秒以内，长台词建议在 3.5 秒以内。
 
-开发者可将 94 段录音放在同一目录，保持文件名，用 python3 tools/prepare-dialogue.py WAV 重新生成音库，再用 npm run build 打包。此流程会重新处理音色和音量，建议使用未经处理的录音。
+开发者可将 148 段录音放在同一目录，保持文件名，用 python3 tools/prepare-dialogue.py WAV 重新生成音库，再用 npm run build 打包。此流程会重新处理音色和音量，建议使用未经处理的录音。
 """
 with ZipFile(tmp, 'w', ZIP_DEFLATED, compresslevel=6) as z:
     for key, fighter, name, text in rows:

@@ -1,6 +1,6 @@
 # 次元擂台 · 1V1
 
-林黛玉倒拔垂杨柳，八神庵用贝斯打连击。派大星半血变身，举着考卷追你做算术。
+林黛玉倒拔垂杨柳，八神庵用贝斯打连击，派大星半血变身。新一轮对战加入诸葛亮的空城计、篮球精灵的压哨三分和直播机甲的超级加倍。
 
 **[网页直接开玩](https://greynails.github.io/gamemaker-pk/)**　·　[招式放映厅](https://greynails.github.io/gamemaker-pk/Theatre.html)　·　[对白试听](https://greynails.github.io/gamemaker-pk/?voices=lin)　·　[下载离线游戏包](https://github.com/GreyNails/gamemaker-pk/raw/refs/heads/main/arena/Rift-Rumble.zip)
 
@@ -12,7 +12,7 @@
 
 | 同屏对战<br>选择斗士 | 泡泡环礁<br>精准招架 |
 | :---: | :---: |
-| ![选人界面展示林黛玉和派大星，其他候选角色在下方排列](arena/art/screens/select.webp) | ![林黛玉挥扇，派大星的泡泡在两人之间折返](arena/art/screens/deflect.webp) |
+| ![选人界面展示诸葛亮和篮球精灵，下方可选六个席位](arena/art/screens/fighters.webp) | ![林黛玉挥扇，派大星的泡泡在两人之间折返](arena/art/screens/deflect.webp) |
 
 点击下方招式截图进入对应试演。可以慢放、逐帧查看、切换站位，也可以点「练这招」自己上手。
 
@@ -22,14 +22,22 @@
 | **派大星**<br>**喂？这里是派大星** | **肌肉派大星**<br>**知识就是肌肉** |
 | [![派大星用红色电话线缠住林黛玉，将她拉向自己](arena/art/screens/phone.webp)](https://greynails.github.io/gamemaker-pk/?preview=star&move=12&side=2) | [![变身后的派大星甩出考卷，林黛玉答对算术题减免 10 点伤害](arena/art/screens/quiz.webp)](https://greynails.github.io/gamemaker-pk/?preview=star2&move=13) |
 
+### 三个新席位
+
+| 诸葛亮 · 七星灯续命 | 蔡徐坤 · 篮球精灵 | 卢本伟 · 直播机甲 |
+| :---: | :---: | :---: |
+| ![诸葛亮升起七盏灯](arena/art/screens/lanterns.webp) | ![篮球精灵点亮两年半计时盘](arena/art/screens/practice25.webp) | ![直播机甲开伞降落](arena/art/screens/parachute.webp) |
+
+[39 招出招表](arena/新增角色.md)　·　[新增实机录像](arena/Roster-Moves.mp4)　·　[小红书版操作说明](小红书小工具/资料/上传说明.txt)
+
 ## 游玩与录像
 
-- **对战**　林黛玉、八神庵、派大星可操作，选人界面另有八个预告席位。默认每回合 90 秒，三局两胜，开局 25 点能量。训练道场自动补满能量。
+- **对战**　现有六个可选席位和五个预告席位。诸葛亮使用 Meshy 模型出战。蔡徐坤与卢本伟的 Meshy 定妆图用于选人和对阵，实战分别由原创篮球精灵、直播机甲出场。默认每回合 90 秒，三局两胜，开局 25 点能量。训练道场自动补满能量。
 - **出招**　每位角色有七招基础动作和六招奇招。奇招键是键盘 1 的 `O`、键盘 2 的小键盘 `6` 或手柄 `RT`。配合前、后、上、下方向切换招式，先跳再按可发动空中奇招。
-- **声音**　在「设置 → 台词试听与替换」逐条试听 94 段合成配音，也可听[角色与裁判混剪](arena/Voice-Check.mp3)或下载[声音包](arena/Voice-Lines.zip)。
-- **离线**　解压游戏包后打开 `Rift-Rumble/Rift-Rumble.html`，或[下载单文件游戏](arena/Rift-Rumble.html)。离线版保留 53 段实时试演，网页放映厅按需加载 720p 录像。
+- **声音**　在「设置 → 台词试听与替换」逐条试听 148 段合成配音，也可听[角色与裁判混剪](arena/Voice-Check.mp3)或下载[声音包](arena/Voice-Lines.zip)。
+- **离线**　解压游戏包后打开 `Rift-Rumble/Rift-Rumble.html`，或[下载单文件游戏](arena/Rift-Rumble.html)。离线版保留 92 段实时试演，网页放映厅按需加载 720p 录像。
 
-[43 秒完整对战](arena/Showcase.mp4)　·　[24 段奇招](arena/New-Moves.mp4)　·　[全部 53 段](arena/All-Moves.mp4)　·　[林黛玉 · 倒拔垂杨柳](arena/Daiyu-Willow.mp4)　·　[操作指南](arena/README.md)　·　[招式和场景](arena/设计.md)
+[43 秒完整对战](arena/Showcase.mp4)　·　[首发 24 段奇招](arena/New-Moves.mp4)　·　[首发 53 段](arena/All-Moves.mp4)　·　[林黛玉 · 倒拔垂杨柳](arena/Daiyu-Willow.mp4)　·　[操作指南](arena/README.md)　·　[招式和场景](arena/设计.md)
 
 ## 新增角色
 
@@ -44,7 +52,13 @@ node .agents/skills/add-arena-fighter/scripts/check-fighter.mjs --model arena/di
 node .agents/skills/add-arena-fighter/scripts/check-fighter.mjs all
 ```
 
-角色改动涉及的文件见[接入清单](.agents/skills/add-arena-fighter/references/integration.md)。现有四套带动画模型和导入方法见[动作库](arena/moves/使用说明.md)。派大星半血进入[肌肉形态](派大星_Meshy/肌肉形态/使用说明.md)，八神庵只在出招时出现紫焰。[网页打包与验证](arena/PAGES.md)介绍了发布流程。
+角色改动涉及的文件见[接入清单](.agents/skills/add-arena-fighter/references/integration.md)。现有七套带动画模型和导入方法见[动作库](arena/moves/使用说明.md)。派大星半血进入[肌肉形态](派大星_Meshy/肌肉形态/使用说明.md)，八神庵只在出招时出现紫焰。[网页打包与验证](arena/PAGES.md)介绍了发布流程。
+
+## 小红书小工具
+
+[上传 ZIP](小红书小工具/次元擂台-小红书.zip)　·　[Logo](小红书小工具/次元擂台-Logo.png)　·　[界面预览](小红书小工具/资料/界面预览.jpg)　·　[新招截图](小红书小工具/资料/新增角色试演.jpg)　·　[构建与验证](arena/minitool/README.md)
+
+单人、双人同屏、训练和试演共用桌面版判定，支持横竖屏和触控。安装包内可离线运行，图标在上传工具时单独选择。
 
 ## 大乱斗角色素材库
 
@@ -56,6 +70,7 @@ node .agents/skills/add-arena-fighter/scripts/check-fighter.mjs all
 | 派大星 | [GLB](派大星_Meshy/PatrickStar_Rigged.glb) | [点赞](派大星_Meshy/派大星_离线预览.html) | [派大星](派大星_Meshy/使用说明.md) |
 | 诸葛亮 | [GLB](诸葛亮_Meshy/ZhugeLiang_Rigged.glb) | [持扇](诸葛亮_Meshy/诸葛亮_离线预览.html) | [诸葛亮](诸葛亮_Meshy/使用说明.md) |
 | 蔡徐坤 | [GLB](蔡徐坤_Meshy/CaiXukun_Rigged.glb) | [托球](蔡徐坤_Meshy/蔡徐坤_离线预览.html) | [蔡徐坤](蔡徐坤_Meshy/使用说明.md) |
+| 卢本伟 | [GLB](卢本伟_Meshy/LuBenwei_Rigged.glb) | [静态模型](卢本伟_Meshy/卢本伟_离线预览.html) | [卢本伟](卢本伟_Meshy/使用说明.md) |
 | 林黛玉 | [GLB](林黛玉_Meshy/LinDaiyu_Fixed.glb) | [修正版](林黛玉_Meshy/林黛玉_离线预览.html) | [林黛玉](林黛玉_Meshy/使用说明.md) |
 
 各角色目录包含 Blender 工程、FBX、GLB、贴图、预览截图和文件校验清单。离线页面内嵌模型快照，修改源文件后不会自动更新。预览中的姿势用于检查绑定。

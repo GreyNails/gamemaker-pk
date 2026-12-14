@@ -13,6 +13,7 @@ ap=argparse.ArgumentParser()
 ap.add_argument('inputs',type=Path)
 ap.add_argument('--listen',type=Path)
 ap.add_argument('--out',type=Path,default=Path('src'))
+ap.add_argument('--only',nargs='+',help='Update just these voice ids, keeping all other lines intact')
 args=ap.parse_args()
 root=Path(__file__).resolve().parents[1]
 if args.listen: args.listen.mkdir(exist_ok=True,parents=True)
@@ -52,6 +53,9 @@ def voice(pair):
  # Pitch offsets are intentionally small. The stage persona comes primarily
  # from the performance itself. The two star forms share a speaker.
  pitch,tempo,low,eq={
+ 'zhuge':(.988,.998,65,[(185,1.4,.85),(448,-1.6,.9),(2210,.8,1.2)]),
+ 'cai':(1.044,1.01,96,[(372,-1.2,1.12),(1880,1.48,.83),(3140,1.12,1.15)]),
+ 'lu':(.976,1.013,71,[(150,1.2,1.11),(710,-.67,1.17),(2630,1.44,1.24)]),
  'lin':(.988,1.004,112,[(320,-.4,.7),(2250,.68,1.12),(4790,-.72,2.4),(8680,-2.4,1.4)]),
  'star':(.989,1.003,79,[(231,1.52,1.12),(743,.95,1.8),(1400,-.85,1.22),(2450,.77,1.13)]),
  'star2':(.954,.992,66,[(153,1.86,.88),(730,.92,1.8),(1920,1.2,1.)]),
@@ -90,5 +94,7 @@ def voice(pair):
  print(name,round(len(raw)/sr,3),round(tempo,3),flush=True)
  return name,base64.b64encode(raw).decode()
 for batch,filename in [('time','voice-takes'),('misc','calls')]:
- with ThreadPoolExecutor(max_workers=4) as pool:data=dict(pool.map(voice,db[batch].items()))
+ data=json.loads((root/'src'/(filename+'.json')).read_text()) if args.only else {}
+ todo={k:v for k,v in db[batch].items() if not args.only or k.split('-')[0] in args.only}
+ with ThreadPoolExecutor(max_workers=4) as pool:data.update(dict(pool.map(voice,todo.items())))
  (args.out/(filename+'.json')).write_text(json.dumps(data,indent=1)+'\n')

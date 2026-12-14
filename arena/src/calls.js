@@ -8,7 +8,9 @@ export const calls={
  rush:'Relentless!',streak:'Unstoppable!',danger:'Ten seconds!',power:'Power surge!',
  victory:'Victory!'
 }
+import {newCalls} from './expansion.js'
 export const entrances={
+ ...newCalls,
  lin:{select:'偏要与你争个高低。',throw:'请回吧。',win:'承让了。',break:'休想！',parry:'来迟了。'},
  iori:{select:'哼，别后悔。',throw:'滚开！',win:'真没劲。',break:'够了！',parry:'太慢了。'},
  star:{select:'嘿嘿，轮到我啦！',throw:'抱一个！',win:'我赢了？我赢啦！',break:'走开啦！',parry:'没打着！'}

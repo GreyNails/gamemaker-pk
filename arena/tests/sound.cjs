@@ -67,15 +67,31 @@ async function run(){
     return ctx.startRendering()
    }
    const castStats=[],bass=[]
-   for(const [c,phase] of [[0,1],[1,1],[2,1],[1,2]])for(let k=0;k<7;k++){
-    const cast=await render(.62,s=>s.fx({type:'cast',c,k,x:1,phase}))
+   for(const [c,phase] of [[0,1],[1,1],[2,1],[1,2],[3,1],[4,1],[5,1]])for(let k=0;k<7;k++){
+    const cast=await render(.62,s=>{
+     const samples=[],play=s.play.bind(s)
+     s.play=(name,...rest)=>{samples.push(name);return play(name,...rest)}
+     s.fx({type:'cast',c,k,x:1,phase})
+     // Waveform hashes alone can differ just from procedural noise.
+     // Check the character's own material and detail layers too.
+     if(c>=3){
+      const key=['plume','dribble','clack'][c-3]
+      if(!samples.includes(key))throw Error('Lost '+key+' on '+c+'/'+k)
+      const mark=[
+       ['bamboo','drum','flipPage','hinge','chime','gong','reed'],
+       ['sneaker','grit','dribble','sneaker','spring','slapBass','gong'],
+       ['clack','piston','staticZap','staticZap','login','buckle','till']
+      ][c-3][k]
+      if(!samples.includes(mark))throw Error('Lost '+mark+' on '+c+'/'+k)
+     }
+    })
     const level=stats(cast)
     castStats.push(level)
     if(c===1)bass.push(level.rms*Math.sqrt(lowBand(cast)))
    }
    const boost=bass.slice(7).map((b,i)=>b/bass[i])
    const combo=[]
-   for(const c of [0,1,2])for(const n of [1,2,3]){
+   for(const c of [0,1,2,3,4,5])for(const n of [1,2,3]){
     const jab=await render(.42,s=>s.fx({type:'cast',c,k:0,combo:n}))
     combo.push(stats(jab).hash)
    }
@@ -171,8 +187,8 @@ async function run(){
   assert(cues.sweep.before>1.15&&cues.sweep.after<.9)
   assert(cues.crash.rms>cues.petal.rms*1.7&&cues.crash.rms>cues.breath.rms*2)
   assert(report.quietest>.001)
-  assert.equal(report.moves,28)
-  assert.equal(report.jabs,9);assert.equal(report.contacts,4)
+  assert.equal(report.moves,49)
+  assert.equal(report.jabs,18);assert.equal(report.contacts,4)
   assert(report.boost.every(v=>v>1.04))
   const {change}=report
   console.log('Transform wind / strike / tail dBFS:',[change.wind,change.punch,change.tail].map(db))

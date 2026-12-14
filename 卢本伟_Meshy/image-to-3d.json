@@ -1,0 +1,27 @@
+{
+  "image": "全身图/02_卢本伟.png",
+  "sha256": "240e50663f5297138a3ce95f44aca7734b6389d72e597d05f2beaffc539fc7b1",
+  "params": {
+    "ai_model": "meshy-7.5",
+    "should_texture": true,
+    "texture_model": "meshy-7",
+    "enable_pbr": true,
+    "texture_resolution": "4k",
+    "pose_mode": "t-pose",
+    "should_remesh": true,
+    "topology": "triangle",
+    "target_polycount": 85000,
+    "target_formats": [
+      "glb",
+      "fbx"
+    ]
+  },
+  "id": "01a270b8-2989-77dc-83b4-22e602e24ef8",
+  "status": "SUCCEEDED",
+  "created_at": 1797187450168,
+  "consumed_credits": 30,
+  "progress": 100,
+  "started_at": 1797187450183,
+  "finished_at": 1797187580379,
+  "task_error": null
+}

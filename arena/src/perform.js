@@ -224,7 +224,8 @@ const scripts={
   [.93,2,-24,6,.23,-.24,.24,.06,.56,.46,-.36,.38,71,.69,-3,12,.26,.11,.21]
  ]
 }
-const baseYaw=[1.19,.87,1.02]
+import {actsInCloseup,prelude} from './recruit-motion.js'
+const baseYaw=[1.19,.87,1.02,1.045,.99,.95]
 const smooth=(t,a,b)=>ramp(t,a,b)
 const hill=(t,a,b)=>sin(PI*unit((t-a)/(b-a)))
 const prepPoses={
@@ -247,6 +248,8 @@ const prepPoses={
  flood:[16,7,-7,.42,.16,.19,-.36,.55,.24,.04,.31,27],
  ink:[17,13,-6,.63,.21,.32,-.42,.58,.19,-.17,.44,-18]
 }
+Object.assign(scripts,actsInCloseup)
+Object.assign(prepPoses,prelude)
 function acting(p,s,v){
  const a=(v||s).a,id=a.id,buff=p.phase===2,u=s?.u??0
  const raw=scripts[id],t=v?unit(v.n/a.wind):1
@@ -266,6 +269,18 @@ function acting(p,s,v){
  if(p.c===2){
   if(id==='ink')fan=1-(v?smooth(t,.05,.59):1-smooth(u,.838,.949))
   wind=w*(id==='wind'?1.09*sin(u*PI*3):id==='flood'?.87*hill(u,.29,.898):.37*sin(PI*u*4))
+ }
+ if(p.c===3){
+  wind=w*(.57*sin(u*PI*4)+.43*hill(u,.42,.82))
+  if(id==='gate'){const pluck=sin(u*PI*18)*hill(u,.11,.53);body[9]+=.092*pluck*w;body[11]+=12*pluck*w}
+ }
+ if(p.c===4){
+  const bounce=w*sin(u*PI*(id==='solo'?12:8))
+  body[2]+=3.5*bounce;body[3]+=.063*bounce;body[11]+=6.6*bounce
+ }
+ if(p.c===5){
+  const pulse=w*hill(u,.03,.7)*sin(PI*u*(id==='desk'?17:11))
+  body[6]+=.043*pulse;body[9]-=.054*pulse;body[1]+=3*pulse
  }
  if(id==='mayo'){
   // Squeeze from the sides and leave the bottle below the eyeline.
@@ -309,6 +324,15 @@ function receiving(p,s){
  const h=sin(s.t*8),plant=r(.699,.811)*(1-r(.838,.99))
  let tuck=0,open=0,fold=0,back=0,cover=0,shock=0,sprawl=0,head=0
  switch(id){
+  case 'gate':case 'crossover':head=19*b(.18,.59);tuck=b(.33,.7);sprawl=b(.62,.91);break
+  case 'fleet':case 'coffee':sprawl=b(.17,.81);open=.81*b(.46,.84);back=punch;head=14*h;break
+  case 'debate':case 'bag':cover=b(.13,.72);tuck=.71*cover;open=b(.65,.92);shock=.48*b(.218,.72);break
+  case 'lanterns':case 'rocket':case 'tipoff':open=b(.04,.57);fold=b(.48,.83);tuck=b(.64,.89);head=-12*open;break
+  case 'tripod':case 'parachute':cover=b(.051,.67);head=-17*cover;fold=b(.61,.96);back=.32*punch;break
+  case 'clock':case 'solo':sprawl=.77*b(.19,.84);open=b(.68,.97);back=.83*punch;head=11*h;break
+  case 'encore':case 'disconnect':tuck=b(.22,.412);back=b(.45,.76);shock=.48*b(.41,.7);sprawl=.73*b(.63,.88);break
+  case 'buzzer':head=-22*b(.166,.63);cover=b(.35,.707);sprawl=b(.663,.893);break
+  case 'double':case 'desk':shock=.62*b(.21,.75);tuck=.8*b(.25,.73);back=punch;sprawl=b(.63,.944);break
   case 'riff':back=punch*1.18;cover=b(.152,.631);open=b(.69,.94);break
   case 'strap':head=13*b(.12,.44);fold=b(.102,.377);sprawl=b(.379,.781);tuck=b(.63,.917);break
   case 'credit':cover=b(.09,.72);back=.78*punch;head=12*cos(u*PI*8)*b(.027,.85);break

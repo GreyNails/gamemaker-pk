@@ -24,3 +24,8 @@ node_modules/
 # Regenerated 1080p masters. Keep the smaller chaptered versions in the project.
 /arena/All-Moves-HD.mp4
 /arena/New-Moves-HD.mp4
+/arena/Roster-Moves-HD.mp4
+
+# Local 60 fps masters exceed the GitHub file limit.
+/arena/Daiyu-vs-Patrick.mp4
+/arena/Daiyu-vs-Patrick-4K.mp4

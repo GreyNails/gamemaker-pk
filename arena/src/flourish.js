@@ -9,11 +9,11 @@ export function flourish(f,actors,cam,lens,fx,reduced){
  const star=p.c===1,buff=p.phase===2
  const size=change?1.45:1,phase=t/size
  const push=ramp(phase,0,.23)*(1-ramp(phase,.77,1))
- const x=p.x,y=p.y,color=star?(buff?'#ff903c':'#49f2ff'):'#b25aff'
+ const x=p.x,y=p.y,color=p.c>=3?p.def.color:star?(buff?'#ff903c':'#49f2ff'):'#b25aff'
  const center=new V(x+d*(star?.07:.114),y+(change?.852:star?.96:1.239),.056)
  if(!reduced){
   const old=cam.quaternion.clone(),ratio=Math.max(1,1.58/cam.aspect)
-  const boom=change?3.59:star?(buff?3.43:2.98):2.19
+  const boom=p.c>=3?2.64:change?3.59:star?(buff?3.43:2.98):2.19
   const turn=(change?.87:star?.82:1.09)-phase*.51
   const pos=new V(sin(turn)*d,star?-.104:.12-.36*phase,cos(turn)).multiplyScalar(boom*ratio*(1-.117*push)).add(center)
   cam.position.lerp(pos,push)
@@ -28,6 +28,12 @@ export function flourish(f,actors,cam,lens,fx,reduced){
  const peak=ramp(t,0,.41)*(1-ramp(t,.95,1))
  const lead=star?a.right:a.left
  fx.flash(lead.x,lead.y,lead.z+.35,color,.54*peak)
+ if(p.c>=3){
+  for(let j=0;j<2;j++)fx.brush.stroke(24,.018+j*.021,j?color:'#fffbd7',peak*.68,u=>{
+   const theta=t*6+u*4+j*pi;return {x:x+.74*cos(theta),y:y+.33+u*1.44,z:.74*sin(theta)}
+  })
+  return
+ }
  if(star){
   for(let i=0;i<32;i++){
    const u=(t*1.2+i*.618)%1,theta=i*4.5+d*4*u,r=.22+.89*u,z=sin(theta)*r

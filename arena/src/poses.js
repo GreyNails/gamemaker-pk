@@ -2,10 +2,12 @@ import {keys,ramp} from './duel.js'
 // Contact choreography in the fighter's rest frame, independent of the source rig.
 // Pitch, twist, bank (degrees), compression, weight shift, right & left wrist
 // goals (out, up, forward, in arm lengths), wrist roll. Rows are load → strike → follow.
+import {rests,attacks,weights,opening} from './recruit-motion.js'
 export const stances=[
  [14,-19,-5,.35,.15, .04,-.55,.43, -.16,-.31,.77,19], // Iori
  [5,-7,-2,.22,0, .50,-.59,.44, .55,-.45,.46,7], // Patrick
  [2,-12,3,.12,0, .48,-.596,.64, .54,-.41,.24,15], // Daiyu
+ ...rests
 ]
 const shut=[22,-16,6,.76,-.35, .03,-.15,.48, -.12,.06,.55,31]
 const folded=[8,-9,-4,.42,-.23, -.15,.08,.58, -.05,-.13,.58,37]
@@ -124,6 +126,9 @@ const intros=[
   [.53,-19,6,9,.14,.27,.69,.63,.13,.61,.56,.16,-16],
   [.82,-10,2,-4,.24,.35,.88,.16,.21,.92,.07,.25,8],[1,...strong[6][0]]]
 ]
+moves.push(...attacks)
+dynamics.push(...weights)
+intros.push(...opening)
 export function sampleMove(out,c,p){
  if(p.introTime!=null){
   out.set(keys(p.introTime,intros[p.phase===2?2:c]))

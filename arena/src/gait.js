@@ -4,7 +4,10 @@ const human={length:1.94,contact:.314,lift:.222,pitch:29,width:.137}
 const robe={length:1.57,contact:.264,lift:.104,pitch:17,width:.085}
 const star={length:1.137,contact:.182,lift:.069,pitch:13,width:.095}
 const muscle={length:1.378,contact:.232,lift:.093,pitch:19,width:.128}
-export const gaitOf=p=>p.c===0?human:p.c===2?robe:p.phase===2?muscle:star
+const court={length:1.745,contact:.255,lift:.215,pitch:31,width:.15}
+const arcade={length:1.48,contact:.315,lift:.148,pitch:21,width:.157}
+const gait=[human,star,robe,robe,court,arcade]
+export const gaitOf=p=>p.c===1&&p.phase===2?muscle:gait[p.c]
 const mod=x=>x-Math.floor(x)
 export const legPhase=p=>p.walk/gaitOf(p).length+(p.dir>0?.25:-.25)
 export function advanceFeet(f,p){

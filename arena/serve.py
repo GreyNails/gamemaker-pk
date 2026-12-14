@@ -21,8 +21,13 @@ routes['Rift-Rumble.zip'] = base/'Rift-Rumble.zip'
 routes['Rift-Studio.blend'] = base/'Rift-Studio.blend'
 routes['Daiyu-Willow.mp4'] = base/'Daiyu-Willow.mp4'
 routes['Showcase.mp4'] = base/'Showcase.mp4'
+for name in ('Duel.html', 'Duel-Cover.jpg', 'Duel-Index.jpg',
+             'Daiyu-vs-Patrick.mp4', 'Daiyu-vs-Patrick-4K.mp4', 'Daiyu-vs-Patrick-720p.mp4'):
+    routes[name] = base/name
 routes['Voice-Check.mp3'] = base/'Voice-Check.mp3'
 routes['All-Moves.mp4'] = base/'All-Moves.mp4'
+routes['Roster-Moves.mp4'] = base/'Roster-Moves.mp4'
+routes['Roster-Moves-HD.mp4'] = base/'Roster-Moves-HD.mp4'
 routes['Theatre.html'] = base/'Theatre.html'
 routes['New-Moves.mp4'] = base/'New-Moves.mp4'
 routes['All-Moves-HD.mp4'] = base/'All-Moves-HD.mp4'

@@ -1,9 +1,9 @@
 import {T,sin,cos,pi,tau,seedRandom} from './art.js'
 import {roster,clamp} from './data.js'
 const cut=v=>Math.max(0,Math.min(1,v))
-const colors=['#af51ff','#51eaff','#ff749c']
-const accents=['#fc285f','#ff95c7','#ffe9ba']
-const particleType=[10,4,3]
+const colors=['#af51ff','#51eaff','#ff749c','#60eac2','#ff9426','#43cfff']
+const accents=['#fc285f','#ff95c7','#ffe9ba','#ffc877','#ffda61','#ba80ff']
+const particleType=[10,4,3,3,9,11]
 const gold='#ffb83d',coral='#ff3d55'
 // One billboard buffer for the whole fight. The particle's major axis follows
 // its velocity in world space, so a heavy contact reads from either camera side.
@@ -248,9 +248,9 @@ export class Impact{
  }
  motif(c,x,y,z,vx,vy,size,hot=false){
   if(c==null)return
-  const r=this.r,t=r()<.74?particleType[c]:[0,9,11][c],s=(.039+r()*.103)*size
+  const r=this.r,t=r()<.74?particleType[c]:[0,9,11,11,0,9][c],s=(.039+r()*.103)*size
   const color=hot?(r()<.55?gold:coral):r()<.55?colors[c]:accents[c]
-  this.particle(t,color,x,y,z,vx+r()*4-2,vy+r()*3-1.35,(r()-.5)*2,s,t===10?s*1.62:s*.88,.32+r()*.44,[.4,-1.6,4.1][c],1.41,r()*14-7,1.03)
+  this.particle(t,color,x,y,z,vx+r()*4-2,vy+r()*3-1.35,(r()-.5)*2,s,t===10?s*1.62:s*.88,.32+r()*.44,[.4,-1.6,4.1,1.71,2.37,.34][c],1.41,r()*14-7,1.03)
  }
  track(p,a,dt,age){
   const k=p.move?.k,c=p.c,hot=c===1&&p.phase===2,col=hot?gold:colors[c],alt=hot?coral:accents[c],r=this.r
@@ -310,6 +310,31 @@ export class Impact{
      x+dx*r*(u+s*.56),y+dy*r*(u+s*.56),z+.047))
    }
    this.soft.put(x,y,z+.105,r*.91,r*.91,d*s,9,tint(e.hot?'#ff971f':'#ff80a2'),.59*fade)
+  }else if(by===3){
+   // Four split strokes and four solid ones echo the ground formation.
+   for(let i=0;i<8;i++){
+    const a=i*pi/4+d*s*.45,sx=cos(a),sy=sin(a)
+    const stroke=(start,width)=>this.brush.stroke(6,.032*F,i%2?col:acc,.86*fade,u=>{
+     const v=(start+width*u)*r
+     return pnt(x+sx*r-sy*v,y+sy*r+sx*v,z+.11)
+    })
+    if(i%2){stroke(-.29,.21);stroke(.08,.21)}
+    else stroke(-.29,.58)
+   }
+  }else if(by===4){
+   // Rotating seam lines in a round orange impact.
+   for(let j=-1;j<=1;j++)this.brush.stroke(23,j?.031:.053,j?acc:col,.85*fade,u=>{
+    const a=tau*u,x0=r*cos(a)*(j?1:.89),y0=r*sin(a)*(j?.36:.89),b=d*(s*1.31+j*pi*.28)
+    return pnt(x+x0*cos(b)-y0*sin(b),y+y0*cos(b)+x0*sin(b),z+.126)
+   })
+  }else if(by===5){
+   // Four terminal corners with brief, offset scan lines.
+   for(let i of [-1,1])for(let j of [-1,1]){
+    this.brush.stroke(6,.039*F,i*j>0?acc:col,.86*fade,u=>pnt(
+     x+r*i*(1-Math.max(0,.61-1.22*u)),y+.79*r*j*(1-Math.max(0,1.22*u-.61)),z+.145))
+   }
+   for(let j=-1;j<=1;j++)this.brush.stroke(6,.02,j?col:acc,.76*fade,u=>
+    pnt(x+d*r*(u*1.5-.75+j*.36+.25*sin(v*24+j)),y+.23*j*r,z+.169))
   }else{
    for(let i=0;i<5;i++){
     const a=i*1.257+s*.76

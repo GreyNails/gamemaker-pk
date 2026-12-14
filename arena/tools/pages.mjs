@@ -33,9 +33,9 @@ put('three-LICENSE.txt',read('dist/three-LICENSE.txt'))
 for(const file of ['cinzel-OFL.txt','mashanzheng-OFL.txt'])put(file,read('fonts/'+file))
 const media=[
  'cinzel.woff2','title.woff2','court.jpg','eclipse.webp','overtime.webp','reef.webp',
- ...['lin','iori','star'].flatMap(id=>[id+'.webp',id+'.glb']),
+ ...['lin','iori','star','zhuge','cai','lu'].flatMap(id=>[id+'.webp',id+'.glb']),
  'star2.glb',...[0,1,2].map(n=>'stage'+n+'.jpg'),
- ...[1,2,3,5,6,8,9,11].map(n=>'guest'+n+'.webp')
+ ...[3,5,6,8,11].map(n=>'guest'+n+'.webp')
 ]
 mkdirSync(join(out,'media'))
 for(const name of media)put('media/'+name,read('dist/media/'+name))
@@ -93,13 +93,14 @@ put('index.html',home)
 const film=read('Theatre.html').toString()
  .replace('</head>',head+'</head>')
  .replace(/<a class="offline"[^>]*>[^<]*<\/a>/,'')
- .replace(/<footer>.*?<\/footer>/,'<footer><span>实机录制　·　720p　·　60 帧　·　中文合成配音</span><a href="All-Moves.mp4">完整视频</a></footer>')
- .replace('href="New-Moves.mp4">新招视频','href="All-Moves.mp4">完整视频')
+ .replace(/<footer>.*?<\/footer>/,'<footer><span>实机录制　·　720p　·　60 帧　·　中文合成配音</span><a href="All-Moves.mp4">首发 53 招</a><a href="Roster-Moves.mp4">新增 39 招</a></footer>')
+ .replace('href="New-Moves.mp4">新招视频','href="All-Moves.mp4">首发合集')
  .replace('<button id="quality" title="切换视频清晰度">','<button id="quality" disabled title="网页版清晰度">')
- .replace("film.src=hd?'All-Moves-HD.mp4':'All-Moves.mp4'","film.src='All-Moves.mp4'")
+ .replace("film.src=base+(hd?'-HD':'')+'.mp4'","film.src=base+'.mp4'")
 assert(!/\.zip|(?:New-Moves|All-Moves-HD)\.mp4/.test(film),'Unexpected local-only links in the chapter player')
-assert(film.includes('id="quality" disabled')&&film.includes("film.src='All-Moves.mp4'"))
+assert(film.includes('id="quality" disabled')&&film.includes("film.src=base+'.mp4'"))
 put('Theatre.html',film)
 put('All-Moves.mp4',read('All-Moves.mp4'))
+put('Roster-Moves.mp4',read('Roster-Moves.mp4'))
 put('robots.txt','User-agent: *\nDisallow: /\n')
 console.log('Game site:',count,'files,',bytes,'bytes in',out)

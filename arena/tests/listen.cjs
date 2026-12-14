@@ -20,20 +20,20 @@ const {pathToFileURL}=require('node:url')
   await page.waitForFunction(()=>document.querySelector('#listenNow').textContent==='停止')
   await photo('lin')
   let total=0
-  for(let j=0;j<5;j++){
+  for(let j=0;j<8;j++){
    await click('role '+j)
    const count=await page.locator('.recordLine').count()
-   assert.equal(count,[18,19,13,18,26][j])
+   assert.equal(count,[18,19,13,18,18,18,18,26][j])
    total+=count
    if(j===1)await photo('star')
-   if(j===4)await photo('ref')
+   if(j===7)await photo('ref')
    assert(await page.evaluate(()=>[...document.querySelectorAll('.recordLine')].every(button=>{
     button.click()
     return document.querySelector('#recordWords').innerText===button.querySelector('span').innerText
    })))
   }
-  assert.equal(total,94)
-  await click('role 4')
+  assert.equal(total,148)
+  await click('role 7')
   const buf=Buffer.alloc(44+4800*2)
   buf.write('RIFF');buf.writeUInt32LE(buf.length-8,4);buf.write('WAVEfmt ',8)
   buf.writeUInt32LE(16,16);buf.writeUInt16LE(1,20);buf.writeUInt16LE(1,22)
@@ -57,6 +57,6 @@ const {pathToFileURL}=require('node:url')
   await click('options');await click('voices');await click('close')
   assert(await page.locator('.settingsGrid').count())
   assert.deepEqual(errors,[])
-  console.log('94 lines, custom referee import, reload, restore, role switching, touch layout and return to settings passed')
+  console.log('148 lines, custom referee import, reload, restore, role switching, touch layout and return to settings passed')
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

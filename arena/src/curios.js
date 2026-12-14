@@ -564,7 +564,8 @@ function streamer(g){
   pos.needsUpdate=true;geo.computeVertexNormals()
  }
 }
-const props={silk:streamer,cloud,exam,paper,ballot,pot,screenLeaf,seal,brush,leafFan,tear,bass,speaker,credit,cabinet,chair,pole,comb,dryer,fringe,sauce,wallet,note,brain,network,jelly,receiver,telephone,bicep,cable}
+import {stagePieces} from './recruit-props.js'
+const props={...stagePieces,silk:streamer,cloud,exam,paper,ballot,pot,screenLeaf,seal,brush,leafFan,tear,bass,speaker,credit,cabinet,chair,pole,comb,dryer,fringe,sauce,wallet,note,brain,network,jelly,receiver,telephone,bicep,cable}
 export class Shelf{
  constructor(parent){
   this.root=group(parent);this.root.name='Stage props';this.cache=new Map();this.used=[]

@@ -33,7 +33,7 @@ function simulate(cast,stage,level,seed){
  assert(signals.includes('score'),label)
  return {winner:cast[c.f.winner],seconds:n/10}
 }
-for(const [a,b] of [[0,1],[1,2],[0,2]]){
+for(let a=0;a<roster.length;a++)for(let b=a+1;b<roster.length;b++){
  for(let level=0;level<3;level++){
   let first=0,bouts=0,elapsed=0
   for(let stage=0;stage<stages.length;stage++){

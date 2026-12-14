@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>次元擂台</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./fighters.js" defer></script>
+  <script src="./maps.js" defer></script>
+  <script src="./game.js" defer></script>
+</head>
+<body>
+  <main id="app">
+    <div class="startup">
+      <img src="./media/emblem.webp" alt="">
+      <h1>次元擂台</h1><p>正在准备擂台…</p>
+    </div>
+  </main>
+  <div id="viewport" hidden>
+    <canvas id="world" aria-label="对战舞台"></canvas>
+    <canvas id="effects" aria-hidden="true"></canvas>
+    <div id="broadcast"></div><div id="impact"></div>
+    <div id="choices"></div>
+  </div>
+  <div id="sheet" hidden></div>
+  <div id="shade" hidden><div class="startup">
+    <img src="./media/emblem.webp" alt=""><h2 id="intro"></h2><p id="hint"></p><i></i>
+  </div></div>
+  <div id="toast" role="status"></div>
+</body>
+</html>

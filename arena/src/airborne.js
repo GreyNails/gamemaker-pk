@@ -97,7 +97,7 @@ function homework(v,s,p,q,h,g){
  const open=ramp(u,.564,.732)
  const leave=ramp(u,.769,.952)
  const x=mix(p.x+s.d*.68,g.head.x,ramp(u,.132,.424))+s.d*(safe?-1:1)*leave*1.46
- const top=Math.max(q.y+q.def.h-.14,g.head.y+[.178,.236,.239][q.c])
+ const top=Math.max(q.y+q.def.h-.14,g.head.y+[.178,.236,.239,.315,.226,.207][q.c])
  const y=mix(mix(p.y+.632,Math.max(2.598,top+.79),rise),top+.156*k,slam)+bounce*(safe?.91:.674)
  const z=mix(.51,g.head.z,open)+.41*leave
  const roll=(.21*s.d*sin(t*6))*(1-open)+s.d*.96*leave

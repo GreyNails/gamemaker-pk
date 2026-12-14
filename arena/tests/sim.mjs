@@ -25,7 +25,7 @@ function assertWorld(f){
  }
 }
 assert.equal(defaults.length,2)
-assert.deepEqual(roster.map(c=>c.id),['iori','star','lin'])
+assert.deepEqual(roster.map(c=>c.id),['iori','star','lin','zhuge','cai','lu'])
 assert.equal(LENGTH,456)
 near(LENGTH*tick,7.60)
 assert.deepEqual(cues.map(([frame])=>frame),[0,30,81,130,164,239,266,326,361])
@@ -33,8 +33,8 @@ assert.deepEqual(cues.map(([frame])=>frame),[0,30,81,130,164,239,266,326,361])
 // Every playable input is exercised through the same fixed-step path as a match.
 const press=[{light:true},{heavy:true},{skill:true},{skill:true,right:true},
  {skill:true,up:true},{skill:true,down:true},{ult:true}]
-const dmg=[[4,24,12,10,10,13,27],[6,24,14,15,10,16,27],[4,24,8,10,10,13,27]]
-for(const [c,phase] of [[0,1],[1,1],[2,1],[1,2]])for(let k=0;k<press.length;k++){
+const dmg=[[4,24,12,10,10,13,27],[6,24,14,15,10,16,27],[4,24,8,10,10,13,27],[4,24,9,11,10,11,26],[4,24,10,9,11,12,28],[4,24,10,11,9,10,27]]
+for(const [c,phase] of [[0,1],[1,1],[2,1],[1,2],[3,1],[4,1],[5,1]])for(let k=0;k<press.length;k++){
  const {f,p,q,events}=pair(c,c===0?1:0)
  if(phase===2)assert(f.setPhase(p,2))
  if(k===6){p.energy=100;p.x=-1.49;q.x=1.49}
@@ -74,7 +74,7 @@ for(const [c,phase] of [[0,1],[1,1],[2,1],[1,2]])for(let k=0;k<press.length;k++)
  near(p.total,27);near(q.damage,27)
  assert.equal(events.filter(e=>e.type==='hit').length,1)
 }
-console.log('All 21 attacks and 7 powered attacks connected, including single-hit rock at close range')
+console.log('All 42 attacks and 7 powered attacks connected, including single-hit rock at close range')
 
 // Cast on either controller, facing either direction, with every opponent.
 // Supers bypass ordinary guard. Dodge invulnerability rejects the cast.
@@ -393,7 +393,7 @@ console.log('Block, parry, jump buffering, floor, passives, pickups and hazards 
 
 // Exercise mirrored and mixed CPU matches at all three difficulty levels.
 let bouts=0,transformCues=0,poweredHits=0
-for(let stage=0;stage<stages.length;stage++)for(let a=0;a<3;a++)for(let b=0;b<3;b++){
+for(let stage=0;stage<stages.length;stage++)for(let a=0;a<roster.length;a++)for(let b=0;b<roster.length;b++){
  const seen=[false,false]
  const f=new Fight({...cfg,slots:[a,b].map(char=>({char,cpu:true})),stage,level:(a+b+stage)%3,
   items:true,hazards:true,time:45,lives:2,seed:99+bouts},e=>{

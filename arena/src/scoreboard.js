@@ -1,3 +1,4 @@
+import {meterLabel} from './tactics.js'
 import {asset,roster,short} from './data.js'
 import {freshKeys} from './input.js'
 import {sigil} from './marquee.js'
@@ -121,6 +122,7 @@ export class Scoreboard{
     one.img.src=asset('./media/'+p.def.id+'.webp')
     put(one.state,p.phase===2?'觉醒':'')
    }
+   if(p.c>=3)put(one.state,meterLabel(p))
    if(one.life.dataset.hp!==String(hp)){
     one.life.dataset.hp=hp;one.life.setAttribute('aria-valuenow',Math.ceil(hp))
     one.life.style.setProperty('--hp',hp/100)

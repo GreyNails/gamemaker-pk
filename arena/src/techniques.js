@@ -129,7 +129,7 @@ export class Echoes{
     state=this.poses[p.i]={two:[0,1].map(()=>new Pose(this.root,skin,this.cache.get(skin.geometry))),index:0}
    }
    state.last=t;state.move=p.move
-   state.two[state.index++%2].sample(t,p.dir,p.c===0?flame:orchid)
+   state.two[state.index++%2].sample(t,p.dir,[flame,sea,orchid,0x66f1cc,0xffb434,0x7bafff][p.c])
   }
   if(state)for(const ghost of state.two)ghost.draw(t)
  }

@@ -3,7 +3,7 @@ const {chromium}=require('playwright')
 const {pathToFileURL}=require('node:url'),path=require('node:path')
 ;(async()=>{
  const {acts,stageAct}=await import('../src/demonstration.js')
- assert.equal(acts.length,53)
+ assert.equal(acts.length,92)
  for(const entry of acts){
   const events=[]
   const {f,step}=stageAct(entry,e=>events.push(e))
@@ -51,6 +51,6 @@ const {pathToFileURL}=require('node:url'),path=require('node:path')
    assert(rect&&rect.x>=0&&rect.x+rect.width<=391&&rect.y+rect.height<=801,id+' controls outside screen '+JSON.stringify(rect))
   }
   assert.deepEqual(errors,[])
-  console.log('53 actual inputs, all 4 forms, cinematics, half-health transition, automatic continuation and mobile controls passed')
+  console.log('92 actual inputs, all 7 forms, cinematics, half-health transition, automatic continuation and mobile controls passed')
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

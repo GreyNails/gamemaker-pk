@@ -13,9 +13,9 @@ const score=[
  {bpm:132,roots:[-5,-5,-2,0,-5,-2,-7,-1],tune:[0,7,10,15,12,7,3,5,0,7,15,19,12,10,7,3],voice:'bass',drum:'kick',accent:'iron'}
 ]
 const surface=['wood','splat','iron']
-const material=['flare','splat','silk']
-const ornament=['crunch','bubble','chime']
-const timbre=[.82,.72,1.22]
+const material=['flare','splat','silk','plume','dribble','clack']
+const ornament=['crunch','bubble','chime','bamboo','sneaker','login']
+const timbre=[.82,.72,1.22,.84,1.12,.94]
 const loadWeight={hit:1,cast:.74,ko:1.26,parry:.64,super:.67,block:.46,land:.14,transform:1.14}
 
 // Each cast has its own motion in space and its own release rhythm. Contact
@@ -23,6 +23,19 @@ const loadWeight={hit:1,cast:.74,ko:1.26,parry:.64,super:.67,block:.46,land:.14,
 function gesture(e,c,k,muscle,emit,pan,side){
  const jab=clamp(e.combo||1,1,3),v=side*(jab===2?-1:1),end=jab===3
  const sweep=(name,amp,speed,delay=0,span=2.7)=>emit(name,amp,speed,delay,pan-v*span*.42,v*span)
+ if(c>=3){
+  const [impact,detail,rate,space]=({
+   3:[['plume','bamboo',1.31,.025],['silk','drum',.83,.108],['flipPage','plume',1.08,.033],['wood','hinge',.9,.084],['rush','chime',1.17,.136],['gong','bamboo',1.13,.084],['thunder','reed',.81,.17]],
+   4:[['dribble','sneaker',1.18,.071],['grit','kick',.87,.059],['dribble','dribble',1.19,.174],['sneaker','dribble',.99,.131],['rise','spring',1.34,.081],['sneaker','slapBass',.84,.097],['dribble','gong',.73,.192]],
+   5:[['clack','clack',1.27,.046],['piston','wood',.91,.043],['login','staticZap',1.29,.073],['staticZap','clack',.91,.071],['rise','login',1.17,.128],['buckle','staticZap',.81,.063],['flipPage','till',1.17,.159]]
+  })[c][k]
+  sweep(impact,k===6?.213:k===0?.143:.168,rate*(k===0?1.16-.085*jab:1))
+  emit(detail,k===6?.156:.099,rate*.97,space,pan+v,-v*1.64)
+  if(c===5&&k===6)for(let j=1;j<9;j++)sweep('flipPage',.059,1.13+j*.09,.042*j)
+  if(c===3&&k===6){sweep('rush',.214,.69,.092,4);emit('gong',.144,.81,.244)}
+  if(c===4&&k===6)for(let j=0;j<4;j++)emit(['kick','hat','slapBass','kick'][j],.162,.89+j*.11,j*.134)
+  return
+ }
  if(c===0){
   switch(k){
    case 0:
@@ -484,7 +497,7 @@ export class Sound{
   if(!this.ctx||!this.on)return
   const {type,k=0,i=0,x=0,dir=1,combo=1}=e
   const impact=type==='hit',contact=impact||type==='parry'||type==='block'
-  const c=clamp(contact?(e.by??e.c??0):e.c??0,0,2)
+  const c=clamp(contact?(e.by??e.c??0):e.c??0,0,material.length-1)
   const muscle=c===1&&(contact?e.sourcePhase??e.phase:e.phase)===2
   const t=this.cursor=Math.max(this.ctx.currentTime,when)
   this.dialogue.say(e,t)
@@ -551,7 +564,7 @@ export class Sound{
   if(type==='step'||type==='land'||type==='jump'){
    const step=type==='step',land=type==='land'
    if(locked(type+i,step?.095:.057))return
-   const load=muscle?1.6:[1,1.3,.7][c],landing=clamp((e.force||13)/13,.66,1.37)
+   const load=muscle?1.6:[1,1.3,.7,.94,.85,1.15][c],landing=clamp((e.force||13)/13,.66,1.37)
    const a=(step?.061:land?.182*landing:.104)*load
    emit(surface[e.stage??this.stage],a*.78,(step?1.43+(e.foot?.1:0):.91)/load,0,pan+(step?(e.foot?.047:-.047):0))
    emit('thud',a,step?1.45:1.09,.008)
@@ -572,13 +585,13 @@ export class Sound{
    emit('silk',.081,1.34)
    emit('rise',.17,.45,0,pan,0,i)
    emit(material[c],.082,.58,.127,pan,0,i)
-   emit(muscle?'flex':['chain','spring','ribs'][c],.105,.82,.019,pan,-side,i)
+   emit(muscle?'flex':['chain','spring','ribs','plume','dribble','clack'][c],.105,.82,.019,pan,-side,i)
    return
   }
   if(type==='fullcharge'){
    emit('ring',.087,.98);emit('thud',.188,.88)
    emit(ornament[c],.115,1.18,.037)
-   emit(muscle?'shell':['ember','foam','glint'][c],.116,1.18,.011,pan,side)
+   emit(muscle?'shell':['ember','foam','glint','chime','sneaker','login'][c],.116,1.18,.011,pan,side)
    return
   }
   if(type==='start'){
@@ -589,7 +602,10 @@ export class Sound{
    const accent=[
     ['chain','ember','flare','grit','arc','iron'],
     ['spring','foam','bubble','stone','spring','splat'],
-    ['fan','ribs','qin','silk','leaf','ribs']
+    ['fan','ribs','qin','silk','leaf','ribs'],
+    ['plume','silk','bamboo','hinge','reed','wood'],
+    ['dribble','grit','sneaker','sneaker','dribble','kick'],
+    ['clack','piston','clack','login','rise','staticZap']
    ][c][k]
    emit('silk',heavy?.114:.072,speed,0,pan,-side*.36)
    emit(accent,k===0?.069:.094,speed,0,pan+side,-side)
@@ -656,7 +672,10 @@ export class Sound{
    const contactLayer=[
     ['chain','arc','ember','grit','flare','iron','ember'],
     ['splat','spring','foam','stone','spring','foam','splinter'],
-    ['ribs','fan','glint','leaf','ribbon','glint','wood']
+    ['ribs','fan','glint','leaf','ribbon','glint','wood'],
+    ['bamboo','plume','flipPage','wood','chime','gong','thunder'],
+    ['dribble','kick','dribble','sneaker','spring','kick','iron'],
+    ['clack','wood','staticZap','clack','login','buckle','flipPage']
    ][c][k]||material[c]
    emit(contactLayer,.094+.079*energy,rate*1.14,.014,pan,side)
    if(muscle){

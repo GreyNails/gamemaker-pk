@@ -6,7 +6,7 @@ import {Fight} from '../src/fight.js'
 import {beats,examStart,examEnd} from '../src/tricks.js'
 import {speechCue,takeLength} from '../src/voice.js'
 const extras=acts.filter(a=>a.extra)
-assert.equal(extras.length,24)
+assert.equal(extras.length,42)
 let hits=0,closest=10,worst=0
 function bout(a,{dir=1,wall=0,opp=0,block=false,owner=0,perfect=true,avoid=false,ko=false,answer}={}){
  const events=[]
@@ -51,7 +51,7 @@ function bout(a,{dir=1,wall=0,opp=0,block=false,owner=0,perfect=true,avoid=false
  return {f,p,q,landed,frames,events}
 }
 for(const a of extras){
- for(const dir of [1,-1])for(const wall of [-1,0,1])for(const opp of [0,1,2])for(const owner of [0,1]){
+ for(const dir of [1,-1])for(const wall of [-1,0,1])for(const opp of [0,1,2,3,4,5])for(const owner of [0,1]){
   const {landed,q,frames,events}=bout(a,{dir,wall,opp,owner})
   const word=[a.name,dir,wall,opp,owner].join(' ')
   assert(landed,word)
@@ -146,7 +146,7 @@ for(const a of extras){
   }
  }
  const {landed}=bout(a,{block:true,opp:0})
- assert.equal(!!landed,a.extra.id==='salon',a.name)
+ assert.equal(!!landed,['salon','bag','solo','desk'].includes(a.extra.id),a.name)
  const demo=stageAct(a,()=>{})
  for(let n=1;n<a.frames;n++)demo.step(n)
  assert(!demo.f.cut&&demo.f.players[0].total>0)
@@ -156,7 +156,7 @@ console.log('Cuts',hits,'minimum root separation',closest.toFixed(3),'max roll',
 // Both fighters cast on the same frame. Outside the wall's reach only
 // the reflected projectile can touch the caster.
 for(const d of [1,-1]){
- for(const c of [0,1,2]){
+ for(const c of [0,1,2,3,4,5]){
   const events=[]
   const f=new Fight({stage:1,lives:1,slots:[{char:2},{char:c}]},e=>events.push(e))
   const [p,q]=f.players

@@ -1,7 +1,7 @@
 // Effects for the new combat rules. Each event owns a short, fixed lifetime.
 // All sockets are in the actor's world frame, shared by forward and mirror play.
 const {PI,sin,cos,abs}=Math
-const shades=[0xbe6aff,0x5ceeff,0xff84af],cores=[0xff557a,0x74ffca,0xffdc96]
+const shades=[0xbe6aff,0x5ceeff,0xff84af,0x5dffcc,0xff9636,0x67ccff],cores=[0xff557a,0x74ffca,0xffdc96,0xffdd79,0xffdf51,0xc58aff]
 const life={tech:.41,split:.56,shatter:.61,catch:.245,slam:.38,cutin:.347,link:.23}
 const white=0xfff9cd,amber=0xffbb4f
 const pick=i=>Math.abs(Math.sin(57.073*i+1.784)*293.561)%1

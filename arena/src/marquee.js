@@ -1,17 +1,17 @@
 import {picture} from './salon.js'
 import {roster,stages,asset} from './data.js'
 
-export const order=[0,2,1]
-export const guests={1:'蔡徐坤',2:'卢本伟',3:'赵本山',5:'吴亦凡',6:'波澜哥',8:'史蒂夫',9:'诸葛亮',11:'孙悟空'}
-// The eight supplied gallery portraits stay static and never create combatants.
-export const tiles=['g1',0,2,1,'any','g2','g3','g5','g6','g8','g9','g11']
+export const order=[0,2,1,3,4,5]
+export const guests={3:'赵本山',5:'吴亦凡',6:'波澜哥',8:'史蒂夫',11:'孙悟空'}
+// Six playable slots share the top row. Five reserved slots and a random pick sit below.
+export const tiles=[4,0,2,1,3,5,'g3','g5','g6','any','g8','g11']
 export const menus=web=>[
  ['solo','单人对战','ARCADE'],['pair','双人对战','VERSUS'],['lab','训练道场','TRAINING'],
  ['preview','招式试演','MOVES'],...(web?[['theatre','放映厅','CINEMA']]:[]),['options','设置','OPTIONS']
 ]
-const nameList=['短打连击','重装压制','控场反击']
+const nameList=['短打连击','重装压制','控场反击','羽书布阵','篮球精灵','直播机甲']
 const accent=['#87dbfb','#ff8f69']
-const bios=['贴身追击　·　紫印引爆','半血觉醒　·　反转方向','落点埋伏　·　扇风反制']
+const bios=['贴身追击　·　紫印引爆','半血觉醒　·　反转方向','落点埋伏　·　扇风反制','飞书积计　·　羽扇封招','篮球精灵　·　节奏强化','直播机甲　·　逆风回血']
 const line=`<svg class="filigree" viewBox="0 0 240 11" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6H97L105 2H116L120 6L124 2H135L143 6H240M100 6H111L115 9H125L129 6H140" fill="none" stroke="currentColor"/><path d="M116 5.5L120 1.5L124 5.5L120 9.5Z" fill="currentColor"/></svg>`
 export const sigil=`<svg viewBox="0 0 120 120" class="eclipseSeal" aria-hidden="true" fill="none" stroke="currentColor">
  <circle cx="60" cy="60" r="50" opacity=".46"/><circle cx="60" cy="60" r="44" stroke-width=".8"/>
@@ -74,7 +74,7 @@ export function selectCast({devices,cfg,slots,current,ready,cursor,kind,icon}){
  ${slots.map((s,i)=>castSide(s,i,current,ready[i],devices)).join('')}
  <div class="plinth">
  <div class="rosterInfo"><strong id="rosterStatus">${current+1}P　${roster[c].name}　·　${nameList[c]}</strong></div>
- <div class="faceGrid" aria-label="可选三人，其余敬请期待">${tiles.map((k,i)=>castTile(k,i,current,ready,slots,cursor)).join('')}</div>
+ <div class="faceGrid" aria-label="可选六人，五席敬请期待">${tiles.map((k,i)=>castTile(k,i,current,ready,slots,cursor)).join('')}</div>
  <div class="coming"><i></i>锁定席位 · 敬请期待<i></i></div></div>
  <div class="accept">${btn('lock',ready[1-current]?'选择场景':'锁定 '+(current+1)+'P')}</div>
  ${footer(action('controls',icon('pad')+'控制器','aux'),key('Tab','换边')+key('← →','选择')+key('Enter','锁定'))}</main>`
@@ -92,7 +92,7 @@ export function chooseStage({cfg,slots,kind,icon}){
 }
 export function duelCard(cfg,slots,lab){
  return `<div class="faceoff">${slots.map((s,i)=>`<div style="--accent:${accent[i]}" class="split fighter${i}">
- ${thumb(s.char)}<div><em>${s.cpu?lab?'陪练':'CPU':(i+1)+'P'}</em><b>${roster[s.char].name}</b><small>${roster[s.char].en}</small></div></div>`).join('')}
+ ${thumb(s.char)}<div><em>${s.cpu?lab?'陪练':'CPU':(i+1)+'P'}</em><b>${roster[s.char].name}</b><small>${roster[s.char].avatar||roster[s.char].en}</small></div></div>`).join('')}
  <div class="versusMedal">${sigil}<span>VS</span></div>
  <div class="where">${stages[cfg.stage].name}<small>${stages[cfg.stage].en}</small><i></i></div></div>`
 }

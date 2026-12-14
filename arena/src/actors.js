@@ -1,4 +1,5 @@
 import {dress,fabricSolver} from './fabric.js'
+import {plume} from './plume.js'
 import {makeRig} from './rig.js'
 import {T,group,oval,rod,ring,glow,add,pi,sin,soft,paint,batch,seedRandom} from './art.js'
 import {asset,roster,colors} from './data.js'
@@ -155,10 +156,10 @@ export async function actor(scene,c,i){
  const def=roster[c],root=group(scene)
  async function variant(id,height){
   const pivot=group(root),template=(await models[id]).scene,obj=clone(template)
-  pivot.scale.setScalar(height/[1.82,1.4,1.68][c]);pivot.add(obj)
+  pivot.scale.setScalar(height/[1.82,1.4,1.68,1.91,1.73,1.68][c]);pivot.add(obj)
   const capsules=Array.from({length:6},()=>new T.Vector3()),bones={},gravity={value:new T.Vector4()}
   obj.traverse(o=>{if(o.isBone)bones[normalName(o)]=o})
-  const solver=c===1?null:fabricSolver(bones,pivot)
+  const solver=c===1||c>=4?null:fabricSolver(bones,pivot)
   obj.traverse(o=>{
    if(o.isSkinnedMesh){
     o.frustumCulled=false
@@ -166,7 +167,7 @@ export async function actor(scene,c,i){
    }
    if(o.isMesh&&!o.material.transparent)o.castShadow=o.receiveShadow=true
   })
-  const prop=c===2?fan(bones.RightHand):null
+  const prop=c===2?fan(bones.RightHand):c===3?plume(bones.RightHand):null
   const rig=makeRig(c,i,obj,pivot,root,bones,capsules,gravity,prop)
   return {pivot,rig,solver,template,reset(){rig.reset();solver?.reset()}}
  }

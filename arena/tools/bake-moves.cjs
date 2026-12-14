@@ -11,7 +11,10 @@ const forms=[
  {id:'lin',c:2,phase:1,title:'林黛玉'},
  {id:'iori',c:0,phase:1,title:'八神庵'},
  {id:'star',c:1,phase:1,title:'派大星原形'},
- {id:'star2',c:1,phase:2,title:'派大星肌肉'}
+ {id:'star2',c:1,phase:2,title:'派大星肌肉'},
+ {id:'zhuge',c:3,phase:1,title:'诸葛亮'},
+ {id:'cai',c:4,phase:1,title:'篮球精灵'},
+ {id:'lu',c:5,phase:1,title:'直播机甲'}
 ]
 
 async function sample({id,c,phase,title}){
@@ -20,7 +23,8 @@ async function sample({id,c,phase,title}){
  const a=await actor(scene,c,0),pivot=a.root.children[phase-1],scale=pivot.scale.x
  const bones=[],clips=[]
  pivot.traverse(o=>{if(o.isBone)bones.push(o)})
- const prop=c===2?pivot.getObjectByName('PlumSilkFan'):null
+ const prop=c===2?pivot.getObjectByName('PlumSilkFan'):c===3?pivot.getObjectByName('JadeFeatherFan'):null
+ if((c===2||c===3)&&!prop)throw Error('Missing fan '+id)
  const marks=bones.filter(o=>/(Hips|Head|LeftHand|RightHand|LeftFoot|RightFoot|RightHandThumb2|RightHandIndex2)$/.test(o.name))
  const rot=new T.Quaternion(),pos=new T.Vector3()
  for(let k=0;k<=13;k++){
@@ -110,8 +114,8 @@ async function sample({id,c,phase,title}){
   clips.push({name,end,channels,audit})
  }
  let fan
- if(c===2){
-  // Only the game-created silk fan needs serialization. The supplied actors
+ if(prop){
+  // Only the game-created fans need serialization. The supplied actors
   // retain their exact original GLB binary texture, vertex and weight data.
   const obj=prop.clone()
   obj.position.setScalar(0);obj.quaternion.identity();obj.scale.setScalar(1);obj.visible=true
@@ -158,8 +162,8 @@ function pack({id,clips,scale,fan}){
   const start=Object.fromEntries(keys.map(k=>[k,(doc[k]??=[]).length]))
   for(const view of d.bufferViews)view.byteOffset=(view.byteOffset||0)+base
   for(const ac of d.accessors)ac.bufferView+=start.bufferViews
-  for(const im of d.images)im.bufferView+=start.bufferViews
-  for(const tex of d.textures){
+  for(const im of d.images||[])im.bufferView+=start.bufferViews
+  for(const tex of d.textures||[]){
    tex.source+=start.images
    if(tex.sampler!=null)tex.sampler+=start.samplers
   }
@@ -233,7 +237,7 @@ function notes(items){
   '| '+c.name+' | '+c.end+' | '+(c.end/60).toFixed(2)+' 秒 |').join('\n')).join('\n\n')
  return `# 次元擂台 · 角色动作库
 
-四个独立 GLB 文件包含原模型、贴图、蒙皮和 54 段中文动作。每段从第 0 帧开始，每秒采样 60 次。
+七个独立 GLB 文件包含实战模型、材质、蒙皮和 ${items.reduce((n,it)=>n+it.clips.length,0)} 段中文动作。每段从第 0 帧开始，每秒采样 60 次。诸葛亮使用游戏版 Meshy 模型。cai.glb 是篮球精灵，lu.glb 是直播机甲，两者均为原创机械角色。
 
 ## 在 Blender 中选招
 
@@ -248,7 +252,7 @@ function notes(items){
 - 轻击包含完整三连，重击包含满蓄力到挥出和收招。升空技保留腾空、落地与缓冲。绕入屏风后方的纵深位移保留。沿场地左右的移动已移除，可由游戏或外层空物体控制。
 - 八神庵与两种形态派大星的必杀包含 60 帧开场动作。林黛玉的必杀从第 0 帧直接进入演出，第 266 帧命中。
 - 两个派大星文件各有一段「半血变身」。单独播放可编辑该形态的完整姿势。复现实机换模时，将两者原点重合，均从第 0 帧播放变身动作。原形显示第 0–35 帧，肌肉形态显示第 36–87 帧。在大纲视图中为两套模型的视口和渲染可见性设置关键帧。
-- 林黛玉的折扇由右手下的 HeldProp 骨骼控制。八神右手保留手指动画，已拆除常驻火焰。衣摆及袖口的辅助骨骼保留动画，原 GLB 的自定义权重属性也随文件保留。
+- 林黛玉的折扇和诸葛亮的羽扇均由右手下的 HeldProp 骨骼控制。八神右手保留手指动画，已拆除常驻火焰。衣摆及袖口的辅助骨骼保留动画，原 GLB 的自定义权重属性也随文件保留。
 - 每个形态的 6 段奇招按实机输入和 60 Hz 命中演出采样，包含准备、出手和收势。最后一段为空中奇招，保留起跳、滞空与落地。
 - 这是单角色动作库。贝斯、屏风、电话等外部道具由游戏实时驱动。场景物件、柳树、对手、投射物、战斗判定、实时布料着色器、粒子、灯光与声音不在 GLB 内。倒拔垂杨柳的双人动作、树及镜头见独立的 Rift-Studio.blend。
 - Blender 导入不同角色时会为重名项目自动加数字尾缀。请在选中对应骨架后切换该角色的动作。
@@ -268,7 +272,7 @@ async function main(){
   "import {acts,stageAct} from './src/demonstration.js'",
   "import {actor,preload} from './src/actors.js'",
   'window.sample='+sample.toString()
- ].join('\n')},write:false,bundle:true,target:'es2020',nodePaths:[process.env.NODE_PATH].filter(Boolean)}).outputFiles[0].text
+ ].join('\n')},write:false,bundle:true,target:'es2020',nodePaths:(process.env.NODE_PATH||'').split(path.delimiter).filter(Boolean)}).outputFiles[0].text
  fs.mkdirSync(folder,{recursive:true})
  const browser=await chromium.launch({executablePath:process.env.PW_BIN||undefined,args:['--no-proxy-server']})
  const items=[]

@@ -10,19 +10,19 @@ import {stageContact} from './contact.js'
 import {motion,ramp} from './duel.js'
 const deg=pi/180, V=T.Vector3, Q=T.Quaternion
 const one=new Q(), up=new V(0,1,0)
-const compress=[.18,.049,.075]
-const stagger=[.194,.052,.104]
-const lunge=[.132,.042,.081]
-const stride=[.34,.095,.201]
-const facing=[1.19,.87,1.02]
-const swingRate=[2.58,5.49,3.42]
+const compress=[.18,.049,.075,.085,.126,.094]
+const stagger=[.194,.052,.104,.099,.16,.135]
+const lunge=[.132,.042,.081,.094,.115,.088]
+const stride=[.34,.095,.201,.218,.276,.243]
+const facing=[1.19,.87,1.02,1.045,.99,.95]
+const swingRate=[2.58,5.49,3.42,3.11,3.64,3.85]
 const fingers=['Index','Middle','Ring','Pinky']
 const colliderNames=['Hips','Spine2','LeftLeg','LeftFoot','RightLeg','RightFoot']
 
 // Targets and bend directions are in the rest model's axes, irrespective of
 // the differing bone orientations of the three imported armatures.
 export function makeRig(c,i,obj,pivot,root,b,capsules,gravity,prop){
- const star=c===1,lin=c===2
+ const star=c===1,lin=c===2||c===3
  const inverse=new T.Matrix4(),euler=new T.Euler(),q=new Q(),rot=new Q()
  const goal=new V(),pole=new V(),along=new V(),axis=new V(),joint=new V(),tip=new V(),elbow=new V()
  const origin=b.Hips.position.clone()
@@ -88,7 +88,7 @@ export function makeRig(c,i,obj,pivot,root,b,capsules,gravity,prop){
   dt=clamp(dt,0,.05)
   const m=p.move,k=m?.k,s=p.state,air=p.ground<0,hit=s==='hit',move=!!m
   const buff=star&&p.phase===2,transform=star&&p.transformTime!=null
-  const play=lin&&p.sceneTime!=null?motion(p.sceneTime):null,rt=p.reactTime
+  const play=c===2&&p.sceneTime!=null?motion(p.sceneTime):null,rt=p.reactTime
   const act=perform(p),feet=act?.feet??(move&&!play?footwork(c,p):null)
   const receiver=rt!=null&&c===0&&p.downAge==null?fallPose(rt):recovery(p,time)
   const portraitPose=p.presentation?selection(cardPose,p):null
@@ -122,7 +122,7 @@ export function makeRig(c,i,obj,pivot,root,b,capsules,gravity,prop){
   const desiredYaw=portraitPose?.face??(portrait?-.41:facingDir*((play?play.body[12]:moveYaw)-windUp))
   turn+=((desiredYaw-yaw)-turn)*damp(19)
   yaw=young?desiredYaw:yaw+clamp((desiredYaw-yaw)*damp(move?39:21),-dtPose*14,dtPose*14)
-  const spinMove=(k===1&&(star||lin)&&!m.sweep||k===4&&c===0)
+  const spinMove=(k===1&&(star||c===2)&&!m.sweep||k===4&&c===0)
   if(spinMove){
    const u=smooth((p.t-m.wind*.40)/(m.duration*.81-m.wind*.40))
    spin=tau*facingDir*u

@@ -13,14 +13,18 @@ parser.add_argument('--nvenc', action='store_true', help='Use the NVIDIA H.264 e
 parser.add_argument('-o', '--output', type=Path)
 opt = parser.parse_args()
 folder = opt.folder.resolve()
-stem = 'New-Moves' if opt.new else 'All-Moves'
+chapters = json.loads((folder/'chapters.json').read_text())
+expansion = chapters[0][0] == 53
+if expansion and opt.new:
+    parser.error('--new selects tricks from the original reel only')
+stem = 'Roster-Moves' if expansion else 'New-Moves' if opt.new else 'All-Moves'
 target = opt.output or Path(__file__).resolve().parents[1] / (stem + ('' if opt.compact else '-HD') + '.mp4')
 if opt.nvenc and not opt.compact:
     parser.error('--nvenc is for the compact version')
-chapters = json.loads((folder/'chapters.json').read_text())
 timing = json.loads((folder/'events.json').read_text())
 seconds, fps = timing['duration'], timing.get('fps', 30)
-assert fps in (30, 60) and len(chapters) == 53
+assert fps in (30, 60)
+assert [c[0] for c in chapters] == list(range(53,92) if expansion else range(53))
 cuts = chapters[29:] if opt.new else chapters
 offset = round(cuts[0][1]*fps)
 frames = round(seconds*fps)-offset
@@ -31,7 +35,7 @@ if not audio.exists():
 with wave.open(str(audio),'rb') as f:
     assert abs(f.getnframes()/f.getframerate()-seconds) < .001 and f.getnchannels() == 2
 assert all((folder/f'frame-{i:05}.jpg').stat().st_size > 1000 for i in range(offset, offset+frames))
-meta = [';FFMETADATA1','title=次元擂台 · '+('奇招六式' if opt.new else '全招式试演')]
+meta = [';FFMETADATA1','title=次元擂台 · '+('诸葛亮、篮球精灵与直播机甲' if expansion else '奇招六式' if opt.new else '首发阵容试演')]
 starts = [round(c[1]*fps)-offset for c in cuts]+[frames]
 keys = ','.join(f'{frame/fps:.7f}' for frame in starts[:-1])
 for i, (_,start,hero,skill) in enumerate(cuts):
@@ -43,7 +47,7 @@ tmp = target.with_suffix('.mp4.part')
 video = ['-c:v','libx264','-crf','17','-threads','10','-preset','medium']
 scale = 'scale=in_range=full:out_range=limited:out_color_matrix=bt709'
 if opt.compact:
-    target_rate, peak = (6150, 7280) if opt.new else (4060, 4480)
+    target_rate, peak = (6150, 7280) if opt.new or expansion else (4060, 4480)
     if opt.nvenc:
         video = ['-c:v','h264_nvenc','-preset','slow','-rc','vbr_hq','-rc-lookahead','32',
                  '-bf','3','-spatial_aq','1','-temporal_aq','1','-forced-idr','1']

@@ -14,7 +14,7 @@ import bpy
 args = sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else sys.argv[1:]
 reference = json.loads(Path(args[0]).read_text())
 root = Path(args[1] if len(args) > 1 else "moves")
-counts = {"lin": 13, "iori": 13, "star": 14, "star2": 14}
+counts = {"lin": 13, "iori": 13, "star": 14, "star2": 14, "zhuge": 13, "cai": 13, "lu": 13}
 assert [c["id"] for c in reference] == list(counts)
 with ZipFile(root.parent / "Fighter-Clips.zip") as z:
     assert set(z.namelist()) == {"使用说明.md", *(key+".glb" for key in counts)}
@@ -35,7 +35,7 @@ for item in reference:
     tracks = {t.name: t.strips[0].action for t in animations.nla_tracks}
     animations.use_nla = False
     joints = {b.name.replace(":", ""): b for b in arm.pose.bones}
-    assert ("HeldProp" in joints) == (key == "lin")
+    assert ("HeldProp" in joints) == (key in {"lin", "zhuge"})
     frames = samples = 0
     worst = 0
     for clip in item["clips"]:

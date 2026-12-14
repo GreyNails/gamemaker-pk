@@ -5,8 +5,8 @@ import {reactionLife,clash} from './clash.js'
 
 // Ability animation is clocked from the simulation. A held frame leaves the
 // silhouette, particle trajectories and warning decals locked to the hitbox.
-const primary=[0xbc45ff,0x54f8ff,0xff81ba]
-const secondary=[0x635dff,0xfa79b7,0xffd0d6]
+const primary=[0xbc45ff,0x54f8ff,0xff81ba,0x5ef4cd,0xff7624,0x54dfff]
+const secondary=[0x635dff,0xfa79b7,0xffd0d6,0xffc354,0xffd840,0xc275ff]
 const white=0xfffada,gold=0xffce51
 const pick=[0x4ef89f,0xffc628,0x3cc9ff]
 const sat=x=>Math.min(1,Math.max(0,x))
@@ -16,7 +16,7 @@ const frac=x=>x-Math.floor(x)
 const leftRight=[-1,1]
 const palette=[0xfff9df,0xff8fcf,0xff4a88,0xffd6e8]
 const hash=i=>frac(Math.sin(i*53.195+.821)*54788.312)
-const castLife=[.88,.52]
+const castLife=[.88,.52,0,.87,.76,.85]
 const zOf=(actors,p)=>actors[p?.i]?.root?.position.z||0
 
 export class Powers{
@@ -76,7 +76,7 @@ export class Powers{
    // Bake the costly meshes on entry rather than stalling the first cast.
    for(const p of f.players){
     if(p.c!==1)this.echoes.prepare(actors[p.i])
-    const names=[['crescent'],['rock','receiver'],['lotus']][p.c]
+    const names=[['crescent'],['rock','receiver'],['lotus'],[],[],[]][p.c]
     for(const name of names)if(!this.brush.pools[name])this.brush.init(name)
    }
    this.firstFrame=false
@@ -128,6 +128,7 @@ export class Powers{
     continue
    }
    if(e.type==='bounce'){this.bounce(e,age/e.life);continue}
+   if(e.c>=3&&e.type==='cast')continue
    if(e.k===0||e.k===1||e.k===3||e.k===4){
     melee(this,e,p,actors[e.i],age/e.life,age)
     continue
@@ -222,6 +223,7 @@ export class Powers{
   }
   const {x,y,r}=b,z=h.z,t=this.t,age=t-h.start,v=smooth(b.life/.13)
   const c=owner?.c,col=c===1&&(b.sourcePhase??owner.phase)===2?gold:primary[c]??0xff8724
+  if(kind==='formation')return
   if(kind==='petals'){this.trap(x,y-.28,z,r,c,age,v);return}
   if(kind==='rock'){meteor(this,b,h);return}
   const points=h.points
@@ -287,6 +289,10 @@ export class Powers{
     const [x,y]=path((i+.38)*.28)
     this.halo(x,y,z-.08,.16+i*.045,col,v*(.64-i*.13),.034,.98,1.48,3.25,.08)
    }
+  }else if(c>=3){
+   for(const s of [-1,1])this.ink.line(18,col,.034,.75*v,u=>{
+    const [x,y]=path(u);return [x,y+s*.103*cos(t*18+u*5),z+s*.12*sin(t*18+u*5)]
+   })
   }else if(c===2){
    for(let j=0;j<3;j++)this.ink.line(20,j===0?white:col,j===0?.043:.075,v*.73,u=>{
     const [x,y]=path(u),a=t*8+u*6+j*2.09,d=(.135+.26*u)

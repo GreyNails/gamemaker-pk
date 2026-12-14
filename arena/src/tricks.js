@@ -1,5 +1,6 @@
 // Live wind-ups and independently moving props keep their own 60 Hz clocks.
 // Only a confirmed hit takes control of both fighters, the stage and the clock.
+import {result} from './tactics.js'
 import {clamp} from './data.js'
 import {retreatGuard} from './versus.js'
 import {cuts,cutOf,cutName} from './repertoire.js'
@@ -26,8 +27,10 @@ export function botTrick(f,p,q,r,d){
   if(a.k===13||x>a.range)return false
   switch(a.id){
    case 'screen': return q.move||q.prep
-   case 'salon':case 'strap':return grounded(q)
-   case 'phone':return x>1.25
+   case 'gate':case 'crossover':case 'solo':case 'bag':case 'desk':case 'salon':case 'strap':return grounded(q)
+   case 'encore':case 'phone':return x>1.25
+   case 'double':return p.energy>=20
+   case 'lanterns':case 'rocket':case 'tipoff':return q.y>.21
    case 'credit':return p.damage>4
    case 'wind':return x>1.25||f.pulses.length>0
    case 'brain':return x>2
@@ -47,7 +50,7 @@ export function startTrick(f,p,k){
  if(!q||!a||f.cut||f.movie||p.trickCD)return false
  if((p.ground<0)!==(k===13))return miss(k===13?'先跳起来':'落地出招')
  if(p.mute)return miss('封招')
- if(p.tie&&['screen','credit','strap'].includes(a.id))return miss('缠足')
+ if(p.tie&&['screen','credit','strap','gate','crossover'].includes(a.id))return miss('缠足')
  const d=p.dir=sign(q.x-p.x)||p.dir
  const tx=inside(f,p.x+d*min(abs(q.x-p.x),a.range))
  const duration=a.id==='screen'?50:a.wind+(['pot','mayo','brain','credit','wind','phone'].includes(a.id)?14:16)
@@ -70,7 +73,7 @@ function tryCatch(f,p,q,v,y){
  if(!q||q.inv||p.out||p.stun||p.inv||q.out||!q.lives||q.damage>=100||p.damage>=100||f.cut)return false
  if(counterScreen(f,q,p,a.k))return true
  const parry=q.move?.counter&&q.t<.225
- if((q.guard||parry||f.cfg.versus&&retreatGuard(q))&&a.id!=='salon'){
+ if((q.guard||parry||f.cfg.versus&&retreatGuard(q))&&!['salon','solo','desk','bag'].includes(a.id)){
   f.hit(q,p,{k:a.k,dmg:a.id==='ink'?74/1.73:a.damage,angle:.4,power:6,kind:a.id,y:y??q.y+.83},d)
   if(p.stun)p.prep=null
   return true
@@ -83,6 +86,8 @@ function confirm(f,p,q,v){
  const cut=f.cut={i:p.i,j:q.i,a,d,x0:p.x,x1:q.x,y0:p.y,y1:q.y,n:0,t:0,u:0,
   powered:v.powered,primed:!!p.prep,beats:0,last:true,bonus:0,mid:(p.x+q.x)*.5,hit:false,air:q.y>.25,
   glow:0,accent:-1}
+ if(a.id==='double'&&p.energy>=20){p.energy-=20;cut.bonus=7}
+ if(a.id==='buzzer')cut.bonus=min(5,max(0,Math.round(v.height*2.4)))
  if(a.id==='quiz')cut.quiz=question(f,v.powered)
  if(a.id==='sister')cut.bonus=max(0,min(6,Math.floor(v.height*2.5)))
  // Landed sauce stays where it fell. Its lifetime only advances on live
@@ -169,7 +174,7 @@ function advance(f,b){
   case 'wind':
    b.x=x0+d*(.41+.117*n)
    for(const shot of f.pulses){
-    if(shot.owner&&shot.owner!==p&&['flower','bubble','fire'].includes(shot.kind)&&!shot.reflected&&abs(shot.x-b.x)<.88){
+    if(shot.owner&&shot.owner!==p&&['flower','bubble','fire','scroll','basket','chat'].includes(shot.kind)&&!shot.reflected&&abs(shot.x-b.x)<.88){
      shot.owner=p;shot.hits.clear();shot.reflected=true;shot.sourcePhase=p.phase;shot.vx=d*abs(shot.vx)*1.19;shot.dmg+=3;shot.life=1.5
      f.fx('parry',p,{x:b.x,y:shot.y,word:'原物奉还',k:a.k,dir:d})
     }
@@ -193,9 +198,11 @@ export function stepTricks(f){
   if(a.k===13&&n<=a.wind){
    const t=n/a.wind
    p.y=v.height+sin(PI*t)*(a.id==='sister'?.44:.21)
+   if(a.id==='parachute')p.x=inside(f,v.x+d*min(1.16,max(0,(v.tx-v.x)*d-1.13))*t)
    if(a.id==='sister')p.x=inside(f,v.x+d*min(1.53,max(0,(v.tx-v.x)*d-1.42))*t*t*(3-2*t))
   }
   if(a.id==='strap'&&n>6&&n<=a.wind)p.x=inside(f,p.x+d*min(.225,max(0,((q?.x??p.x)-p.x)*d-1.03)))
+  if(a.id==='debate'&&n<=a.wind)p.x=inside(f,p.x-d*.015)
   if(a.id==='credit'&&n<=a.wind)p.x=inside(f,p.x-d*.068)
   if(a.id==='screen'||n<a.wind)continue
   if(n===a.wind){
@@ -205,7 +212,13 @@ export function stepTricks(f){
   if(!q||v.projectile||n>a.wind+5||v.resolved)continue
   const dx=(q.x-p.x)*d,dy=q.y-p.y
   const reach=a.id==='strap'?1.49:a.range
-  const h={strap:.34,luna:4.5,jelly:4.1,flood:3.64,salon:.23,wallet:1.36,ink:1.95,riff:1.69,council:.32}[a.id]
+  const h={strap:.34,luna:4.5,jelly:4.1,flood:3.64,salon:.23,wallet:1.36,ink:1.95,riff:1.69,council:.32,
+   fleet:.57,gate:.1,debate:1.76,lanterns:4.3,bag:.28,tripod:1.95,
+   clock:1.57,crossover:.32,encore:1.86,tipoff:4.32,solo:.1,buzzer:1.9,
+   coffee:.63,double:1.41,disconnect:1.23,rocket:4.11,desk:.11,parachute:1.34}[a.id]
+  if(a.id==='encore'&&dx<1.22)continue
+  if(['gate','crossover','solo','desk','bag'].includes(a.id)&&!grounded(q))continue
+  if(['tripod','parachute'].includes(a.id)&&abs(q.x-v.tx)>1.26)continue
   if(a.id==='sister'?abs(q.x-v.tx)<1.12&&q.y<.69:dx>-(a.id==='luna'?1.2:.23)&&dx<=reach&&dy<=h){
    if(tryCatch(f,p,q,v))v.resolved=true
    if(f.cut)return
@@ -220,11 +233,12 @@ export function stepTricks(f){
 function resolve(f,s,p,q){
  const {a,d,powered}=s
  let dmg=Math.round(a.damage*(powered?1.2:1))+s.bonus
- if(a.id==='luna'&&s.air)dmg+=5
+ if((a.id==='luna'||a.id==='tipoff')&&s.air)dmg+=5
+ if(a.id==='rocket'&&s.air)dmg+=4
  if(s.quiz?.pick&&s.quiz.pick===s.quiz.key)dmg-=s.quiz.points
  if(p.c===0&&q.mark>0&&q.markBy===p.i){dmg+=6;q.mark=0}
  if(q.buff>0){q.buff=0;s.ward=true}
- let word=''
+ let word=result(f,s,p,q)
  // A cinematic has one authoritative damage tick. Secondary beats only
  // animate the target so a round end cannot steal the last camera cut.
  q.hitBy=p;q.hitAt=f.time;p.total+=dmg;q.damage=min(100,q.damage+dmg)
@@ -299,12 +313,18 @@ export function stepCut(f,inputs){
   }
  }
  if(s.n<a.frames)return
- const side=['screen','council'].includes(a.id)?-d:d
+ const side=['screen','council','gate','crossover'].includes(a.id)?-d:d
  for(const o of [p,q]){
   o.cue=null;o.buffer={};o.last={...inputs[o.i]};o.vx=o.vy=o.t=o.run=o.y=0
   o.state='idle';o.impact=null;o.ground=0;o.jumps=2;o.airSkill=true
  }
  p.dir=side;q.dir=-side
+ if(['gate','crossover','encore'].includes(a.id)){q.stun=.21;p.lock=.07}
+ if(['lanterns','rocket','tipoff'].includes(a.id)){q.ground=-1;q.vy=4.31;q.vx=side*.73;q.stun=.23}
+ if(['tripod','clock','solo','desk','bag'].includes(a.id)){p.lock=.078;q.stun=.18}
+ if(['fleet','double','debate','coffee','disconnect','buzzer','parachute'].includes(a.id)){
+  q.vx=side*(s.ward?1.7:a.id==='parachute'?6:3.4);q.stun=.16
+ }
  if(a.id==='phone'){q.stun=powered?.44:.23;p.lock=.06}
  if(a.id==='luna'){q.ground=-1;q.vy=7.38;q.vx=side*.81;q.stun=.32}
  if(a.id==='jelly'&&powered){q.ground=-1;q.vy=4.21;q.stun=.28}

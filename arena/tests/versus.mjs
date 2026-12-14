@@ -265,7 +265,7 @@ for(const a of acts.filter(a=>a.extra)){
   for(const p of c.f.players)sane(p)
  }
 }
-for(const a of [0,1,2])for(const b of [0,1,2])for(const stage of [0,1,2]){
+for(const a of [0,1,2,3,4,5])for(const b of [0,1,2,3,4,5])for(const stage of [0,1,2]){
  const cfg={...config(a,b),slots:[{char:a,cpu:true},{char:b,cpu:true}],best:1,level:stage,stage,items:stage===1,hazards:stage===2}
  const c=new Contest(cfg)
  for(let n=0;n<2000&&c.phase!=='end';n++){
@@ -274,4 +274,4 @@ for(const a of [0,1,2])for(const b of [0,1,2])for(const stage of [0,1,2]){
  }
  assert.equal(c.phase,'end','CPU '+[a,b,stage])
 }
-console.log('All 24 cinematic finishes, match points, extra round, lab, mirrored and CPU contests passed')
+console.log('All 42 cinematic finishes, match points, extra round, lab, mirrored and CPU contests passed')

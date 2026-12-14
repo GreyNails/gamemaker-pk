@@ -13,6 +13,7 @@ const pose=(i)=>{
  const part=v.actors[i].root.children[0]
  part.traverse(o=>{
   if(o.isBone&&o.matrixWorld.elements.some(v=>!Number.isFinite(v)))throw Error('Invalid bone '+o.name)
+  if(o.name==='JadeFeatherFan')result.feather=v3(o.getWorldPosition(temp))
   if(o.name==='PlumSilkFan'){
    result.prop=v3(o.getWorldPosition(temp))
    o.traverse(m=>{if(m.morphTargetInfluences)result.closure=m.morphTargetInfluences.slice()})

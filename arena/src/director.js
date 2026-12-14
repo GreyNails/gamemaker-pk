@@ -5,6 +5,24 @@ import {clamp} from './data.js'
 // Each shot is a choice of subject, world-space frame height, orbit, height
 // above the eyeline and dutch angle. Hard cuts occur on a hand or foot accent.
 const shots={
+ fleet:[[0,'hands',1.72,.49,.18,.05],[.138,'both',3.24,.145,.219,-.036],[.387,'target',2.72,-.57,.16,.048],[.566,'both',3.48,-.106,.146,-.03]],
+ gate:[[0,'head',1.47,.36,.063,-.05],[.129,'both',4.47,.201,.187,.036],[.317,'both',3.76,-.61,.683,-.026],[.565,'both',2.93,.195,.119,.033]],
+ debate:[[0,'player',2.2,.427,.109,.028],[.165,'both',3.15,.053,.137,-.069],[.346,'face',1.65,-.32,.06,-.038],[.451,'both',3.44,-.24,.179,.051],[.686,'both',3.16,.079,.06,-.063]],
+ lanterns:[[0,'hands',1.95,.451,.216,-.046],[.152,'sky',4.64,.247,.17,.036],[.382,'sky',4.54,-.051,.457,-.035],[.621,'both',3.47,-.212,.111,.05]],
+ bag:[[0,'instrument',1.51,.44,.131,.034],[.173,'both',2.67,.179,.206,-.062],[.412,'target',2.21,-.4,.124,.047],[.596,'both',3.22,.024,.134,-.049]],
+ tripod:[[0,'player',2.68,.263,-.12,.04],[.151,'sky',5.28,-.104,.119,-.047],[.349,'sky',4.96,-.19,.417,.064],[.556,'sky',4.14,.127,.103,-.04]],
+ clock:[[0,'feet',2.24,.171,.179,.032],[.115,'both',3.61,-.069,.196,-.049],[.341,'both',3.73,.143,.143,.037],[.502,'both',3.49,-.29,.21,-.046],[.683,'both',3.29,.114,.071,.052]],
+ crossover:[[0,'hands',1.73,.514,.116,.052],[.131,'feet',2.47,-.16,.251,-.048],[.251,'both',3.89,-.51,.657,.026],[.585,'both',2.98,.184,.043,-.05]],
+ encore:[[0,'head',1.42,.437,.072,.033],[.147,'both',3.53,-.063,.21,-.031],[.395,'both',3.53,.263,.21,.031],[.625,'both',2.64,-.176,.113,-.051]],
+ tipoff:[[0,'player',2.52,.53,.103,.038],[.1,'sky',4.67,.148,-.11,-.063],[.359,'sky',4.91,-.14,.21,.031],[.593,'sky',3.93,.127,.057,-.059]],
+ solo:[[0,'feet',2.12,.16,.192,.032],[.116,'both',3.02,-.228,.081,-.045],[.278,'both',3.21,.283,.426,.034],[.454,'both',3.36,-.151,.157,-.05],[.662,'sky',3.54,.072,.095,.048]],
+ buzzer:[[0,'player',2.65,.445,-.04,.039],[.159,'sky',5.13,.031,.027,-.054],[.422,'sky',5.53,-.145,.173,.05],[.617,'both',3.49,.118,.086,-.063]],
+ coffee:[[0,'instrument',1.91,.499,.205,-.048],[.191,'both',3.26,.184,.273,.045],[.373,'both',3.39,-.245,.455,-.051],[.588,'both',3.62,.114,.058,.047]],
+ double:[[0,'head',1.69,.457,.15,.057],[.187,'both',3.34,-.081,.148,-.046],[.396,'payload',2.57,-.279,.136,.032],[.526,'both',3.73,-.124,.166,-.058]],
+ disconnect:[[0,'hands',1.9,.395,.18,-.051],[.159,'both',3.12,.2,.146,.036],[.346,'both',2.93,-.177,.334,-.045],[.566,'both',3.21,.01,.073,.046]],
+ rocket:[[0,'player',2.25,.532,.109,-.054],[.141,'sky',4.07,.194,.031,.053],[.321,'sky',5.48,-.209,-.05,-.072],[.592,'sky',4.29,.053,.17,.033]],
+ desk:[[0,'hands',1.65,.463,.152,.027],[.147,'both',2.93,.107,.225,-.057],[.364,'target',2.42,-.417,.159,.061],[.569,'both',3.31,.106,.088,-.038]],
+ parachute:[[0,'player',2.88,.34,-.096,.049],[.101,'sky',7.41,.047,.051,-.031],[.373,'sky',6.95,-.131,.123,.034],[.61,'both',3.64,.142,.013,-.053]],
  sister:[[0,'player',2.75,.289,-.113,-.052],[.173,'sky',6.14,-.197,.019,.021],[.398,'player',3.08,-.27,-.067,.056],[.57,'sky',4.41,.245,.112,-.052],[.749,'both',3.67,-.131,.128,.041]],
  council:[[0,'player',2.61,.337,.057,-.077],[.139,'assembly',4.65,.022,.138,.024],[.397,'assembly',4.28,-.184,.171,-.036],[.63,'sky',4.63,.274,.117,.051],[.751,'both',3.31,-.179,.196,-.036]],
  quiz:[[0,'player',2.87,.18,.142,.038],[.156,'classroom',4.62,-.087,.089,-.018],[.633,'classroom',4.41,.167,.137,.017],[.755,'classroom',4.09,-.214,.078,-.049]],
@@ -24,7 +42,11 @@ const shots={
  flood:[[0,'head',1.19,.428,.114,-.043],[.161,'both',3.08,.039,.096,.012],[.335,'target',3.2,-.265,-.15,.069],[.567,'sky',3.97,.11,.126,-.048]],
  ink:[[0,'hands',1.74,.561,.198,-.059],[.158,'both',2.89,-.11,.08,.024],[.35,'both',2.7,.207,.129,-.061],[.484,'sky',4.26,-.22,.096,.053]]
 }
-export const tint={sister:0xfeb2c8,council:0xff3867,quiz:0x6effda,pot:0xff81a8,wind:0x80f9df,screen:0xff9763,flood:0x38ddff,ink:0xff393c,
+export const tint={
+ fleet:0x6bfadc,gate:0xfad46c,debate:0xa2ffe2,lanterns:0xffb94f,bag:0xff714e,tripod:0x44d9b8,
+ clock:0xffbf48,crossover:0xff7a24,encore:0xd375ff,tipoff:0xffcc56,solo:0x66ecff,buzzer:0xff5734,
+ coffee:0xffac6a,double:0xff62ce,disconnect:0x54dfff,rocket:0xff5950,desk:0xaa80ff,parachute:0x65ffd1,
+ sister:0xfeb2c8,council:0xff3867,quiz:0x6effda,pot:0xff81a8,wind:0x80f9df,screen:0xff9763,flood:0x38ddff,ink:0xff393c,
  riff:0xf13bff,strap:0xff3250,credit:0xffb52d,luna:0x984cff,salon:0xfd2f57,
  mayo:0xffed5f,wallet:0x90fc93,brain:0xff62d9,jelly:0x70eaff,phone:0xff6144}
 const pos=new T.Vector3(),aim=new T.Vector3(),old=new T.Quaternion(),pin=new T.Vector3()
@@ -47,6 +69,7 @@ export function direct(f,actors,cam,rig,reduced){
  switch(sight){
   case 'assembly':wide=true;aim.set(q.x,1.63,-.63);span=Math.max(height,9.16/aspect);break
   case 'classroom':wide=true;aim.set((p.x+q.x)*.5,1.61,.15);span=Math.max(height,(distance+2.31)/aspect);break
+  case 'payload':aim.set(q.x-d*.34,q.y+1.24,.271);break
   case 'head':aim.copy(h.head);aim.y-=p.c===1?.08:.176;aim.x+=.063*d;break
   case 'mind':aim.copy(g.head);aim.y+=.113;break
   case 'face':aim.copy(g.head);aim.y-=.103;break
@@ -60,6 +83,10 @@ export function direct(f,actors,cam,rig,reduced){
    wide=true
    aim.set((p.x+q.x)*.5,Math.max(1.05,high*.5+.054)+(a.id==='ink'&&sight==='sky'?.656:sight==='sky'?.175:0),.02)
    span=Math.max(height,high+.59,(distance+2.27)/aspect)
+   if(a.id==='parachute'&&sight==='sky'){span=Math.max(span,high+3.37);aim.y+=.95}
+   if(a.id==='clock'){span=Math.max(span,3.68,4.431/aspect);aim.y+=.23}
+   if(a.id==='gate'){span=Math.max(span,4.27,4.08/aspect);aim.y+=.39}
+   if(a.id==='buzzer'&&sight==='sky'){span=Math.max(span,high+1.63);aim.y+=.61}
    if(a.id==='sister'&&sight==='sky'){span=Math.max(span,high+1.35);aim.y+=.26}
  }
  if(!wide)span*=Math.max(1,1.38/aspect)
