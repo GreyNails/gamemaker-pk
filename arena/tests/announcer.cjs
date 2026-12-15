@@ -9,7 +9,7 @@ const src=path.resolve(__dirname,'../src')
 const js=buildSync({
  stdin:{contents:`
   export {Sound} from './audio.js'
-  export {recording} from './voice.js'
+  export {recording,speechOffset,takeLength} from './voice.js'
   export {gestures} from './ring-audio.js'
   export {calls,entrances} from './calls.js'
   export {lines} from './repertoire.js'
@@ -49,6 +49,20 @@ const js=buildSync({
     takes.add(v.hash)
    }
    check(takes.size===148&&Object.keys(calls).length===26,'voice manifest')
+   // Each original quote must survive the real-time stop guard. In
+   // particular, the last word of Zhuge's retort is well past 3.57 s.
+   for(const [c,k,key,duration] of [[3,10,'zhuge-10',3.957],[4,10,'cai-10',1.558],[5,13,'lu-13',2.785]]){
+    const s=create(5),e={type:'trick',c,k},at=.15
+    s.dialogue.say(e,at)
+    const v=s.dialogue.current,buf=recording(s.ctx,key,s.dialogue.cache)
+    const end=at+rr.speechOffset(e)+buf.duration
+    check(v.src.buffer===buf&&v.src.playbackRate.value===1,'wrong speech take or tempo '+key)
+    check(Math.abs(duration-buf.duration)<.001&&rr.takeLength(key)===buf.duration,'quote length '+key)
+    check(Math.abs(s.dialogue.until-end)<.001&&Math.abs(v.end-end)<.001,'cut off '+key)
+    const audio=await s.ctx.startRendering()
+    const tail=audio.getChannelData(0).slice(Math.floor((end-.25)*hz),Math.floor(end*hz))
+    check(tail.some(x=>Math.abs(x)>.018),'missing last syllable '+key)
+   }
    for(const key of Object.keys(gestures)){
     const m=create(1.75)
     m.caller.cue(key,0,.1)

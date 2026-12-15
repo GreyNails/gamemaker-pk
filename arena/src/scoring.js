@@ -109,10 +109,13 @@ export function featureSound(s,e,t){
  }else{
   s.reserve(t,1.19)
   s.duck(t,.123,.41)
-  sound(tone[3],.27,mod)
+  // The seal lands on 人. Keep the bass impact in sync and leave the
+  // final syllable some room above it. With no dialogue use the full hit.
+  const voicedSeal=id==='debate'&&s.speechLevel>0&&s.dialogue?.until>t
+  sound(tone[3],voicedSeal?.135:.27,mod)
   sound('sub',big?.336:.262,big?.857:1.003,.006,pan*.38)
-  sound('thud',.223,mod*.966,.026)
-  sound('arc',.12,1.053,.014,pan+d,-d*1.929)
+  sound('thud',voicedSeal?.156:.223,mod*.966,.026)
+  sound('arc',voicedSeal?.066:.12,1.053,.014,pan+d,-d*1.929)
   if(big)sound('piston',.189,.763,.073)
   if(id==='riff'){sound('slapBass',.245,.749,.009);sound('drum',.186,.921,.066)}
   if(id==='strap')sound('chain',.163,.769,.056)

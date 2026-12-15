@@ -29,11 +29,14 @@ const {pathToFileURL}=require('node:url')
     assert.equal(await page.locator('.recordArt h3').textContent(),['诸葛亮','KUN','五五开'][j-4])
     const sources=await page.evaluate(()=>[...document.querySelectorAll('.recordLine')].map(button=>{
      button.click()
-     return document.querySelector('#takeNote').textContent.split('　')[0]
+     return {source:document.querySelector('#takeNote').textContent.split('　')[0],line:document.querySelector('#recordWords').textContent}
     }))
-    assert.equal(sources.filter(v=>v==='内置原声剪辑').length,3)
-    assert.equal(sources.filter(v=>v==='内置合成配音').length,15)
-    originals+=3
+    const direct=sources.filter(v=>v.source==='内置原声剪辑')
+    const quote=['从未见过如此厚颜无耻之人！','你干嘛？','伞兵一号，准备就绪！'][j-4]
+    assert.equal(direct.filter(v=>v.line===quote).length,1,quote)
+    assert.equal(direct.length,[3,4,4][j-4])
+    assert.equal(sources.filter(v=>v.source==='内置合成配音').length,count-direct.length)
+    originals+=direct.length
    }
    if(j===1)await photo('star')
    if(j===7)await photo('ref')
@@ -42,7 +45,7 @@ const {pathToFileURL}=require('node:url')
     return document.querySelector('#recordWords').innerText===button.querySelector('span').innerText
    })))
   }
-  assert.equal(originals,9)
+  assert.equal(originals,11)
   assert.equal(total,148)
   await click('role 7')
   const buf=Buffer.alloc(44+4800*2)

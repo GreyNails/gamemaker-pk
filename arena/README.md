@@ -4,7 +4,9 @@
 
 **三位新斗士**　诸葛亮持羽扇，命中两封羽书后可用重击封招。KUN 和五五开均使用 65 根骨骼的 Meshy 模型实战。KUN 的篮球随技能离手，五五开的耳机线跟随头部和衣领移动。打开 [新增角色与 39 招](新增角色.md) 可按角色查看出招、起手帧、反制和台词。小红书触屏版与桌面版共用这 39 招。
 
-**先听声音**　[试听 KUN、五五开、诸葛亮](Roster-Voices.mp3)，每人先放两条原声剪辑，再放一条按视频参考合成的新台词。打开 [28 秒合辑](Voice-Check.mp3)。第 0、8、16、19、21 秒起依次可听到林黛玉、派大星、肌肉派大星、八神庵和裁判。要逐句听，请进「设置 → 台词试听与替换」。在网页地址末尾加 `?voices=lin`、`?voices=star`、`?voices=star2`、`?voices=iori`、`?voices=zhuge`、`?voices=cai`、`?voices=lu` 或 `?voices=ref`，可直接进入对应角色。点击播放可听预选台词。
+**三招原声**　[先听三句](Signature-Lines.mp3)。诸葛亮「舌战群儒」和 KUN「你干嘛，回放一下」按后 + O，五五开「伞兵一号，准备就绪」起跳后按 O。用手柄把 O 换成 RT。后指远离对手的方向。已替换过这些招式录音的玩家可在「招式试演 → 配音」点「恢复内置」。
+
+**试听其他台词**　[试听 KUN、五五开、诸葛亮](Roster-Voices.mp3)，每人先放两条原声剪辑，再放一条按视频参考合成的新台词。打开 [28 秒合辑](Voice-Check.mp3)。第 0、8、16、19、21 秒起依次可听到林黛玉、派大星、肌肉派大星、八神庵和裁判。要逐句听，请进「设置 → 台词试听与替换」。在网页地址末尾加 `?voices=lin`、`?voices=star`、`?voices=star2`、`?voices=iori`、`?voices=zhuge`、`?voices=cai`、`?voices=lu` 或 `?voices=ref`，可直接进入对应角色。点击播放可听预选台词。
 
 ## 开始一局
 
@@ -76,9 +78,9 @@
 
 ### 配音
 
-林黛玉的音色和语气参考[央视网 1987 版《红楼梦》](https://tv.cctv.com/2009/12/27/VIDE1355623946576347.shtml)，派大星参考[央视网《新海绵宝宝》普通话对白](https://tv.cctv.com/2017/02/16/VIDENe66KMNgzQLeAHFMHIfo170216.shtml)。用了短对白作为合成参考。KUN、五五开和诸葛亮各有 3 句直接剪自项目提供的视频，另各 15 句使用 [Qwen3-TTS](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base) 参考对应对白合成。八神庵与英文裁判采用单独设计的合成声线。听音室与声音包的台词表标明每条内置录音的来源。合成台词仅用于角色表演。
+林黛玉的音色和语气参考[央视网 1987 版《红楼梦》](https://tv.cctv.com/2009/12/27/VIDE1355623946576347.shtml)，派大星参考[央视网《新海绵宝宝》普通话对白](https://tv.cctv.com/2017/02/16/VIDENe66KMNgzQLeAHFMHIfo170216.shtml)。用了短对白作为合成参考。诸葛亮有 3 条原声剪辑，KUN 和五五开各有 4 条。三人的 11 条原声中，9 条来自项目提供的视频，2 条取自公开录音，详见[三招原声](新增角色.md#三招原声)。其余 43 句使用 [Qwen3-TTS](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base) 参考对应对白合成。八神庵与英文裁判采用单独设计的合成声线。听音室与声音包的台词表标明每条内置录音的来源。合成台词仅用于角色表演。
 
-设置里可独立调总音量、音乐、音效、对白与英文裁判。试听页能逐条替换 92 句招式、30 句登场与互动台词、26 句英文播报。推荐 WAV 或 MP3，单条不超过 12 MB。英文播报最长 1.65 秒，登场与互动台词最长 2.3 秒。短招建议控制在 1.4 秒内，奇招在 3.5 秒内。过长的招式录音在实战中会淡出。试听和录音替换均在浏览器本地完成。
+设置里可独立调总音量、音乐、音效、对白与英文裁判。试听页能逐条替换 92 句招式、30 句登场与互动台词、26 句英文播报。推荐 WAV 或 MP3，单条不超过 12 MB。英文播报最长 1.65 秒，登场与互动台词最长 2.3 秒。短招建议控制在 1.4 秒内，奇招建议在 3.5 秒内。「舌战群儒」可用到 3.957 秒。过长的招式录音在实战中会淡出。试听和录音替换均在浏览器本地完成。
 
 在「招式试演 → 配音」可试听、开关台词与字幕、替换当前招式的录音或恢复内置。推荐 WAV 或 MP3。录音仅保存在当前浏览器的本地存储，试演与实战通用。使用替换录音时隐藏原字幕。浏览器禁用存储时替换仅在本次会话有效。局域网地址、离线文件及其他浏览器的录音互不共享。
 
@@ -126,14 +128,14 @@ ffmpeg -framerate 60 -i showcase/frame-%05d.jpg -i showcase/game.wav -vf 'scale=
 
 ### 导出全部招式
 
-在源码目录运行。两套派大星模型各自保存一次变身，所以 7 个 GLB 共 93 段单人动作，游戏展示 92 段。Fighter-Clips.zip 含使用说明。道具、对手、光效和互动判定由游戏驱动。Voice-Lines.zip 提供 148 段 WAV 和台词表。
+在源码目录运行。两套派大星模型各自保存一次变身，所以 7 个 GLB 共 93 段单人动作，游戏展示 92 段。Fighter-Clips.zip 含使用说明。道具、对手、光效和互动判定由游戏驱动。Voice-Lines.zip 提供 148 段 WAV 和台词表。加上 `--previews` 同时导出纯原声和配音对照两份 MP3。只更换这三招时，将 24 kHz、16 位、单声道的 WAV 放在同一目录，例如 `WAV`，运行 `python3 tools/prepare-dialogue.py WAV --only zhuge-10 cai-10 lu-13`，再执行 `npm run build`。如果录音超过演出时长，脚本会报错，原声不会被强制加速。
 
 All-Moves.mp4 收录首发的 53 个章节，New-Moves.mp4 收录其中的 24 个奇招。Roster-Moves.mp4 收录诸葛亮、KUN与五五开的 39 招。放映厅按需读取两辑，旧章节地址保持不变。文件名带 `-HD` 的为 1080p 原版，带 `--compact` 参数导出的是 720p 手机版。两版均为 60 帧，复用同一套画面和音轨。请预留约 8 GB 临时空间。
 
 ```sh
 MOVE_AUDIT=moves.json node tools/bake-moves.cjs
 blender -b --python tests/verify_moves.py -- moves.json moves
-python3 tools/voice-library.py
+python3 tools/voice-library.py --previews
 WIDTH=1920 FPS=60 node tools/reel.cjs reel
 python3 tools/mix-reel.py reel
 python3 tools/mix-reel.py reel --new

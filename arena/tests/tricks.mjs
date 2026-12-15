@@ -4,7 +4,8 @@ import {cutButtons} from '../src/repertoire.js'
 import {specs} from '../src/data.js'
 import {Fight} from '../src/fight.js'
 import {beats,examStart,examEnd} from '../src/tricks.js'
-import {speechCue,takeLength} from '../src/voice.js'
+import {speechCue,speechOffset,takeLength} from '../src/voice.js'
+import {voiceSource} from '../src/voice-sources.js'
 const extras=acts.filter(a=>a.extra)
 assert.equal(extras.length,42)
 let hits=0,closest=10,worst=0
@@ -184,18 +185,27 @@ console.log('Reflection, bank shot, status inputs, recovery and quiz deadlines p
 
 const unique=new Set()
 for(const a of acts){
- let n=0
+ let n=0,impact
  const lines=[]
  const demo=stageAct(a,e=>{
   const cue=speechCue(e)
-  if(cue)lines.push({cue,n})
+  if(cue)lines.push({cue,n,offset:speechOffset(e)})
+  if(e.type==='impactCut')impact=n
  })
  for(n=1;n<a.frames;n++)demo.step(n)
  assert.equal(lines.length,1,a.name)
- const {cue,n:frame}=lines[0]
+ const {cue,n:frame,offset}=lines[0]
  assert.equal(cue.name,a.id+'-'+a.k)
  const seconds=takeLength(cue.name)
  assert(seconds>.1&&frame+60*seconds<=a.frames,a.name)
+ if(['debate','encore','parachute'].includes(a.extra?.id)){
+  assert.equal(voiceSource(cue.name),'原声剪辑')
+  assert(frame+60*(offset+seconds)<a.contact+a.extra.frames,'dialogue outlasts '+a.name)
+  if(a.extra.id==='debate'){
+   const seal=(impact-frame)/60-offset
+   assert(seal>=3.62&&seal<3.9,'seal must land on 人')
+  }
+ }
  unique.add(cue.name)
 }
 assert.equal(unique.size,acts.length)

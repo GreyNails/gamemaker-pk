@@ -24,7 +24,8 @@ routes['Showcase.mp4'] = base/'Showcase.mp4'
 for name in ('Duel.html', 'Duel-Cover.jpg', 'Duel-Index.jpg',
              'Daiyu-vs-Patrick.mp4', 'Daiyu-vs-Patrick-4K.mp4', 'Daiyu-vs-Patrick-720p.mp4'):
     routes[name] = base/name
-routes['Voice-Check.mp3'] = base/'Voice-Check.mp3'
+for name in ('Voice-Check.mp3', 'Roster-Voices.mp3', 'Signature-Lines.mp3', 'Signature-Lines.mp4'):
+    routes[name] = base/name
 routes['All-Moves.mp4'] = base/'All-Moves.mp4'
 routes['Roster-Moves.mp4'] = base/'Roster-Moves.mp4'
 routes['Roster-Moves-HD.mp4'] = base/'Roster-Moves-HD.mp4'

@@ -20,7 +20,10 @@ const table=Float32Array.from({length:256},(_,i)=>{
  return (value&128?-magnitude:magnitude)/32768
 })
 const exists=name=>Object.hasOwn(takes,name)||Object.hasOwn(extra,name)
-export const takeLength=name=>(takes[name]?.length??extra[name]?.length??0)*.75/24000
+export function takeLength(name){
+ const data=takes[name]??extra[name]
+ return data?(data.length*.75-(data.endsWith('==')?2:data.endsWith('=')?1:0))/24000:0
+}
 const overrides=new Map()
 const store='performances'
 let opening
@@ -124,13 +127,17 @@ export class Dialogue{
   const pan=Math.max(-.31,Math.min(.31,(e.x||0)*.047))
   this.current=s.play(b,start,volume,1,pan,0,3,'line')
   this.last=t;this.until=start+b.duration
-  const stopAt=start+(c.k<6?1.43:c.k===6&&e.c===2?5.77:3.57)
+  // Let long built-in lines finish at their recorded tempo. Bound the
+  // duration of user recordings separately to avoid overlap.
+  const limit=c.k<6?1.43:c.k===6&&e.c===2?5.77:3.57
+  const original=takeLength(c.name)
+  const stopAt=start+Math.max(limit,original)
   if(this.current&&stopAt<this.until){
    this.current.gain.gain.setTargetAtTime(0,stopAt-.054,.011)
    this.current.src.stop(stopAt)
    this.current.end=this.until=stopAt
   }
   if(this.current)s.clearSpeech(start,this.until,s.speechLevel)
-  s.duck(t,c.k>=6?.24:.61,Math.min(this.until-t,2.61))
+  s.duck(t,c.k>=6?.24:.61,Math.min(this.until-t,Math.max(2.61,original)))
  }
 }
