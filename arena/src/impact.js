@@ -211,7 +211,7 @@ export class Impact{
    }
    keep(k===0?.232:k===3?.367:k===4?.43:.372)
    if(k!==0)this.dust(x,y,z,.73,-dir,stage)
-   if(k===1||k===4)this.flash(x+dir*.56,y+1,z+.36,col,1.35+(e.charged??0)*.86)
+   if((k===1&&c!==4)||k===4)this.flash(x+dir*.56,y+1,z+.36,col,1.35+(e.charged??0)*.86)
   }else if(t==='cast'&&k===6){
    keep(c===0?.91:.77)
    this.dust(x,y,z,1.14,-dir,stage)
@@ -220,13 +220,14 @@ export class Impact{
    const ink=parry?'#73fcff':block?'#77aeff':col
    x-=dir*(block||parry?.61:.176)
    y+=e.hitY||.95;z+=.16
-   const hand=actors[e.source]?.anchors?.[e.combo===2?'left':'right']
+   const hand=actors[e.source]?.anchors?.[e.by===4&&e.k===1&&e.high&&!e.air?'shoulder':e.combo===2?'left':'right']
    if(hand&&!e.kind&&t==='hit'&&e.k!==6&&Math.abs(hand.y-y)<.4&&Math.abs(hand.x-x)<.52){
     y+=.41*(hand.y-y);x+=.23*(hand.x-x)
    }
-   keep(ko?.86:.52,{force,col:ink})
-   this.flash(x,y,z+.61,parry||block?ink:'#ffbb8b',force*(e.key==='crash'?1.3:2.98))
-   for(let j=0;j<force*34+6;j++){
+   const drive=t==='hit'&&e.by===4&&e.k===1&&e.high&&!e.air&&!e.kind
+   keep(ko?.86:drive?.34:.52,{force:drive?force*.56:force,col:ink,drive})
+   this.flash(x,y,z+.61,parry||block?ink:'#ffbb8b',force*(drive?.83:e.key==='crash'?1.3:2.98))
+   for(let j=0;j<force*(drive?11:34)+6;j++){
     const a=(r()-.45)*(j%4?2.14:tau),v=(2.25+r()*10.48)*(.37+force*.88)
     const vx=dir*cos(a)*v,vy=sin(a)*v+v*.16
     const col=j%4===0?acc:j%3===0?ink:j%2?'#ffb35b':'#fff9ce'
@@ -254,14 +255,15 @@ export class Impact{
  }
  track(p,a,dt,age){
   const k=p.move?.k,c=p.c,hot=c===1&&p.phase===2,col=hot?gold:colors[c],alt=hot?coral:accents[c],r=this.r
-  const engaging=k!=null&&p.t<p.move.wind+p.move.active+.055
+  const engaging=k!=null&&p.t<p.move.wind+p.move.active+.055&&(!p.move.drive||p.t>=.46*p.move.wind)
   for(const side of ['left','right']){
-   const h=a.anchors?.[side]
+   const shoulder=c===4&&(p.move?.drive||p.charge>0&&!p.low&&p.ground>=0)
+   const h=shoulder?(side==='right'?a.anchors?.shoulder:null):a.anchors?.[side]
    if(!h||p.sceneTime!=null)continue
    const trail=this.handTracks[p.i][side],l=side==='left'
    if(!a.root.visible){trail.length=0;continue}
    if(p.charge>0&&!l){
-    const n=p.charge
+    const n=p.charge*(shoulder?.51:1)
     this.lit.put(h.x,h.y,h.z,.31+n*.36,.31+n*.36,0,1,tint(col),n*.84)
     if(r()<dt*48){
      const ang=r()*tau,rad=.38+n*.4
@@ -292,7 +294,14 @@ export class Impact{
   if(e.key==='crash'||e.by==null||q>.64)return
   const {x,y,z,by,force:F,dir:d,col,acc}=e
   const v=q/.64,s=1-(1-v)**3,fade=1-v*v,r=(.18+.55*F)*(.54+.81*s)
-  if(by===0){
+  if(e.drive){
+   // A compression wave rolls outwards from the leading shoulder, clear
+   // of the attacker's back. Keep the centre readable during hit-stop.
+   for(let i=0;i<3;i++)this.brush.stroke(21,.039-i*.008,i===1?acc:col,fade,u=>{
+    const a=(u-.5)*2.57,radius=.26+.123*i+.51*s
+    return pnt(x+d*radius*(cos(a)-.27),y+radius*sin(a),z+.074)
+   })
+  }else if(by===0){
    const mark=e.word==='紫印',n=mark?6:3
    for(let i=0;i<n;i++){
     const u=(i%3-1)*.143,reverse=i>2?-1:1
@@ -371,13 +380,13 @@ export class Impact{
    const F=e.force,close=e.key==='crash',hot=cut(1-e.a/(close?.097:.091+.093*F)),parry=t==='parry'||t==='block'
    if(t==='hit')this.signature(e,a)
    if(hot>0){
-    const rad=(.34+F*.55)*(.88+1.86*a)*(close?.59:1)
+    const rad=(.34+F*.55)*(.88+1.86*a)*(close?.59:e.drive?.51:1)
     lit.put(x,y,z,rad,rad,0,1,tint(col),hot*.8)
     lit.put(x,y,z+.02,rad*.54,rad*.47,0,1,tint('#fff4cc'),hot*1.25)
     for(let j=0;j<3;j++)lit.put(x,y,z+.04,rad*(j===0?1.43:.9),rad*.112,.17+d*j*1.27,7,tint(j===0?col:'#ffeab5'),hot*(j===0?.98:.68))
    }
    if(parry)lit.put(x,y,z,.45*s,.88*s,d*.29,8,tint(col),fade*.9)
-   if((e.k===1||e.k===6||parry)&&a<.66)for(let j of [-1,1]){
+   if(!e.drive&&(e.k===1||e.k===6||parry)&&a<.66)for(let j of [-1,1]){
     br.stroke(17,.038*(1-a),col,fade*.82,u=>{
      const th=(u-.5)*1.84+(j>0?0:pi)+a
      return pnt(x+cos(th)*s*(.69+F*.46),y+sin(th)*s*(.69+F*.46),z-.12)

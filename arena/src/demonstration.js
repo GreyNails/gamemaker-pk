@@ -1,5 +1,5 @@
 import {cutName,cutLabels,cuts,cutButtons} from './repertoire.js'
-import {beats} from './tricks.js'
+import {beats,ballotFrame} from './tricks.js'
 import {Fight} from './fight.js'
 import {roster,labels} from './data.js'
 import {LENGTH} from './duel.js'
@@ -52,8 +52,10 @@ export function stageAct(act,emit,alternate=false,mirror=false){
   const u=n-14
   let left={},right={}
   if(act.extra){
-   if(k===13&&u===0)left={jump:true}
+   if(k===13&&u===(act.extra.id==='buzzer'?13:0))left={jump:true}
    if(u===(k===13?22:0))left={...cutButtons[k-8],trick:true}
+   if(act.extra.id==='bag'&&u>=0&&!f.cut)right={guard:true}
+   if(act.extra.id==='buzzer'&&f.cut?.n===ballotFrame-1)left={trick:true}
    if(act.extra.id==='screen'&&u===9)right={light:true}
    if((['luna','jelly','flood','lanterns','tipoff','rocket'].includes(act.extra.id))&&u===1)right={jump:true}
    if(f.cut&&act.extra.id==='riff'&&beats.includes(f.cut.n+1))left={trick:true}

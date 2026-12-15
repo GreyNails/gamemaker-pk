@@ -14,6 +14,25 @@ const characters={
 function tex(img,side,fmt){
  return exec('ffmpeg',['-v','error','-i','pipe:0','-vf','scale='+side+':-1:flags=lanczos','-frames:v','1','-threads','3',...fmt,'-f','image2pipe','pipe:1'],{input:img,maxBuffer:30000000})
 }
+// Move the two rear straps into a stitched Y on KUN's game mesh. Remap
+// each horizontal section monotonically, keeping both seams, the anterior
+// half, skin weights, materials and the user's original GLB intact.
+function joinSuspenders(g,body){
+ const pos=g.accessors[g.meshes[0].primitives[0].attributes.POSITION],v=g.bufferViews[pos.bufferView]
+ if(pos.componentType!==5126||pos.count!==55452||v.byteStride)throw Error('Recalibrate KUN back panel')
+ const saturate=t=>Math.min(1,Math.max(0,t))
+ for(let i=0;i<pos.count;i++){
+  const k=(v.byteOffset||0)+(pos.byteOffset||0)+i*12
+  const x=body.readFloatLE(k),y=body.readFloatLE(k+4),z=body.readFloatLE(k+8),r=Math.abs(x)
+  if(y<1.068||y>1.524||z>-.04||r>.184)continue
+  const t=saturate((y-1.245)/.279),weight=saturate((y-1.068)/.021)*saturate((-z-.04)/.058)
+  const inside=.067+.072*(y-1.124),outer=inside+.032
+  const inner=.0014+(inside-.0014)*t,edge=inner+.018+.014*t
+  const radius=r<=inside?r*inner/inside:r<outer?inner+(edge-inner)*(r-inside)/.032:
+    edge+(.184-edge)*(r-outer)/(.184-outer)
+  body.writeFloatLE(x+Math.sign(x)*(radius-r)*weight,k)
+ }
+}
 function glb(name,path){
  const b=read('../'+path+'.glb'),len=b.readUInt32LE(12),j=JSON.parse(b.subarray(20,20+len)),body=b.subarray(28+len)
  // Bind the runtime feather fan at the grip, as with Lin's folding fan.
@@ -27,6 +46,7 @@ function glb(name,path){
   for(const n of j.nodes)if(n.children)n.children=n.children.filter(i=>i<j.nodes.length)
   j.meshes.length=1;j.materials.length=1;j.accessors.length=7;j.bufferViews.length=10
  }
+ if(name==='cai')joinSuspenders(j,body)
  const chunks=[];let off=0
  for(const [k,v] of j.bufferViews.entries()){
   const img=j.images.find(x=>x.bufferView===k)

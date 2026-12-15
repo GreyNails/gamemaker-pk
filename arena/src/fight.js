@@ -359,6 +359,7 @@ export class Fight{
    if(duel&&p.dash)p.vx=vs.dashSpeed(p)
    else p.vx*=duel?.947:.972
   }
+  else if(p.move?.drive&&!air)p.vx=tactics.shoulderSpeed(this,p,dt)
   else if(p.move?.k===3&&p.t<.268)p.vx*=.994
   else{
    const speed=p.def.speed*(duel?(x===-p.dir?.53:.82):1)*(p.slow?.54:1)*(p.tie?.29:1)*(p.guard||p.charge||a.down&&!air?0:p.lock?air?.65:p.state==='takeoff'?.74:.13:1)

@@ -32,9 +32,10 @@ const {pathToFileURL}=require('node:url')
      return {source:document.querySelector('#takeNote').textContent.split('　')[0],line:document.querySelector('#recordWords').textContent}
     }))
     const direct=sources.filter(v=>v.source==='内置原声剪辑')
-    const quote=['从未见过如此厚颜无耻之人！','你干嘛？','伞兵一号，准备就绪！'][j-4]
-    assert.equal(direct.filter(v=>v.line===quote).length,1,quote)
-    assert.equal(direct.length,[3,4,4][j-4])
+    const quotes=[['从未见过如此厚颜无耻之人！','来者可是诸葛孔明？正是！','我原以为，必有高论！'],
+     ['你干嘛？','Music！','全民制作人们，请多多为我投票吧！'],['伞兵一号，准备就绪！']][j-4]
+    for(const quote of quotes)assert.equal(direct.filter(v=>v.line===quote).length,1,quote)
+    assert.equal(direct.length,[5,6,4][j-4])
     assert.equal(sources.filter(v=>v.source==='内置合成配音').length,count-direct.length)
     originals+=direct.length
    }
@@ -45,7 +46,7 @@ const {pathToFileURL}=require('node:url')
     return document.querySelector('#recordWords').innerText===button.querySelector('span').innerText
    })))
   }
-  assert.equal(originals,11)
+  assert.equal(originals,15)
   assert.equal(total,148)
   await click('role 7')
   const buf=Buffer.alloc(44+4800*2)

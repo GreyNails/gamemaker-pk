@@ -1,3 +1,4 @@
+import {shoulderPose} from './shoulder.js'
 import {perform} from './perform.js'
 import {breathe,selection,specifics,recovery} from './presence.js'
 import {T,pi,tau,sin,cos} from './art.js'
@@ -27,7 +28,7 @@ export function makeRig(c,i,obj,pivot,root,b,capsules,gravity,prop){
  const goal=new V(),pole=new V(),along=new V(),axis=new V(),joint=new V(),tip=new V(),elbow=new V()
  const origin=b.Hips.position.clone()
  const target=new Float64Array(12),pose=new Float64Array(12),cardPose=new Float64Array(12)
- const anchors={left:new V(),right:new V(),leftFoot:new V(),rightFoot:new V(),head:new V()}
+ const anchors={left:new V(),right:new V(),leftFoot:new V(),rightFoot:new V(),head:new V(),shoulder:new V()}
  const sides=[]
  const worldPoint=new V(),pin=new V(),handFrame=new T.Matrix4(),palmX=new V(),palmY=new V(),palmZ=new V()
  const modelInverse=new Q(),plantQ=new Q(),helper=new Q()
@@ -89,7 +90,7 @@ export function makeRig(c,i,obj,pivot,root,b,capsules,gravity,prop){
   const m=p.move,k=m?.k,s=p.state,air=p.ground<0,hit=s==='hit',move=!!m
   const buff=star&&p.phase===2,transform=star&&p.transformTime!=null
   const play=c===2&&p.sceneTime!=null?motion(p.sceneTime):null,rt=p.reactTime
-  const act=perform(p),feet=act?.feet??(move&&!play?footwork(c,p):null)
+  const act=shoulderPose(p)??perform(p),shoulder=act?.shoulder,feet=act?.feet??(move&&!play?footwork(c,p):null)
   const receiver=rt!=null&&c===0&&p.downAge==null?fallPose(rt):recovery(p,time)
   const portraitPose=p.presentation?selection(cardPose,p):null
   const contact=receiver?.floor||0
@@ -121,7 +122,7 @@ export function makeRig(c,i,obj,pivot,root,b,capsules,gravity,prop){
   const moveYaw=relaxed+cutFall*((receiver?.yaw??relaxed)-relaxed)
   const desiredYaw=portraitPose?.face??(portrait?-.41:facingDir*((play?play.body[12]:moveYaw)-windUp))
   turn+=((desiredYaw-yaw)-turn)*damp(19)
-  yaw=young?desiredYaw:yaw+clamp((desiredYaw-yaw)*damp(move?39:21),-dtPose*14,dtPose*14)
+  yaw=young||shoulder?desiredYaw:yaw+clamp((desiredYaw-yaw)*damp(move?39:21),-dtPose*14,dtPose*14)
   const spinMove=(k===1&&(star||c===2)&&!m.sweep||k===4&&c===0)
   if(spinMove){
    const u=smooth((p.t-m.wind*.40)/(m.duration*.81-m.wind*.40))
@@ -239,7 +240,7 @@ export function makeRig(c,i,obj,pivot,root,b,capsules,gravity,prop){
     for(let j=0;j<12;j++)target[j]+=(end[j]-target[j])*up
    }
   }
-  if(move&&k===1){
+  if(move&&k===1&&!shoulder){
    target[3]+=(m.charged||0)*.21*power
    target[4]+=(m.charged||0)*.17*power
   }
@@ -250,14 +251,14 @@ export function makeRig(c,i,obj,pivot,root,b,capsules,gravity,prop){
    if(!move&&!hit&&!charging&&!dodge&&!receiver)breathe(target,p,time,run)
    specifics(target,p,time)
   }
-  target[3]+=land*.65*(1-contact);target[0]+=land*11*(1-contact);target[2]+=turn*4*(1-contact)
-  const follow=damp(act?42:transform?47:hit?56:move?(p.t<=m.wind+.025?67:42):running?35:24)
+  target[3]+=land*.65*(1-contact);target[0]+=land*11*(1-contact);if(!shoulder)target[2]+=turn*4*(1-contact)
+  const follow=damp(shoulder?108:act?42:transform?47:hit?56:move?(p.t<=m.wind+.025?67:42):running?35:24)
   for(let j=0;j<pose.length;j++)pose[j]+=(target[j]-pose[j])*follow
   const pitch=pose[0]*(buff?.83:star?.67:lin?.78:1)
   const twist=pose[1]*(buff?.93:star?.71:1),roll=pose[2]*(star?.67:1)
   const swingFoot=aloft*clamp((p.vy+10)/21,.16,1)
   const hipTilt=twist*.26-cycle*run*6
-  const forward=pose[4]*lunge[c],lateral=-roll*.0017+run*cycle*.014
+  const forward=pose[4]*lunge[c],lateral=shoulder?-facingDir*shoulder.shift:-roll*.0017+run*cycle*.014
   const hipBounce=.01*(1-sin(time*3.54+i))*(1-run)
   let down=Math.max(0,pose[3]*compress[c]+hipBounce+run*(star?.015:lin?.005:.023))
   local('Hips',0,hipTilt,roll*.11)
@@ -271,7 +272,9 @@ export function makeRig(c,i,obj,pivot,root,b,capsules,gravity,prop){
    const lead=side*facingDir>0
    const highKnee=lead?swingFoot:aloft*.23
    const retreat=hit?-direction*react:1
-   let travel=side*stepLen*yaw/facing[c]+legBeat*reach+(lead?.09*step:-.04*step)*(star?.28:lin?.43:1)
+   // Should a rear-facing charge be interrupted, recover over a normal step.
+   const stepYaw=c===4?clamp(yaw,-1.38*facing[c],1.38*facing[c]):yaw
+   let travel=side*stepLen*stepYaw/facing[c]+legBeat*reach+(lead?.09*step:-.04*step)*(star?.28:lin?.43:1)
    travel+=aloft*retreat*(lead?.06:-.18)*(star?.18:lin?.41:1)
    let y=run*swingPhase*(star?.042:lin?.092:.244)+(lead?.068:.009)*stepRise*(star?.34:lin?.57:1)
    if(feet){
@@ -296,7 +299,22 @@ export function makeRig(c,i,obj,pivot,root,b,capsules,gravity,prop){
    base.x+=side*spread-lateral
    base.z+=travel-forward
    base.y+=y
-   if(walkBlend>.001){
+   if(shoulder){
+    // A rear-facing wide stance reverses which foot is nearest the rival.
+    // Place ankles independently of the hips and rotate on the supporting toe.
+    const {wide}=shoulder,front=side===-facingDir
+    const raise=front?shoulder.lead:shoulder.trail
+    const flick=ramp(raise,.156,.475)
+    const pinTurn=ramp(wide,.57,.95)*(facingDir*pi-yaw)
+    j.toePitch=raise*93+flick*21
+    // Fold the heel in and back on the way to the wide stance. Undo the
+    // swivel of the hips under both planted ankles in the rear view.
+    const x=origin.x+j.footHome.x+side*(.054+.256*wide-.401*flick)
+    const z=origin.z+j.footHome.z+side*facingDir*.16*(1-wide)-.243*flick
+    base.x=cos(pinTurn)*x+sin(pinTurn)*z-origin.x-lateral
+    base.z=cos(pinTurn)*z-sin(pinTurn)*x-origin.z-forward
+    base.y=j.footHome.y+raise
+   }else if(walkBlend>.001){
     const path=traceFoot(p,side,j.gait)
     const x=path.travel*facingDir,z=-path.width*side*facingDir
     const scale=pivot.scale.x
@@ -314,7 +332,7 @@ export function makeRig(c,i,obj,pivot,root,b,capsules,gravity,prop){
    const extent=Math.sqrt(Math.max(.02*maxReach**2,maxReach**2-base.x**2-base.z**2))
    down=Math.max(down,-extent-base.y)
   }
-  down=Math.min(down,star?.069:lin?.11:.25)
+  down=Math.min(down,star ? .069 : lin ? .11 : shoulder ? .304 : .25)
   hip.position.copy(origin);hip.position.x+=lateral;hip.position.z+=forward;hip.position.y-=down
   // While grounded, move the pelvis around the planted hands and feet.
   // Work in the pivot frame so the same contacts also hold on a reversed stage.
@@ -327,7 +345,7 @@ export function makeRig(c,i,obj,pivot,root,b,capsules,gravity,prop){
   for(const j of sides){
    goal.copy(j.toe);goal.y+=down
    const idx=j.sign<0?0:4
-   pole.set(j.sign*.19,0,1)
+   pole.set(j.sign*(.19+(shoulder?.wide||0)*.49),0,1)
    if(receiver?.legs){
     const a=receiver.ankles
     worldPoint.set(facingDir*a[idx],a[idx+1],-facingDir*a[idx+2]).sub(pivot.position)
@@ -346,7 +364,8 @@ export function makeRig(c,i,obj,pivot,root,b,capsules,gravity,prop){
     pole.x+=j.sign*.31*receiver.legs
    }
    solve(j.thigh,j.shin)
-   helper.copy(angle(j.toePitch,j.sign*9,0))
+   const lockFoot=shoulder?ramp(shoulder.wide,.57,.95)*(facingDir*pi-yaw)/deg:0
+   helper.copy(angle(j.toePitch,j.sign*(9+13*(shoulder?.wide||0))+lockFoot,0))
    if(receiver?.legs){
     plantQ.copy(modelInverse).multiply(angle(receiver.ankles[idx+3],facingDir*74+8*j.sign,0))
     helper.slerp(plantQ,receiver.legs)
@@ -369,8 +388,19 @@ export function makeRig(c,i,obj,pivot,root,b,capsules,gravity,prop){
    const a=side<0?5:8
    const out=pose[a],height=pose[a+1],depth=pose[a+2]
    const lead=side===(k===0&&p.combo===2?1:-1)
-   local(name+'Shoulder',-height*4,-side*clamp(depth*13,-7,11),side*height*9)
+   const accent=shoulder?shoulder.pop*(side===-facingDir?1:-.58):0
+   local(name+'Shoulder',-height*4,-side*(clamp(depth*13,-7,11)+accent*10),side*(height*9+accent*17))
    goal.set(side*(lin?Math.max(.04,out):c>=4?Math.max(-.23,out):out),height,depth).multiplyScalar(upper.length+lower.length)
+   if(shoulder?.tuck){
+    // Keep the wrists just above the belt as the hips drop. The back
+    // elbow flares outward while the leading elbow wraps toward the belly.
+    pivot.updateWorldMatrix(true,false)
+    j.arm.updateWorldMatrix(true,false)
+    inverse.copy(pivot.matrixWorld).invert()
+    pin.setFromMatrixPosition(j.arm.matrixWorld).applyMatrix4(inverse)
+    worldPoint.set(side*.109,.116,.206).applyQuaternion(hip.delta).add(hip.position).sub(pin)
+    goal.lerp(worldPoint,shoulder.tuck)
+   }
    if(p.throwPose?.thrower){
     const v=p.throwPose.v
     const w=(.54+.46*ramp(v.n,0,4))*(1-ramp(v.n,18,24))
@@ -395,6 +425,7 @@ export function makeRig(c,i,obj,pivot,root,b,capsules,gravity,prop){
    }
    const poseFlex=transform?flex*(ramp(p.transformTime,.69,.89)-ramp(p.transformTime,1.21,1.41)):0
    pole.set(side*(lin?1.52:c>=4?1.23:buff?1.38:star?.79:1),-1.14+.63*height,-.56)
+   if(shoulder?.tuck)pole.lerp(pin.set(side*(side===-facingDir ? .51 : 1.21),-.47,-1.25),shoulder.tuck)
    if(poseFlex>0)pole.lerp(pin.set(side*1.8,-.51,-.21),poseFlex)
    if(receiver?.arms){
     const h=receiver.hands,w=side<0?0:3
@@ -477,6 +508,7 @@ export function makeRig(c,i,obj,pivot,root,b,capsules,gravity,prop){
    palm.applyMatrix4(j.hand.matrixWorld)
    j.sole.set(0,j.heel*.46,0).applyMatrix4(j.foot.matrixWorld)
   }
+  if(c===4)anchors.shoulder.setFromMatrixPosition(b[facingDir>0?'RightArm':'LeftArm'].matrixWorld)
   anchors.head.set(0,star?.09:.114,.045).applyMatrix4(b.Head.matrixWorld)
   first=false
  }

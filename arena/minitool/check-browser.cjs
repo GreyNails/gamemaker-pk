@@ -8,7 +8,10 @@ const csp=["default-src 'none'", "script-src 'self'", "style-src 'self' 'unsafe-
 const origin='https://minitool.test/'
 async function main(){
  const {acts}=await import('../src/demonstration.js')
- const browser=await chromium.launch({executablePath:process.env.PW_BIN,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-proxy-server']})
+ const renderer=process.env.ARENA_GPU==='vulkan'&&!process.env.CPU_ONLY?
+   ['--use-angle=vulkan','--enable-features=Vulkan','--disable-vulkan-surface','--disable-features=UseSkiaRenderer','--disable-software-rasterizer','--enable-gpu','--ignore-gpu-blocklist']:
+   ['--use-angle=swiftshader','--enable-unsafe-swiftshader']
+ const browser=await chromium.launch({executablePath:process.env.PW_BIN,args:['--use-gl=angle','--no-proxy-server',...renderer]})
  const page=await browser.newPage({viewport:{width,height},hasTouch:true,isMobile:true,deviceScaleFactor:1})
  const issues=[],files=new Set()
  const log=(...a)=>console.log(...a)
@@ -65,6 +68,13 @@ async function main(){
    const frame=window.requestAnimationFrame.bind(window)
    window.requestAnimationFrame=cb=>frame(()=>cb(t+=80))
  })
+ // Slow software rendering can deliver a jump and a shot twelve ticks
+ // apart even on consecutive touch events. Control the clock just for
+ // the two touches and let the game run normally during the vote.
+ if(['drills','ballot'].includes(suite))await page.addInitScript(()=>{
+   const frame=window.requestAnimationFrame.bind(window)
+   window.requestAnimationFrame=cb=>frame(t=>cb(window.testFrame??t))
+ })
  await page.goto(process.env.FILE?pathToFileURL(path.join(root,'index.html')).href:origin+'index.html')
  await page.waitForSelector('body[data-ready]',{state:'attached',timeout:6500})
  await page.waitForTimeout(420)
@@ -92,8 +102,11 @@ async function main(){
    await tap('mirror');await tap('speed');await seek(.53);await shot('mirrored')
    await tap('prev');await ready()
    await tap('try');await ready();await shot('exercise')
- }else if(suite==='drills'){
-   await tap('library');await tap('movie 29');await ready()
+ }else if(suite==='drills'||suite==='ballot'){
+   const ballot=suite==='ballot'
+   await tap('library')
+   if(ballot)await tap('tab cai')
+   await tap(ballot?'movie 78':'movie 29');await ready()
    const session=await page.context().newCDPSession(page)
    const touch=async(type,touchPoints)=>session.send('Input.dispatchTouchEvent',{type,touchPoints})
    const point=async (id,sel,[dx,dy]=[0,0])=>{
@@ -101,8 +114,8 @@ async function main(){
      return {id,x:Math.round(x+w*(.5+dx*.33)),y:Math.round(y+h*(.5+dy*.33)),radiusX:4,radiusY:4,force:1}
    }
    const dirs=[[0,0],[1,0],[-1,0],[0,-1],[0,1]]
-   let selected=29
-   for(const {index:idx,k,extra} of acts.filter(a=>a.extra)){
+   let selected=ballot?78:29
+   for(const {index:idx,k,extra} of acts.filter(a=>a.extra&&(!ballot||a.index===78))){
      while(selected<idx){await tap('next');await ready();selected++}
      const mirror=idx>=34&&idx<39
      if(idx===34||idx===39)await tap('mirror')
@@ -114,11 +127,32 @@ async function main(){
        const [dx,dy]=dirs[k-8]
        if(dx||dy)points.unshift(await point(1,'.p0 .stick',[mirror?-dx:dx,dy]))
      }else{
+       if(extra.id==='buzzer')await page.evaluate(()=>new Promise(done=>requestAnimationFrame(t=>{window.testFrame=t;done()})))
        await touch('touchStart',[await point(1,'.p0 .jump')])
        await touch('touchEnd',[])
-       await page.waitForTimeout(process.env.FAST?57:270)
+       if(extra.id==='buzzer')await page.evaluate(()=>new Promise(done=>{
+         window.testFrame+=83
+         requestAnimationFrame(()=>{window.testFrame+=67;requestAnimationFrame(()=>done())})
+       }))
+       else await page.waitForTimeout(process.env.FAST?57:270)
      }
      await touch('touchStart',points);await touch('touchEnd',[])
+     if(extra.id==='buzzer'){
+       // Stop at the first gold frame. CDP can spend the whole input
+       // window waiting for a software-rendered frame to reach the host.
+       await page.evaluate(()=>new Promise((done,fail)=>{
+         delete window.testFrame
+         const timeout=setTimeout(()=>fail(Error('No ballot window')),9000)
+         const wait=t=>{
+           if(!document.querySelector('.p0 .trick.vote')){requestAnimationFrame(wait);return}
+           window.testFrame=t;clearTimeout(timeout);done()
+         }
+         requestAnimationFrame(wait)
+       }))
+       await touch('touchStart',[button]);await touch('touchEnd',[])
+       await page.evaluate(()=>{delete window.testFrame})
+       await page.waitForFunction(()=>document.querySelector('.hintRight')?.textContent==='补票成功',undefined,{timeout:5000})
+     }
      if(extra.id==='quiz'){
        await page.waitForSelector('[data-answer="right"]',{timeout:9000})
        if(!process.env.FAST)await shot('quiz-'+idx)
@@ -135,6 +169,7 @@ async function main(){
      await page.waitForSelector('.panel h2',{timeout:13000})
      const name=await page.locator('.panel .stack h3').innerText()
      assert.equal(await page.locator('.panel h2').innerText(),'命中！',idx+' '+name+' '+await page.locator('.stack').innerText())
+     if(extra.id==='buzzer')assert.match(await page.locator('.stack').innerText(),/补票成功 · 得票 \+5/)
      if(extra.id==='quiz')assert.doesNotMatch(await page.locator('.stack').innerText(),/交白卷/)
      log(idx+1,name,(await page.locator('.panel p').first().innerText()).trim())
      await tap('returnFilm');await ready()

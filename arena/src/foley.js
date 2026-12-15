@@ -105,7 +105,30 @@ export function bank(ctx){
 }
 
 const recipes={
- // Six additional physical gestures, generated once per audio context.
+ // A wooden door and its loose ring have separate transients.
+ knocker:[.336,({pitch,modes,air})=>{
+  pitch(313,123,.164,.65,0,.001,6)
+  modes(179,[1,1.73,2.649,4.4],.219,.55,.002)
+  air(3200,479,.082,.674,0,.003,5,1.42)
+  modes(1425,[1,1.51,2.39],.198,.176,.055)
+ }],
+ peep:[.249,({pitch,air})=>{
+  for(const [i,t] of [0,.095].entries()){
+   pitch(1831-i*328,3110-i*240,.119,.37,t,.014,3,.32)
+   pitch(3850,5500-i*400,.094,.121,t,.016,5)
+   air(3070,1090,.067,.25,t,.007,5,2.3)
+  }
+ }],
+ elastic:[.493,({pitch,pluck,air})=>{
+  pluck(126,.432,.38,.01,.217,.989)
+  pitch(558,95,.421,.61,0,.006,5.5,.56)
+  air(4830,970,.153,.39,.015,.011,4,2.2,112)
+ }],
+ shoulder:[.291,({pitch,modes,air})=>{
+  air(1320,622,.157,.83,0,.015,4,1.21,69)
+  modes(114,[1,1.76,2.74],.143,.689,.026)
+  pitch(148,52,.259,.91,.016,.004,5.8)
+ }],
  plume:[.51,({air,modes})=>{
   air(670,4500,.27,.44,0,.069,3.9,1.52,82)
   air(3380,980,.35,.31,.066,.029,4,2.33,141)

@@ -609,6 +609,10 @@ export class Sound{
    ][c][k]
    emit('silk',heavy?.114:.072,speed,0,pan,-side*.36)
    emit(accent,k===0?.069:.094,speed,0,pan+side,-side)
+   if(c===4&&k===1&&!e.air){
+    emit('sneaker',.124,.878,lead,pan-side,side)
+    emit('buckle',.076,1.13,lead*1.16,pan)
+   }
    if(muscle)emit('flex',.124,clamp(.151/(e.wind||.12),.82,2.04),0)
    if(k===1||k===5)emit(c===2?'exhale':'breath',.103,muscle?.69:timbre[c]*1.12,lead)
    if(k===0||k===3||k===4)hiss(.079,speed)
@@ -678,6 +682,7 @@ export class Sound{
     ['clack','wood','staticZap','clack','login','buckle','flipPage']
    ][c][k]||material[c]
    emit(contactLayer,.094+.079*energy,rate*1.14,.014,pan,side)
+   if(c===4&&k===1&&!e.air&&e.high&&!e.kind)emit('shoulder',.279,rate,.009,pan,side*.87)
    if(muscle){
     emit('piston',.112+.108*energy,1.02-.29*energy,.019,pan*.72)
     emit('foam',.144,1.12,release+.027,pan-side,side*2)

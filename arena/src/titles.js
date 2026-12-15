@@ -1,11 +1,11 @@
 import {ramp,unit} from './duel.js'
-import {beats,examStart,examEnd} from './tricks.js'
+import {beats,examStart,examEnd,ballotFrame,ballotWindow} from './tricks.js'
 import {cutName} from './repertoire.js'
 import {speechCue,speechOffset,takeLength,hasRecording} from './voice.js'
 const palette=[['#e9b3ff','#9323bb'],['#9efff1','#08777d'],['#fbd6bf','#aa243c'],['#9cffe5','#11675d'],['#ffe89f','#aa461b'],['#b2f6ff','#563594']]
 const jokes={
- fleet:'一借不还',gate:'请君入城',debate:'无言以对',lanterns:'七星齐明',bag:'别急，还有',tripod:'三分天下',
- clock:'练习达标',crossover:'过人成功',encore:'再来一遍',tipoff:'全场喝彩',solo:'全场独舞',buzzer:'压哨命中',
+ fleet:'一借不还',gate:'请君入城',debate:'无言以对',lanterns:'脚下留灯',bag:'卧龙出山',tripod:'痛失街亭',
+ clock:'练习达标',crossover:'露出鸡脚',encore:'再来一遍',tipoff:'弹射上篮',solo:'只因你太美',buzzer:'投票成功',
  coffee:'奶泡拉满',double:'超级加倍',disconnect:'正在重连',rocket:'感谢礼物',desk:'键帽起飞',parachute:'安全着陆',
  sister:'妹妹驾到',council:'全票通过',quiz:'交卷时间',
  riff:'低音主角',strap:'禁止迈腿',credit:'续关成功',luna:'月球退货',salon:'同款刘海',
@@ -50,6 +50,23 @@ function exam(c,f,s,W,H,show){
   c.fillStyle=remaining<.24?'#ff737f':'#80f9cc'
   c.fillRect(-288,36,564*remaining,3)
  }
+ c.restore()
+}
+function ballot(c,s,W,H,slot,show){
+ if(s.n<32||s.n>115)return
+ const delta=s.n-ballotFrame,open=Math.abs(delta)<=ballotWindow
+ const size=Math.max(.56,Math.min(H/720,W/760)),key=slot.cpu?'CPU':slot.hotkey||'O'
+ const prompt=s.voted?'补票成功！':s.bonus===5?'满票！':delta>ballotWindow?'投票结束':show?'入箱补票':open?'现在按 '+key:'松开再按 '+key
+ const ink=s.voted||s.bonus===5?'#93ffee':open?'#ffe486':'#ffb670'
+ c.save();c.translate(W*.5,H*(show?.77:.84));c.scale(size,size)
+ plate(c,-194,-29,388,58,16,'#090c20e8')
+ c.textAlign='right';stroke(c,prompt,-31,7,19,ink,sans)
+ for(let i=0;i<5;i++){
+  const x=i*32-1
+  plate(c,x,-12,24,22,3,i<s.bonus?ink:'#54455c')
+  if(i<s.bonus){c.fillStyle='#472b38';c.fillRect(x+4,-4,16,3)}
+ }
+ c.fillStyle=ink;c.fillRect(-163,18,326*unit((s.n-32)/(ballotFrame-32)),2)
  c.restore()
 }
 function rhythm(c,s,W,H,slot,showcase){
@@ -124,21 +141,22 @@ export class Titles{
     c.translate(w*.82,h*(show?.255:.189))
     const zoom=(reduced?1:1+.17*Math.exp(-time*13)*Math.sin(time*39))*fs
     c.scale(zoom,zoom);c.rotate(-.116)
-    const words=s.quiz?(s.quiz.pick===s.quiz.key?'答对减伤':s.quiz.pick?'再读一年':'空白试卷'):jokes[a.id]
+    const words=a.id==='lanterns'&&!s.air?'魏延踩灯':a.id==='buzzer'?'得票 × '+s.bonus:s.quiz?(s.quiz.pick===s.quiz.key?'答对减伤':s.quiz.pick?'再读一年':'空白试卷'):jokes[a.id]
     const color=s.powered?'#b33b0f':a.c===2?'#ad1c26':deep
     c.fillStyle=color;c.fillRect(-2.78,-.83,5.56,1.57)
     c.lineWidth=.043;c.strokeStyle='#fff0cb';c.strokeRect(-2.69,-.735,5.38,1.389)
-    c.textAlign='center';c.font='900 1.07px '+font;c.fillStyle='#fff1cb';c.fillText(words,0,.31)
+    c.textAlign='center';c.font='900 1.07px '+font;c.fillStyle='#fff1cb';c.fillText(words,0,.31,4.94)
     c.restore()
    }
    c.globalAlpha=1
    if(a.id==='riff'&&s.n<135)rhythm(c,s,w,h,f.players[s.i].slot,show)
+   if(a.id==='buzzer')ballot(c,s,w,h,f.players[s.i].slot,show)
    if(s.quiz)exam(c,f,s,w,h,show)
   }
   if(l&&l.age>0&&l.age<l.life&&subtitles&&!hasRecording(l.name)){
    c.globalAlpha=ramp(l.age,0,.049)*(1-ramp(l.age,l.life-.139,l.life))
    const main=l.k>=6
-   const py=h*(s?.quiz?.646:s?.a.id==='riff'?.67:show?.793:s||f.movie?.881:.868)
+   const py=h*(s?.quiz?.646:['riff','buzzer'].includes(s?.a.id)?.67:show?.793:s||f.movie?.881:.868)
    const n=main?fs:fs*.887
    c.textAlign='center';c.font='900 '+n+'px '+font
    const w1=c.measureText(l.line).width+n*2.67

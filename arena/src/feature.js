@@ -76,15 +76,18 @@ export class Feature{
    const age=(n-j)/60
    if(age<0||age>.544)continue
    const final=j===hits.at(-1)
-   const floor=final&&['strap','jelly','mayo','ink','flood','luna','sister','tripod','tipoff','solo','desk','rocket','parachute'].includes(a.id)
+   const heel=a.id==='solo'&&j===hits[0]
+   const floor=heel||final&&['strap','jelly','mayo','ink','flood','luna','sister','tripod','tipoff','desk','rocket','parachute'].includes(a.id)
    const h=a.id==='quiz'?q.def.h:a.id==='salon'||a.id==='brain'?q.def.h*.86:q.def.h*.56
-   const x=q.x-d*.16,y=floor?.142:q.y+h,z=q.cue.z+.36
-   const r=final?1.24:.77,k=exp(-age*11)
+   const dance=a.id==='solo',knock=a.id==='bag'&&!final
+   const x=heel?p.x-.26*d:knock?p.x+d*.77:q.x-d*(dance?.28:.16),y=floor?.142:knock?1.07:q.y+(dance?1.28:h),z=q.cue.z+.36
+   const r=(final?1.24:.77)*(heel?.33:dance?.53:knock?.56:1),k=exp(-age*11)
    this.dot('flash',x,y,z,r*(.46+k)*1.21,r*(.16+k),1,ivory,k*.78,pi*j*.046)
    this.glow(x,y,z-.33,r*1.52,col,.79*k)
    this.light(x,y,z+.44,col,(final?2.77:1.36)*k)
    this.sparks(x,y,z,col,age/.52,final?63:32,r,'shard',j)
-   if(floor){
+   if(heel)this.ring(x,.047,z-.31,.14+.61*(1-k),col,exp(-age*7),.033,.025)
+   else if(floor){
     this.ring(x,.067,z-.31,.26+1.95*(1-k),col,exp(-age*6),.057,.029)
     this.dot('fissure',x,.012,z-.21,1.26,.14,1.26,col,exp(-age*4))
    }else this.slash(x,y,z,.22+.91*(1-k),col,exp(-age*8),.017,j)

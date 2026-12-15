@@ -1,6 +1,6 @@
 # 次元擂台 · 1V1
 
-林黛玉倒拔垂杨柳，八神庵用贝斯打连击，派大星半血变身。新一轮对战加入诸葛亮的空城计、KUN 的压哨三分和五五开的超级加倍。
+林黛玉倒拔垂杨柳，八神庵用贝斯打连击，派大星半血变身。新一轮对战加入诸葛亮的三顾茅庐、KUN 的背身连环靠和五五开的超级加倍。
 
 **[网页直接开玩](https://greynails.github.io/gamemaker-pk/)**　·　[招式放映厅](https://greynails.github.io/gamemaker-pk/Theatre.html)　·　[对白试听](https://greynails.github.io/gamemaker-pk/?voices=lin)　·　[下载离线游戏包](https://github.com/GreyNails/gamemaker-pk/raw/refs/heads/main/arena/Rift-Rumble.zip)
 
@@ -24,9 +24,15 @@
 
 ### 三个新席位
 
-| 诸葛亮 · 七星灯续命 | KUN | 五五开 |
+| 诸葛亮 · 魏延，脚下留灯！ | KUN · 练习两年半 | 五五开 · 伞兵一号 |
 | :---: | :---: | :---: |
-| ![诸葛亮升起七盏灯](arena/art/screens/lanterns.webp) | ![KUN 点亮两年半计时盘](arena/art/screens/practice25.webp) | ![五五开开伞降落](arena/art/screens/parachute.webp) |
+| ![诸葛亮对空护住主灯](arena/art/screens/lanterns.webp) | ![KUN 点亮两年半计时盘](arena/art/screens/practice25.webp) | ![五五开开伞降落](arena/art/screens/parachute.webp) |
+
+[看 37.5 秒九招实录](arena/KUN-Zhuge.mp4)，从 KUN 的铁山靠接到「只因你太美，连环靠」。17.5 秒起看诸葛亮三顾茅庐、救灯、断水和舌战群儒。
+
+| KUN · 铁山靠 | KUN · 小黑子，露出鸡脚了 | 诸葛亮 · 三顾茅庐，今天在吗？ |
+| :---: | :---: | :---: |
+| ![KUN 转身沉胯，向对手送肩](arena/art/screens/shoulder.webp) | ![篮球里孵出一只背带小鸡](arena/art/screens/chick.webp) | ![第三次叩门，诸葛亮出山](arena/art/screens/cottage.webp) |
 
 [39 招出招表](arena/新增角色.md)　·　[新增实机录像](arena/Roster-Moves.mp4)　·　[KUN 对战五五开](arena/art/screens/kun-vs-55.webp)　·　[小红书版操作说明](小红书小工具/资料/上传说明.txt)
 
@@ -57,7 +63,7 @@ node .agents/skills/add-arena-fighter/scripts/check-fighter.mjs all
 
 ## 小红书小工具
 
-[上传 ZIP](小红书小工具/次元擂台-小红书.zip)　·　[Logo](小红书小工具/次元擂台-Logo.png)　·　[界面预览](小红书小工具/资料/界面预览.jpg)　·　[新招截图](小红书小工具/资料/新增角色试演.jpg)　·　[构建与验证](arena/minitool/README.md)
+[上传 ZIP](小红书小工具/次元擂台-小红书.zip)　·　[Logo](小红书小工具/次元擂台-Logo.png)　·　[界面预览](小红书小工具/资料/界面预览.jpg)　·　[铁山靠](小红书小工具/资料/游戏截图/15-铁山靠.jpg)　·　[空中投票](小红书小工具/资料/游戏截图/18-全民制作人.jpg)　·　[三顾茅庐](小红书小工具/资料/游戏截图/19-三顾茅庐.jpg)　·　[构建与验证](arena/minitool/README.md)
 
 单人、双人同屏、训练和试演共用桌面版判定，支持横竖屏和触控。安装包内可离线运行，图标在上传工具时单独选择。
 

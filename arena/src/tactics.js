@@ -29,7 +29,14 @@ export function configure(p,m){
   if(k===5)Object.assign(m,{trap:true,wind:.191,range:0,dmg:11})
   if(k===6)Object.assign(m,{round:false,range:5.6,wind:.335,dmg:26,angle:.54})
  }else if(p.c===courtAce){
-  if(k===1){p.vx+=m.face*3.3;m.range=1.83+.35*m.charged}
+  if(k===1){
+   m.range=1.83+.35*m.charged
+   if(!m.air&&!p.low){
+    // Keep the original reach, but spend most of it covering ground. The
+    // active frame is measured from the shoulder instead of an extended palm.
+    m.drive=m.range-.99;m.range=.99;p.vx=0
+   }
+  }
   if(k===2){m.wind=.132;m.angle=.36}
   if(k===3){p.inv=.13;Object.assign(m,{range:1.39,dmg:9,duration:.42})}
   if(k===4){m.dmg=11;m.angle=1.19}
@@ -44,6 +51,19 @@ export function configure(p,m){
   if(k===5)Object.assign(m,{range:2.3,dmg:10,wind:.167})
   if(k===6)Object.assign(m,{round:false,range:4.9,wind:.29,angle:.62})
  }
+}
+export function shoulderSpeed(f,p,dt){
+ const m=p.move,q=f.nearest(p)
+ if(!q||p.t>m.wind+dt)return 0
+ const space=max(0,(q.x-p.x)*m.face-.79)
+ // Tell the footwork how far the approach can actually travel, including
+ // point blank contacts where the rear boot should never leave the ground.
+ m.stepScale??=min(1,space/.54)
+ const step=t=>{
+  const v=min(1,max(0,(t/m.wind-.16)/.77))
+  return v*v*(3-2*v)
+ }
+ return m.face*min(space,m.drive*(step(p.t)-step(p.t-dt)))/dt
 }
 export function onContact(f,p,q,m){
  let bonus=0,word=''
@@ -79,16 +99,20 @@ export function result(f,s,p,q){
   case 'debate':q.mute=2.1;return '无言以对'
   case 'lanterns':{
    const n=s.air&&!f.cfg.sudden?min(7,p.damage):0
-   p.damage-=n;return n?'续命 +'+Math.ceil(n):'七星齐明'
+   p.damage-=n;return n?'续命 +'+Math.ceil(n):!s.air?'魏延踩灯':f.cfg.sudden?'决胜禁疗':'护灯成功'
   }
-  case 'bag':q.shield=max(0,q.shield-35);return '破防 −35'
-  case 'tripod':q.tie=1.4;return '三印缠足'
+  case 'bag':{
+   q.shield=max(0,q.shield-35)
+   if(s.closed&&p.plans<2){p.plans++;return '闭门得一计'}
+   return '三顾破防 −35'
+  }
+  case 'tripod':q.tie=1.4;return '断水缠足'
   case 'clock':p.beatClock=2.5;return '聚光就绪'
-  case 'crossover':return '变向过人'
+  case 'crossover':return '露出鸡脚'
   case 'encore':return '原地倒带'
-  case 'tipoff':return s.air?'空接 +5':'篮下截停'
-  case 'solo':return '舞池独占'
-  case 'buzzer':return s.bonus?'高投 +'+s.bonus:'三分命中'
+  case 'tipoff':return s.air?'弹射 +5':'背带兜底'
+  case 'solo':return '只因你太美'
+  case 'buzzer':return s.voted?'补票成功 · 得票 +'+s.bonus:s.bonus?'得票 +'+s.bonus:'压哨投票'
   case 'coffee':q.slow=2.2;return '奶泡减速'
   case 'double':return s.bonus?'加倍 +7':'普通加倍'
   case 'disconnect':q.tie=1.9;return '正在重连'

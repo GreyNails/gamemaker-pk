@@ -10,6 +10,8 @@ const edge=f=>f.stage.floor-.32
 const inside=(f,x)=>clamp(x,-edge(f),edge(f))
 const grounded=p=>p.ground>=0&&p.y<.08
 export const beats=[35,71,107]
+// The ticket hits the slot on frame 97. Only a new press can add one vote.
+export const ballotFrame=97,ballotWindow=10
 export const cooldown=3.25
 export const examStart=39,examEnd=144
 function question(f,strong){
@@ -86,6 +88,7 @@ function confirm(f,p,q,v){
  const cut=f.cut={i:p.i,j:q.i,a,d,x0:p.x,x1:q.x,y0:p.y,y1:q.y,n:0,t:0,u:0,
   powered:v.powered,primed:!!p.prep,beats:0,last:true,bonus:0,mid:(p.x+q.x)*.5,hit:false,air:q.y>.25,
   glow:0,accent:-1}
+ if(a.id==='bag')cut.closed=!!(q.guard||f.cfg.versus&&retreatGuard(q))
  if(a.id==='double'&&p.energy>=20){p.energy-=20;cut.bonus=7}
  if(a.id==='buzzer')cut.bonus=min(5,max(0,Math.round(v.height*2.4)))
  if(a.id==='quiz')cut.quiz=question(f,v.powered)
@@ -284,6 +287,14 @@ export function stepCut(f,inputs){
   }
   card.held=pick
  }
+ if(a.id==='buzzer'&&!s.voted&&s.bonus<5){
+  const held=p.slot.cpu?s.n===ballotFrame&&f.rnd()<.32+(f.cfg.level??1)*.21:!!inputs[p.i]?.trick
+  if(held&&!s.last&&abs(s.n-ballotFrame)<=ballotWindow){
+   s.voted=true;s.bonus++
+   f.fx('rhythm',p,{k:a.k,id:a.id,which:1})
+  }
+  s.last=held
+ }
  if(a.id==='riff'){
   const held=p.slot.cpu?beats.some(n=>s.n===n&&f.rnd()<.45+(f.cfg.level||0)*.17):!!inputs[p.i]?.trick
   if(held&&!s.last){
@@ -301,7 +312,7 @@ export function stepCut(f,inputs){
  if(j>=0){
   s.accent=s.n
   if(j===times.length-1)resolve(f,s,p,q)
-  else f.fx('propBeat',p,{id:a.id,k:a.k,x:q.x,y:q.y,which:j})
+  else f.fx('propBeat',p,{id:a.id,k:a.k,x:q.x,y:q.y,which:j,saved:a.id==='lanterns'&&s.air})
  }
  if(s.hit&&q.damage>=100&&f.cfg.versus&&!f.cfg.lab){
   // Blend the last beat of this exact throw/stunt into a fall. Its horizontal

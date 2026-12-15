@@ -198,7 +198,7 @@ for(const a of acts){
  assert.equal(cue.name,a.id+'-'+a.k)
  const seconds=takeLength(cue.name)
  assert(seconds>.1&&frame+60*seconds<=a.frames,a.name)
- if(['debate','encore','parachute'].includes(a.extra?.id)){
+ if(['debate','bag','tripod','encore','solo','buzzer','parachute'].includes(a.extra?.id)){
   assert.equal(voiceSource(cue.name),'原声剪辑')
   assert(frame+60*(offset+seconds)<a.contact+a.extra.frames,'dialogue outlasts '+a.name)
   if(a.extra.id==='debate'){

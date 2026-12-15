@@ -2,6 +2,8 @@
 // renderer. All trajectories are functions of simulation time, with no timers.
 import {T,pi,sin,cos,tau} from './art.js'
 import {unit,ramp} from './duel.js'
+import {summit} from './blocking.js'
+import {accents} from './recruit-beats.js'
 import {tint} from './director.js'
 const {max,min,abs}=Math
 const mint=0x5ef4cd,gold=0xffc354,orange=0xff7624,ivory=0xfffad5,ice=0x54dfff,iris=0xc275ff
@@ -42,8 +44,8 @@ function stream(fx,x,y,z,dir,r,t,c,alpha){
 function floor(fx,x,z,n,t,a){
  for(let i=-n;i<=n;i++)for(let j=-1;j<=1;j++){
   const phase=t*9-i*.97+j*1.38
-  const h=max(.01,sin(phase)*.092)
-  fx.prop('disc',x+.47*i,h+.027,z+.47*j,.963*a)
+  const h=max(.001,sin(phase)*.058)*(j===0?0:1)
+  fx.prop('disc',x+.47*i,h-.019,z+.47*j,.963*a)
   if(h>.051)fx.glow(x+.47*i,h+.075,z+.47*j,.58,(i+j)%2?ice:iris,a*.72,.19)
  }
 }
@@ -163,7 +165,19 @@ export function liveArt(fx,f,actors,t){
   const high=e.tier==='low'?.31:.98,x=p.x,y=p.y
   if(k<=1){
    const hit=e.combo===2?h.left:h.right,s=k===0?.69:1.12
-   const px=c===4&&k===1?x+d*.47:hit.x,py=c===4&&k===1?y+1.15:hit.y
+   if(c===4&&k===1&&!e.air&&e.tier!=='low'){
+    const a=h.shoulder,b=.12+.55*u
+    // Trail on the outside of the shoulder. Preserve the Y of the suspenders.
+    if(p.move?.drive)for(let j=0;j<3;j++){
+     fx.line(21,j===0?ivory:orange,.038-.008*j,.87*fade,w=>{
+      const t=(w-.5)*2.06
+      return [a.x+d*(.09+b*(cos(t)-.75)-j*.093),a.y+(.37+b*.3)*sin(t),a.z+.11]
+     })
+    }
+    if(p.move?.drive)fx.glow(a.x+.12*d,a.y,a.z,.42,gold,.48*fade)
+    continue
+   }
+   const px=hit.x,py=hit.y
    fx.slash(px,py,hit.z+.07,s*(.59+.42*u),col,.88*fade,k?.052:.028,d*u*3)
    fx.glow(px,py,hit.z,s,alt,.56*fade)
    if(c===3)stream(fx,x,y+high,z,d,s+.77,t,mint,fade)
@@ -192,15 +206,15 @@ export function liveArt(fx,f,actors,t){
 }
 
 const preview={
- fleet:'ship',gate:'lute',debate:'edict',lanterns:'lantern',bag:'pouch',tripod:'signet',
- clock:'dial25',crossover:'basket',encore:'repeat',tipoff:'basket',solo:'beat',buzzer:'basket',
+ fleet:'ship',gate:'lute',debate:'edict',lanterns:'lantern',bag:'visit1',tripod:'tent',
+ clock:'dial25',crossover:'basket',encore:'repeat',tipoff:'basket',solo:'basket',buzzer:'ticket',
  coffee:'mug',double:'times',disconnect:'modem',rocket:'gift',desk:'deck',parachute:'link'
 }
 export function telegraph(fx,p,h,a,u){
  const {a:cut,d,tx}=p.prep,id=cut.id,r=h.right,l=h.left,c=tint[id]
  const hand=['debate','bag','lanterns','rocket','encore','coffee','double','buzzer'].includes(id)
  const x=hand?l.x:r.x,y=hand?l.y:r.y,z=hand?l.z:r.z
- const size=({clock:.26,gate:.44,desk:.49,fleet:.28,parachute:.56,buzzer:.81,crossover:.79})[id]||.49
+ const size=({bag:.312,tripod:.298,clock:.26,gate:.44,desk:.49,fleet:.28,parachute:.56,buzzer:.81,crossover:.79})[id]||.49
  fx.prop(preview[id],x+.084*d,y+.114,z+.132,size*a,.083*sin(7*u),d*.21)
  if(cut.k===13||cut.k===11||['coffee','fleet'].includes(id)){
   fx.ring(tx,.051,.01,.91,c,a*.77,.047,.09,d*u*4,5.17)
@@ -258,66 +272,140 @@ export function closeup(fx,s,p,q,h,g){
    break
   }
   case 'debate':{
-   for(let i=0;i<3;i++){
-    const off=i*.168,k=L(.009+off,.087+off,.265+off,.419+off),v=S(.042+off,.216+off)
-    const px=mix(l.x,X-d*.17,v),py=mix(l.y,dy,v)+.37*arch(v)+.2*(i-1)
-    if(k>.002){
-     prop(['argument','reply','truth'][i],px,py,.39,1.16*k,-d*.083,d*.137)
-     glow(px,py,.19,.87,i===2?orange:mint,k*.61)
-     stream(fx,px,py,.29,-d,.83,t,col,k)
-    }
-    prop('edict',x+d*(.46+.16*i),.62+i*.54+.133*cos(i+t*4),z-.46,k*.67,.2-i*.13,d*.244)
+   // The opponent sees the same words that land on the soundtrack.
+   for(const [j,name] of ['never','thus','brazen','shame'].entries()){
+    const hit=accents.debate[j],k=L(hit-.146,hit-.061,hit+.039,hit+.141)
+    if(!k)continue
+    const w=S(hit-.127,hit)
+    const px=mix(l.x,X-d*.281,w),py=mix(l.y,dy+.09,w)+.245*arch(w)
+    prop(name,px,py,.447,k*1.157,d*(.31-.389*w),d*.16)
+    glow(px,py,.21,.73,j>=2?orange:mint,.54*k)
+    stream(fx,px,py,.11,-d,.68,t,col,k)
    }
-   if(u>.586){
-    const b=L(.591,.739,.811,.949)
-    prop('truth',X,dy+.13,Z+.61,1.98*b,.114*d)
-    prism(X,dy+.13,Z+.33,1.46,gold,A(.677,.835))
+   const seal=L(.657,.744,.827,.931)
+   if(seal){
+    prop('verdict',X-.344*d,dy-.144,Z+.458,(1.012+.156*A(.687,.788))*seal,.128*d)
+    prism(X,dy+.14,Z+.236,1.09,gold,A(.714,.834))
    }
    break
   }
   case 'lanterns':{
-   const k=L(.017,.209,.69,.94)
-   // Seven lights form a dipper before converging on the caster's palm.
-   const pattern=[[-1.09,.16],[-.79,.39],[-.416,.34],[-.07,.16],[.465,.24],[.791,-.19],[.296,-.391]]
+   // Six satellites and one principal flame. The boot cannot reach the
+   // seventh light if the caster intercepted a jump.
+   const k=L(.006,.137,.772,.946),cx=mid-.09*d
+   const pattern=[[-1.26,1.37],[-1.02,1.94],[-.632,2.437],[-.083,2.68],[.585,2.77],[1.045,2.209]]
    let prev
-   for(let i=0;i<7;i++){
-    const [ax,ay]=pattern[i],a=L(.023*i,.112+.024*i,.746,.939),w=S(.517+i*.019,.791+i*.018)
-    const at=[mix(mid+d*ax*1.45,l.x,w),mix(2.61+ay*1.73+.123*sin(t*3+i),l.y,w),mix(-.344,l.z,w)]
-    if(prev)fx.line(7,gold,.014,k*(1-w),v=>at.map((e,n)=>mix(e,prev[n],v)))
-    prop('lantern',...at,.93*a,.103*sin(4*t+i))
-    glow(...at,.76,gold,.83*a);prev=at
+   for(let j=0;j<pattern.length;j++){
+    const [ax,ay]=pattern[j],b=L(.017*j,.098+.017*j,.685,.855),back=S(.463+.017*j,.71+.017*j)
+    const at=[mix(cx+d*ax*1.64,l.x,back),mix(ay+.136*sin(t*2+j),l.y,back),mix(-.657,l.z,back)]
+    if(prev)fx.line(4,gold,.014,k*(1-back),v=>at.map((e,n)=>mix(e,prev[n],v)))
+    if(b){
+     prop('lantern',...at,.942*b,.137*sin(3*t+j))
+     glow(...at,.71,gold,.77*b)
+    }
+    prev=at
    }
-   fx.ring(x,y+.044,z,.81,col,k,.029,.08,t*2)
-   wind(fx,X,.047,Z,1.08,3.32,t,gold,k*.71)
-   tone(l.x,l.y,l.z+.167,2*k)
+   const save=s.air?S(.281,.438):0,drop=S(.266,.449)-.32*B(.451,.626)-.62*S(.578,.82)
+   const bootX=cx+d*.14
+   const px=mix(cx,l.x-.027*d,save),py=.018+save*(l.y-.176)+.32*A(.281,.439),pz=mix(.481,l.z+.233,save)
+   const stamp=L(.103,.23,.518,.746)
+   if(stamp){
+    const boot=prop('general',bootX,2.5*(1-drop)+.025,.592,1.033*stamp,d*(.29*(1-drop)-.037))
+    // Rotate the leg in depth, keeping the writing readable on both sides.
+    boot.rotation.y=d*.18
+    for(let i=-2;i<=2;i++){
+     const sx=bootX+i*.14
+     fx.line(4,i%2?ivory:gold,.024,k*A(.226,.469),v=>[sx,.356+(1-drop)*2.5+v*1.732,.498])
+    }
+   }
+   const fuel=s.air?1:1-S(.395,.443)
+   const lampSize=k*(1-.419*save)*(s.air?1-S(.635,.82):1-S(.579,.813))
+   if(lampSize>0){
+    const cup=prop('lamp',px,py,pz,lampSize)
+    const fold=s.air?1:1-.743*S(.414,.463)
+    cup.scale.y*=fold
+    if(fuel>0){
+     const wy=py+.343*lampSize
+     prop('candle',px,wy,pz,(1+.123*cos(t*16))*lampSize*fuel,.102*sin(t*12))
+     glow(px,wy+.16,pz,.57,gold,k*fuel)
+    }
+   }
+   if(!s.air&&u>.427)fx.sparks(cx,.217,.55,gold,range(u,.427,.672),26,.61)
+   if(s.air){
+    const n=L(.552,.71,.81,.957)
+    fx.ring(x,y+.054,z,.781,mint,n,.046,.054,t*4)
+    for(let j=0;j<7;j++){
+     const a=j*tau/7+t*3,b=.64-.147*sin(a+t*4),h=range(u,.478+.022*j,.861+.014*j)
+     glow(x+cos(a)*b,y+.27+1.538*h,z+.431*sin(a),.277,mint,.87*sin(pi*h))
+    }
+   }
+   fx.ring(cx,.066,.481,.435+.787*S(.429,.681),s.air?mint:orange,k*A(.401,.719),.061,.044)
    break
   }
   case 'bag':{
-   for(let j=0;j<3;j++){
-    const o=j*.224,v=S(.048+o,.244+o),k=L(o,.12+o,.252+o,.451+o)
-    const px=mix(l.x,X,v),py=mix(l.y,dy,v)+(.28+j*.17)*arch(v)
-    prop('pouch',px,py,.384,(1.19+.45*j)*k,-.42+v*.54,sin(v*4)*.31)
-    glow(px,py,.256,.97*k,gold,.69*k)
-    if(v>.86)fx.slash(px,py,.314,.59+.21*j,gold,k,.023,t*9)
+   const k=L(0,.091,.793,.951),home=x-.047*d,roof=2.31
+   const n1=A(.144,.212),n2=A(.395,.482),n3=A(.715,.809)
+   const open=S(.648,.738),doorX=home+d*.735
+   const knock=.07*n1+.113*n2+.29*n3
+   prop('cottage',home,0,-.773,k+.022*knock,-knock*d*.121)
+   prop('door',doorX+d*open*.178, .94+.077*n3,.039-.574*open,k*(1-S(.737,.839)),-d*(knock+.11*open),d*(.671+open*1.58))
+   const num=u<.344?1:u<.622?2:3
+   const flip=u<.344?S(.062,.151):u<.622?S(.345,.415):S(.623,.705)
+   const signSize=k*(.98+knock*.55)*(.12+.88*flip)
+   prop('visit'+num,home,roof+.039*sin(t*3.2),.156,signSize,-d*knock*.23,0,(1-flip)*1.44)
+   const sleep=L(.034,.152,.481,.602)
+   if(sleep>0)for(let j=0;j<2;j++){
+    const v=frac(1.054*t+j*.5)
+    prop('nap',h.head.x-d*(.241+.359*v),h.head.y+.077+.513*v,.246,(.58+.496*v)*sin(pi*v)*sleep,.38*d*v)
    }
-   for(let j=0;j<12;j++){
-    const a=j*2.4+t*2,w=L(.15,.389,.682,.91),rr=1.02*(.64+.32*sin(j+t*6))
-    prop('edict',X+cos(a)*rr,dy+.73*sin(a),Z+.47*sin(a*2),.26*w,t*8+j,.06)
+   for(const at of [.159,.416,.738]){
+    const w=range(u,at,at+.104)
+    if(w<=0||w>=1)continue
+    const px=doorX+.18*d
+    if(at<.7)fx.slash(px,1.17,.267,.17+w*.32,ivory,1-w,.023,t)
+    else{
+     fx.sparks(px,1.17,.248,gold,w,36,1.15)
+     stream(fx,px,1,.166,d,1.858,t,col,sin(pi*w))
+    }
    }
+   if(s.closed&&u>.677){
+    const w=S(.68,.878),k=A(.679,.905)
+    prop('edict',mix(doorX,l.x,w),mix(1.47,l.y,w)+.49*k,.447,k*.69,2*pi*w)
+   }
+   tone(home+.63*d,1.14,.489,.73+knock*4)
    break
   }
   case 'tripod':{
-   const v=L(.021,.16,.736,.934)
-   glyphs(fx,X,.044,Z,1.387,t,v)
-   for(let i=0;i<3;i++){
-    const hit=[.237,.463,.671][i],w=S(hit-.157,hit),b=L(hit-.215,hit-.116,hit+.036,hit+.194)
-    const px=X+(i===2?0:i===0?-.59:.59)*d,py=3.34-3.043*w+.24*A(hit,hit+.16)
-    if(b<=.001)continue
-    prop('signet',px,py,Z+.32,b*(i===2?1.8:1.24),.18*(1-w),d*(.239+1.56*(1-w)))
-    glow(px,.21,Z+.29,1.14*b,gold,w*.91)
-    fx.ring(px,.079,Z,.34+1.22*S(hit,hit+.151),mint,.92*b,.054,.079)
-    fx.glow(px,py+.03,Z-.131,.35,gold,b*.57,1.53)
+   const v=L(.042,.178,.762,.945),height=summit(u)
+   const full=height/1.48,px=X-.04*d
+   // The summit and the opponent use one height curve. There is no
+   // separate guess for where the feet will be when the water runs out.
+   if(height>.001){
+    const ground=prop('hill',px,height,Z,.928+.072*full)
+    ground.scale.y=full
+    prop('tent',px+d*.902,height-.066,Z-.441,1.114*full,-d*(.042+.41*S(.523,.694)))
+    prop('hillSign',px,height*.473,Z+.977,.854*full)
    }
+   for(let j=0;j<3;j++){
+    const w=1-S(.461+.024*j,.546+.014*j)
+    if(w>0)fx.line(39,j===1?ivory:ice,.054,v*.832,r=>[
+     mix(x-.67*d,px+1.687*d,r),.098+.043*cos(14*r+t*4+j),.913+.166*sin(12*r-t*3)+j*.087])
+    const near=range(u,.46,.692)
+    if(near>0&&near<1)fx.sparks(px,.107,1,ice,near,13,.721,'shard',j)
+    if(!w)break
+   }
+   const think=L(.351,.445,.521,.611)
+   if(think)prop('higher',mid-.058*d,2.283,.132,think,-.071*d)
+   const thirst=L(.476,.534,.625,.741)
+   if(thirst)prop('dry',px+d*.879,height+.183,.623,thirst*1.04,-.112*d)
+   if(u>.57){
+    const w=range(u,.573,.875)
+    for(let j=0;j<16;j++){
+     const a=j*2.4,k=sin(pi*w),r=.51+.67*w
+     fx.dot('shard',px+cos(a)*r,.05+(.47+hash(j))*k,.873*sin(a),.097,.171,.107,j%3?mint:gold,k,t+j,j*.48)
+    }
+   }
+   glyphs(fx,X,.041,Z,1.37,t,.77*L(.626,.754,.799,.948))
    break
   }
   case 'clock':{
@@ -335,17 +423,35 @@ export function closeup(fx,s,p,q,h,g){
    break
   }
   case 'crossover':{
-   const k=L(0,.07,.756,.926)
-   const a=(u-.044)*pi*4.26,v=sin(a),w=.5-.5*cos(a),side=d*(1-2*S(.377,.58))
-   const px=x+side*(.13+.61*v),py=y+.217+.717*abs(cos(a)),pz=z+.427*cos(a)+.11
-   prop('basket',px,py,pz,1.16*k,-d*t*14,t*3.7)
-   glow(px,py,pz-.14,.71,gold,.38*k)
-   for(let i=0;i<2;i++)fx.line(39,i?ice:orange,.06-.018*i,k*.91,f=>{
-    const n=a-(1-f)*pi*1.19
-    return [px+side*.61*(sin(n)-v)-d*(1-f)*1.91,y+.22+.717*abs(cos(n))+i*.061,z+.427*cos(n)]
+   // A feint, a cracked ball and two routes around the defender. The bird
+   // runs in front, while the player passes through the rear lane.
+   const hatch=S(.155,.244),back=S(.594,.697),bird=hatch*(1-back)
+   const end=s.x1+d*.563,spawn=s.x0+d*.931
+   const walk=S(.205,.64),cx=mix(spawn,end,walk),cz=.692+.234*sin(walk*pi)
+   const step=t*22.41,cy=.109+.057*abs(sin(step))+.252*B(.177,.304)+.49*B(.529,.694)
+   const a=L(0,.027,.708,.855),kick=S(.688,.779)
+   const ballX=mix(mix(r.x+d*.079,spawn,S(.038,.177)),cx,hatch)
+   const ballY=mix(r.y-.107,.142,S(.056,.169))
+   const pos=[mix(ballX,l.x-d*.078,back)-kick*.692*d,mix(ballY,l.y-.052,back),mix(mix(.29,cz,hatch),l.z+.21,back)]
+   if(bird<.997)prop('basket',...pos,(1-bird)*a*1.116,t*16*d)
+   if(bird>0){
+    const chick=prop('chick',cx,cy,cz,bird*(1+.047*sin(step*2)),.157*sin(step),d*(.38-.57*B(.492,.686)))
+    chick.scale.y*=1+.088*sin(2*step)
+    for(const side of [-1,1]){
+     const ankle=side*sin(step)
+     prop('toes',cx+.137*side+.051*ankle,.058+.151*max(0,ankle)+max(0,cy-.17),cz+.017,bird*1.08,.08*ankle,d*.32)
+    }
+   }
+   for(let j=0;j<7;j++){
+    const v=.184+j*.058,stamp=L(v,v+.035,v+.126,v+.278),sx=mix(spawn,end,ramp(v,.205,.64))
+    if(stamp>0)prop('toes',sx,.067,.693+.19*cos(j*pi),stamp*.88,0,d*1.411)
+   }
+   if(u>.161)fx.sparks(spawn,.277,.69,gold,range(u,.161,.328),17,.557)
+   for(let j=0;j<2;j++)fx.line(29,j?ivory:orange,.028,bird*.72,f=>{
+    const v=unit(walk-f*.521)
+    return [mix(spawn,end,v),.243+.081*sin(f*9+step)-.103*j,.623+.188*sin(pi*v)]
    })
-   const roll=frac(w+.107)
-   fx.ring(px,.052,pz,.209+roll*.31,orange,k*(1-roll),.025,.078)
+   glow(cx,cy+.24,.341,.863,gold,.31*bird)
    break
   }
   case 'encore':{
@@ -364,47 +470,84 @@ export function closeup(fx,s,p,q,h,g){
    break
   }
   case 'tipoff':{
-   const k=L(0,.147,.754,.941),end=S(.439,.682)
-   const tx=s.x1+.318*d,ty=2.356+.131*sin(t*4)
-   prop('rim',tx,ty,-.03,k,0,-.249*d)
-   const px=mix(r.x,tx,S(.151,.466)),py=mix(r.y+.171,ty+.53,S(.101,.422))-2.53*end
-   prop('basket',px,py,.18,k*1.19,-d*t*12)
-   glow(px,py,-.131,.63,gold,.48*k)
-   fx.line(31,gold,.054,k*.86,v=>[mix(r.x,px,v),mix(r.y,py,v)+.32*sin(pi*v),.161])
-   wind(fx,tx,.07,.01,.761,ty,t,orange,L(.371,.501,.69,.872))
+   // Two elastic straps stretch down under the catch, then recoil towards
+   // the rim. Their endpoints follow the solved wrists, including on 2P.
+   const k=L(.003,.137,.736,.937),tension=B(.117,.329),pop=S(.259,.406)
+   const tx=s.x1+d*.815,ty=2.21
+   const cupX=mix(X,tx,S(.269,.484)),cupY=.45-.301*tension+pop*2.138-2.391*S(.503,.686)
+   const released=S(.383,.513),offer=L(.047,.175,.417,.586)
+   prop('rim',tx,ty,-.337,k,0,-.121*d)
+   for(const [side,wrist] of [[-1,r],[1,l]]){
+    const ex=cupX+d*.332*side,ey=cupY+.082
+    const band=v=>[mix(wrist.x,ex,v),mix(wrist.y,ey,v)-(.062+.219*released)*sin(pi*v),mix(wrist.z,.467+.087*side,v)]
+    if(offer>0){
+     fx.line(32,0x251827,.121,offer,band)
+     fx.line(32,0xffe6b2,.074,offer,v=>{const m=band(v);m[2]+=.014;return m})
+     const [ax,ay,az]=band(.29+.23*pop)
+     prop('buckle',ax,ay,az+.053,.779*offer,Math.atan2(ey-wrist.y,ex-wrist.x)-pi*.5)
+    }
+   }
+   if(offer>0)fx.line(24,0xffeaac,.091,offer,v=>[cupX+(v-.5)*.672,cupY+.069-.181*sin(pi*v),.509])
+   const w=S(.069,.318),basket=[mix(r.x,cupX,w),mix(r.y,cupY,w)+.43*B(.187,.414),mix(r.z,.566,w)]
+   prop('basket',...basket,k*1.136,-d*t*11)
+   glow(...basket,.451,gold,.278*k)
+   if(s.air)prop('score5',tx+d*.891,ty+.213-.169*S(.588,.718),.044,L(.414,.487,.641,.69))
+   wind(fx,tx,.017,.036,.604,ty,t,orange,L(.339,.501,.69,.86))
    break
   }
   case 'solo':{
-   const k=L(0,.084,.746,.97)
+   const k=L(0,.085,.767,.957)
    floor(fx,mid,0,4,t,k)
+   // In the source the ball leaves the frame before the heel flick.
+   const launch=S(.001,.114),bx=mix(r.x,s.x0-d*1.76,launch)
+   const by=mix(r.y+.051,.181,launch)+.967*B(0,.114)
+   if(u<.142)prop('basket',bx,by,.39,(1-S(.094,.142))*.936,d*t*21)
    for(let i=-1;i<=1;i+=2){
-    prop('speaker',mid+i*1.63,.49,-.547,.637*k,0,-i*.28)
-    for(let j=0;j<6;j++){
-     const a=i*(.257+j*.1)
-     fx.line(6,j%2?iris:ice,.038,k*.79,v=>[mid+i*1.69+v*1.04*sin(j*.35+t*3)*i,v*3.4,-.589+a*v])
-    }
+    const amp=.046*abs(sin(2*pi*t/.46))
+    prop('speaker',mid+i*1.87,.51,-.624,(.637+amp)*k,0,-i*.28)
+    for(let j=0;j<4;j++)fx.line(8,j%2?iris:ice,.021,k*.79,v=>[
+     mid+i*1.88+v*(.87*sin(j*.5+t*3)-.34)*i,v*3.28,-.62-.47*v])
+    if(u<.232)prop('neon',mid+i*1.83,1.892,-.15,.79*L(0,.031,.151,.224),-.076*i)
    }
-   for(let j=0;j<9;j++){
-    const v=frac(t*1.02+hash(j))
-    prop('beat',mid+(hash(j+1)-.5)*3.3,.49+1.92*v,.18*cos(j),.76*k*sin(pi*v),.181*sin(j+t*6))
+   const a=h.shoulder
+   for(const at of accents.solo){
+    if(at===accents.solo[0])continue
+    const v=range(u,at-.038,at+.079)
+    if(v<=0||v>=1)continue
+    for(let j=0;j<3;j++)fx.line(25,j?ice:ivory,.042-.009*j,sin(pi*v),f=>{
+     const b=(f-.5)*2.18
+     return [a.x+d*((.442+.312*v)*cos(b)-.319+j*.078),a.y+.447*sin(b),a.z+.115]
+    })
    }
-   tone(x,y+1.28,.487,1.521*k)
+   for(let j=0;j<7;j++){
+    const v=frac(t*.812+hash(j)),sx=mid+(j%2?1:-1)*(1.148+hash(j)*.807)
+    prop('beat',sx,.394+1.95*v,-.318,.422*k*sin(pi*v),.183*sin(j+t*6))
+   }
+   tone(x,y+1.28,.487,1.227*k)
    break
   }
   case 'buzzer':{
-   const k=L(0,.102,.738,.956),v=S(.21,.594),shot=range(u,.205,.588),ty=2.427
-   const nx=s.x1+.03*d
-   prop('rim',nx,ty,-.14,k,.012,-d*.42)
-   prop('banner',nx,ty+.951,-.144,.739*k)
-   const px=mix(r.x,nx,shot),py=mix(r.y+.12,ty+.031,shot)+1.55*arch(shot)-2.187*S(.589,.715)
-   prop('basket',px,py,.087,1.093*k,-t*14)
-   if(v>.01)fx.line(38,orange,.033,k*.84,w=>{
-    const j=w*shot
-    return [mix(s.x0+.19*d,nx,j),mix(s.y0+1.73,ty,j)+1.49*arch(j),-.17]
-   })
-   glow(px,py,-.15,.761,gold,k*.51)
-   if(u>.551)prop('score',nx-.97*d,ty+.47*B(.55,.92),.346,1.44*L(.557,.635,.764,.901),.132*d)
-   if(u>.624)fx.sparks(nx,ty,.084,gold,range(u,.62,.92),43,1.42)
+   const k=L(0,.105,.763,.921),shot=range(u,.205,.588),ty=2.63
+   const nx=s.x1+.768*d
+   prop('poll',nx,ty-.373,-.018,k,.017*cos(t*7),-d*.168)
+   const avoid=1-ramp(Math.hypot(r.x-h.head.x,r.y-h.head.y),.16,.46)
+   const flight=f=>[mix(r.x+d*(.103+.25*avoid),nx,f),mix(r.y+.133,ty+.044,f)+1.21*arch(f),mix(r.z,.061,f)]
+   const [px,py,pz]=flight(shot),change=S(.37,.498)
+   const ticket=L(.364,.492,.577,.621)
+   if(change<1)prop('basket',px,py,pz,1.049*k*(1-change),-t*11)
+   if(ticket)prop('ticket',px,py,pz,1.611*ticket,d*.51*(1-shot))
+   if(u>.205&&u<.647)fx.line(31,orange,.031,k*(1-S(.573,.647)),w=>flight(w*shot))
+   if(u>.354&&u<.562)fx.sparks(px,py,pz,gold,range(u,.354,.562),14,.411)
+   for(let i=0;i<s.bonus;i++){
+    const v=range(u,.602+.012*i,.717+.012*i)
+    if(v>0){
+     const a=sin(pi*v),tx=mix(nx,X,v)+d*(i-(s.bonus-1)*.5)*(.147+.47*a),h=ty-2.227*v+.43*a
+     prop('ticket',tx,h,.383+.16*sin(i*1.79),a*(i===4?1.371:1.09),d*(v*4.7+i*2.1))
+    }
+   }
+   if(u>.564)fx.sparks(nx,ty,.033,gold,range(u,.568,.845),28,1.05)
+   if(u>.597)prop('count'+s.bonus,nx-1.765*d,ty-.48+.199*B(.591,.948),.346,1.231*L(.596,.642,.761,.894),.108*d)
+   if(u>.706)fx.ring(X,.095,Z,1.233*S(.704,.862),gold,L(.702,.745,.784,.914),.031,.062)
    break
   }
   case 'coffee':{

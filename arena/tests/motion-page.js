@@ -53,6 +53,7 @@ function process(kind,n){
  if(kind==='air'){if(n===1)a.jump=true;if(n>10&&n<38)a[dir]=true;if(n===21)a.light=true}
  if(kind==='dash'){if([2,6,28,32].includes(n))a[n<10?dir:back]=true}
  if(kind==='charge')a.heavy=n<=30
+ if(kind==='shoulder'||kind==='tap')a.heavy=n<=(kind==='tap'?0:45)
 
  if(kind==='chain'&&[0,11,22].includes(n))a.light=true
  if(kind==='run'){if(n<28)a[dir]=true;else if(n>38&&n<79)a[back]=true}

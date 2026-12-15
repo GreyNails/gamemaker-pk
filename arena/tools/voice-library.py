@@ -48,7 +48,7 @@ doc = """# 次元擂台 · 配音分轨
 
 本包提供 92 条中文招式配音、30 条角色登场及实战台词、26 条英文报幕。每段为 24 kHz、16 位、单声道 WAV。文件名与游戏内编号一致，招式名称与台词见「台词表.csv」。
 
-三位新斗士有 11 条原声剪辑和 43 条参考合成配音。9 条原声来自项目提供的视频，包括诸葛亮「舌战群儒」的台词。KUN 的「你干嘛」剪自[你干嘛哎哟.WAV](https://github.com/r0ysue/TeslaLockChimeChineseFunClips/blob/a0343c56373e0d148e0969e18fec375091fca1c5/%E4%BD%A0%E5%B9%B2%E5%98%9B%E5%93%8E%E5%93%9F.WAV)，五五开的「伞兵一号，准备就绪」剪自[伞兵一号.WAV](https://github.com/r0ysue/TeslaLockChimeChineseFunClips/blob/a0343c56373e0d148e0969e18fec375091fca1c5/%E4%BC%9E%E5%85%B5%E4%B8%80%E5%8F%B7.WAV)。这三句均按原速播放，具体来源类型见台词表。
+三位新斗士有 15 条原声剪辑和 39 条参考合成配音。13 条原声来自项目提供的视频，包括诸葛亮「舌战群儒」「三顾茅庐」「马谡上山」和 KUN「连环靠」「空中投票」的台词。KUN 的「你干嘛」剪自[你干嘛哎哟.WAV](https://github.com/r0ysue/TeslaLockChimeChineseFunClips/blob/a0343c56373e0d148e0969e18fec375091fca1c5/%E4%BD%A0%E5%B9%B2%E5%98%9B%E5%93%8E%E5%93%9F.WAV)，五五开的「伞兵一号，准备就绪」剪自[伞兵一号.WAV](https://github.com/r0ysue/TeslaLockChimeChineseFunClips/blob/a0343c56373e0d148e0969e18fec375091fca1c5/%E4%BC%9E%E5%85%B5%E4%B8%80%E5%8F%B7.WAV)。这三句均按原速播放，具体来源类型见台词表。
 
 林黛玉和派大星分别参考 [央视网 1987 版《红楼梦》](https://tv.cctv.com/2009/12/27/VIDE1355623946576347.shtml) 和 [央视网《新海绵宝宝》](https://tv.cctv.com/2017/02/16/VIDENe66KMNgzQLeAHFMHIfo170216.shtml) 的人物对白。英文裁判与八神庵使用独立设计的声音。使用 [Qwen3-TTS](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base) 合成新台词，并做动态处理、均衡和混响。新合成的台词不代表原说话人的实际发言。
 

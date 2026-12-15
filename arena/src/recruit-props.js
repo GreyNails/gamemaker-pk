@@ -1,3 +1,4 @@
+import {spotlightProps} from './spotlight-props.js'
 // Painted labels are cached independently of the prop instances. All solids
 // use triangles in the fight scene so the same shelf also works in Canvas 2D.
 import {T,pi,tau,sin,cos,paint,panel,box,cyl,oval,ring,rod,add} from './art.js'
@@ -238,3 +239,4 @@ Object.assign(stagePieces,{basket:ball,rim,dial25:goalClock,repeat,disc,banner,
  muted:sign('MUTE','#1a234e','#61eeeb',.64,.24),chat:sign('666','#07183a','#84fff9',.54,.243),
  offline:sign('OFFLINE','#fff1d1','#dd3344',.975,.242),link:sign('ON AIR','#ffffed','#b91d44',.853,.27),
  score:sign('+3','#ffdd72','#181f3b',.49,.365),beat:sign('♪','#331c62','#e7cfff',.28,.345)})
+Object.assign(stagePieces,spotlightProps(label,sign))

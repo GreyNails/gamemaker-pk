@@ -23,7 +23,7 @@ function card(a,n){
  ctx.fillStyle='#fff1d9';ctx.font='900 38px "Noto Serif CJK SC",serif'
  ctx.fillText(a.name,46,674)
  ctx.textAlign='right';ctx.font='bold 20px "Noto Sans CJK SC",sans-serif'
- ctx.fillText(a.entry?'生命值 ≤ 50':(['J × 3','K　长按','L','→ ＋ L','↑ ＋ L','↓ ＋ L','U','','O','前 ＋ O','后 ＋ O','↑ ＋ O','↓ ＋ O','起跳后 O'][a.k]),1230,668)
+ ctx.fillText(a.entry?'生命值 ≤ 50':a.input||(['J × 3','K　长按','L','→ ＋ L','↑ ＋ L','↓ ＋ L','U','','O','前 ＋ O','后 ＋ O','↑ ＋ O','↓ ＋ O','起跳后 O'][a.k]),1230,668)
  ctx.font='bold 15px Arial';ctx.fillStyle='#f7dfaa'
  ctx.fillText(String(a.number).padStart(2,'0')+'    /    '+a.total,1230,633)
  ctx.shadowBlur=0
@@ -35,19 +35,32 @@ function card(a,n){
  const {acts,stageAct}=await import('../src/demonstration.js')
  // The original 53 chapters and the expansion are separate downloads.
  // Keep absolute chapter ids for the engine and local times for each MP4.
- const reel=acts.filter(a=>(a.c>=3)===!!process.env.RECRUITS)
+ const edits={
+  spotlight:[67,77,74,76,78,64,63,65,62],
+  signature:[62,75,91]
+ }
+ const cut=process.env.REEL_EDIT
+ if(cut&&!Object.hasOwn(edits,cut))throw Error('REEL_EDIT must be spotlight or signature')
+ const reel=cut?edits[cut].map(i=>acts[i]):acts.filter(a=>(a.c>=3)===!!process.env.RECRUITS)
  const events=[],times=[]
  let offset=0
  for(const a of reel){
   let n=0
   const {f,step}=stageAct(a,e=>events.push({at:(offset+n)/60,e}))
+  if(cut==='spotlight'){
+   if(a.c===4&&a.k===1)a.input='K  蓄力后松开'
+   if(a.extra?.id==='buzzer')a.input='起跳 O · 入箱再按 O'
+   if(a.extra?.id==='lanterns')a.input='对空 ↑ ＋ O'
+   if(a.extra?.id==='bag')a.input='对方格挡时 ↓ ＋ O'
+   if(a.extra?.id==='tipoff')a.input='对空 ↑ ＋ O'
+  }
   a.offset=offset;a.total=reel.length;a.number=times.length+1
   times.push([a.index,offset/60,a.fighter,a.name])
   for(n=1;n<a.frames;n++)step(n)
   if(!a.entry&&f.players[0].total===0)throw Error('Missed '+a.name)
   offset+=a.frames
  }
- if(!process.env.NOMETA)fs.writeFileSync(path.join(folder,'events.json'),JSON.stringify({events,duration:offset/60,fps}))
+ if(!process.env.NOMETA)fs.writeFileSync(path.join(folder,'events.json'),JSON.stringify({events,duration:offset/60,fps,cut}))
  if(!process.env.NOMETA)fs.writeFileSync(path.join(folder,'chapters.json'),JSON.stringify(times))
  console.log('frames',offset/stride,'duration',offset/60,'events',events.length)
  if(process.env.META)return

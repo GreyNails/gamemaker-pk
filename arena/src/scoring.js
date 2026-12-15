@@ -3,10 +3,10 @@
 const themes={
  fleet:['plume','tide','wood','gong'],gate:['hinge','qin','bamboo','hinge'],
  debate:['bamboo','flipPage','ink','gong'],lanterns:['chime','rise','glint','reed'],
- bag:['silk','buckle','coin','chime'],tripod:['plume','rush','ink','earth'],
- clock:['hat','slapBass','dribble','kick'],crossover:['dribble','sneaker','dribble','slapBass'],
- encore:['dial','staticZap','spring','continue'],tipoff:['sneaker','rise','dribble','iron'],
- solo:['hat','kick','slapBass','kick'],buzzer:['dribble','rush','iron','handBell'],
+ bag:['hinge','buckle','knocker','gong'],tripod:['plume','rush','earth','earth'],
+ clock:['hat','slapBass','dribble','kick'],crossover:['dribble','sneaker','peep','slapBass'],
+ encore:['dial','staticZap','spring','continue'],tipoff:['buckle','rise','elastic','iron'],
+ solo:['hat','kick','shoulder','kick'],buzzer:['dribble','rush','flipPage','till'],
  coffee:['porcelain','goop','foam','porcelain'],double:['clack','till','coin','continue'],
  disconnect:['login','staticZap','buckle','dial'],rocket:['handBell','rise','rush','thunder'],
  desk:['clack','piston','wood','splinter'],parachute:['login','silk','buckle','earth'],
@@ -62,7 +62,20 @@ export function featureSound(s,e,t){
    sound('pad',.033,mod*.791,.031)
   }
   if(id==='gate'||id==='lanterns')for(const [j,n] of [0,7,14,12,9,7,4].entries())sound(id==='gate'?'qin':'chime',.103,semis(n)*(id==='gate'?.83:1.19),.118+j*.188,pan+d*(j%2))
-  if(id==='clock'||id==='solo')for(let j=0;j<8;j++)sound(j%2?'hat':'kick',.096,1.09+(j%3)*.15,.08+j*.194,pan-d,d*1.43)
+  if(id==='solo'){
+   // The original dance excerpt carries its own beat.
+   sound('dribble',.105,.921,.307,pan,-d*1.4)
+   sound('sneaker',.116,.877,.658,pan,d*.44)
+  }
+  if(id==='bag'){
+   sound('hinge',.1,.82,.113)
+   sound('hinge',.162,1.22,3.179,pan,d)
+   sound('buckle',.092,.914,3.508,pan+d)
+  }
+  if(id==='tipoff')sound('spring',.108,.77,.232,pan,d*2)
+  if(id==='tripod')sound('tide',.095,1.113,.272,pan,d*2)
+  if(id==='buzzer')sound('glint',.096,1.391,1.289,pan,d)
+  if(id==='clock')for(let j=0;j<8;j++)sound(j%2?'hat':'kick',.096,1.09+(j%3)*.15,.08+j*.194,pan-d,d*1.43)
   if(id==='crossover')for(let j=0;j<4;j++)sound('dribble',.127,1.1-j*.058,.077+j*.287,pan+d*(j%2?1:-1))
   if(id==='encore')sound('dial',.107,.68,.641,pan+d,-d*3)
   if(id==='coffee')sound('goop',.127,.79,.282,pan,d)
@@ -83,6 +96,7 @@ export function featureSound(s,e,t){
   if(id==='council')sound('chain',.17,.724,.42)
   if(id==='quiz'){sound('handBell',.134,1.406,.426);sound('flipPage',.178,.94,.537,pan,d*1.93)}
  }else if(type==='rhythm'){
+  if(id==='buzzer')sound('coin',.132,1.38,.025,pan+d)
   sound('chime',.077,semis(4+which*2))
   sound('hat',.134,1.27,.011,pan+d)
  }else if(type==='propBeat'){
@@ -94,7 +108,13 @@ export function featureSound(s,e,t){
    sound('slapBass',.12,semis(n+7),.2917,pan+d,-d)
    if(which===1)sound('drum',.118,1.33,.146)
   }else{
-   sound(tone[2],.154,mod*semis(n-2),0,pan-d,d)
+   if(id==='bag')sound('knocker',.126,which?.817:1.188,.094,pan+d)
+   if(id==='lanterns'&&which===1){
+    sound('thud',.187,.713)
+    sound(e.saved?'glint':'goop',.118,e.saved?1.34:.788,.051)
+   }
+   if(id==='tripod'&&which===1)sound('splinter',.152,1.14,.046)
+   sound(tone[2],id==='debate'?.091:.154,mod*semis(n-2),0,pan-d,d)
    sound(['iron','bubble','leaf','bamboo','hat','clack'][e.c],.068,1.14+.13*which,.036,pan,d*.82)
    if(big)sound('piston',.128,.88,.016)
    if(id==='jelly')sound('staticZap',.133,mod*.713,.081)
@@ -111,7 +131,7 @@ export function featureSound(s,e,t){
   s.duck(t,.123,.41)
   // The seal lands on 人. Keep the bass impact in sync and leave the
   // final syllable some room above it. With no dialogue use the full hit.
-  const voicedSeal=id==='debate'&&s.speechLevel>0&&s.dialogue?.until>t
+  const voicedSeal=(id==='debate'||id==='bag')&&s.speechLevel>0&&s.dialogue?.until>t
   sound(tone[3],voicedSeal?.135:.27,mod)
   sound('sub',big?.336:.262,big?.857:1.003,.006,pan*.38)
   sound('thud',voicedSeal?.156:.223,mod*.966,.026)

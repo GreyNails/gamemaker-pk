@@ -5,6 +5,7 @@ import {Fight,tick} from '../src/fight.js'
 import {clock,meterLabel} from '../src/tactics.js'
 import {acts} from '../src/demonstration.js'
 import {cutButtons} from '../src/repertoire.js'
+import {ballotFrame,ballotWindow} from '../src/tricks.js'
 
 function setup(c,options={}){
  const log=[]
@@ -106,16 +107,38 @@ for(const [c,reach] of [[3,5.6],[4,3.4],[5,4.9]]){
   assert.equal(q.damage>0,offset<0,'ultimate range '+[c,d,offset])
  }
 }
-function special(id,{air=false,sudden=false,energy=20,guard=false,lift=1.6,dist}={}){
+// Reach is measured after the approach. Test both seats and guard heights.
+for(const d of [-1,1])for(const hold of [0,45]){
+ const reach=hold?2.18:1.84
+ for(const [gap,guard,down,damage] of [[1.09,false,false,true],[reach-.045,false,false,true],
+  [reach+.05,false,false,false],[1.58,true,false,false],[1.58,true,true,!!hold]]){
+  const {f,p,q,log}=setup(4)
+  p.dir=d;q.dir=-d;p.x=-d*gap*.5;q.x=-p.x
+  let contact
+  for(let i=0;i<91;i++){
+   f.update([{heavy:i<=hold},{guard,down}])
+   if(!contact&&q.damage)contact=Math.abs(p.x-q.x)
+  }
+  const landed=log.some(e=>e.type==='hit')
+  assert.equal(landed,damage,'shoulder '+[gap,d,hold,guard,down])
+  if(landed){
+   assert.equal(q.damage,hold?24:12)
+   assert(contact>=.78&&contact<1,'remote shoulder contact')
+  }
+  if(guard&&!landed)assert(log.some(e=>e.type==='block'))
+ }
+}
+function special(id,{air=false,sudden=false,energy=20,guard=false,lift=1.6,dist,plans=0,vote}={}){
  const a=acts.find(v=>v.extra?.id===id),k=a.k
  const {f,p,q,log}=setup(a.c,{sudden})
  p.x=-(dist??a.extra.span)/2;q.x=-p.x
- p.energy=energy;q.energy=40;p.damage=25
+ p.energy=energy;q.energy=40;p.damage=25;p.plans=plans
  if(air)Object.assign(q,{ground:-1,y:1.2,vy:5})
  if(k===13)Object.assign(p,{ground:-1,y:lift,vy:1})
  let old,first,shield
  for(let i=0;i<a.frames+15;i++){
   const cmd=i===0?{...cutButtons[k-8],trick:true,left:k===10,right:k===9}:{}
+  if(vote&&i)cmd.trick=vote(f.cut?f.cut.n+1:0)
   f.update([cmd,{guard}])
   if(f.cut&&!old){old=f.cut;shield=q.shield;first=[f.left,p.beatClock,p.comeback]}
   if(old&&!f.cut)break
@@ -141,6 +164,10 @@ function special(id,{air=false,sudden=false,energy=20,guard=false,lift=1.6,dist}
  assert.equal(special('lanterns',{air:true}).p.damage,18)
  assert.equal(special('lanterns',{air:true,sudden:true}).p.damage,25)
  assert.equal(special('bag',{guard:true}).wear,35)
+ assert.equal(special('bag',{guard:true}).p.plans,1)
+ assert.equal(special('bag',{guard:true,plans:2}).p.plans,2)
+ assert.equal(special('bag',{guard:false}).p.plans,0)
+ assert.equal(special('bag',{air:true}),null)
  assert.equal(special('tripod').q.tie,1.4)
  assert.equal(special('clock').p.beatClock,2.5)
  assert.equal(special('encore',{dist:1.13}),null)
@@ -149,7 +176,19 @@ function special(id,{air=false,sudden=false,energy=20,guard=false,lift=1.6,dist}
  assert.equal(special('tipoff',{air:true}).s.dmg-special('tipoff').s.dmg,5)
  assert.equal(special('solo',{guard:true}).s.dmg,12)
  assert.equal(special('solo',{air:true}),null)
- assert.equal(special('buzzer',{lift:2.25}).s.bonus,5)
+ const votes=vote=>special('buzzer',{lift:1.27,vote}).s
+ const base=votes()
+ assert.equal(base.bonus,3)
+ assert.equal(votes(()=>true).bonus,base.bonus,'holding does not count twice')
+ for(const offset of [-ballotWindow-1,-ballotWindow,0,ballotWindow,ballotWindow+1]){
+  const s=votes(n=>n===ballotFrame+offset),valid=Math.abs(offset)<=ballotWindow
+  assert.equal(!!s.voted,valid)
+  assert.equal(s.dmg,base.dmg+Number(valid))
+ }
+ assert.equal(votes(n=>n%2===1).bonus,4,'one extra vote per ticket')
+ const capped=special('buzzer',{lift:2.25,vote:n=>n===ballotFrame}).s
+ assert.equal(capped.bonus,5)
+ assert(!capped.voted)
  assert.equal(special('coffee').q.slow,2.2)
  assert.equal(special('double',{energy:19}).s.dmg,10)
  const doubled=special('double')

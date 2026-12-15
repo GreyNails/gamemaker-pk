@@ -272,6 +272,11 @@ function acting(p,s,v){
  }
  if(p.c===3){
   wind=w*(.57*sin(u*PI*4)+.43*hill(u,.42,.82))
+  if(id==='bag')fan=1-.79*w*(1-smooth(u,.567,.719))
+  if(id==='lanterns'&&s&&!s.air){
+   const dismay=hill(u,.384,.827)
+   body[0]+=15*dismay;body[9]-=.45*dismay;body[13]+=24*dismay
+  }
   if(id==='gate'){const pluck=sin(u*PI*18)*hill(u,.11,.53);body[9]+=.092*pluck*w;body[11]+=12*pluck*w}
  }
  if(p.c===4){
@@ -315,6 +320,7 @@ function receiving(p,s){
  // A flinch travels from the struck side across the spine into the head.
  let punch=0,drag=0,brake=0,whip=0,jolt=0
  for(const n of contactFrames(s)){
+  if(id==='solo'&&n===s.hits[0])continue
   const sec=(s.n-n)/60
   if(sec<0||sec>.71)continue
   punch+=hill(sec,0,.187)*Math.exp(-sec*2.1)
@@ -326,10 +332,32 @@ function receiving(p,s){
  switch(id){
   case 'gate':case 'crossover':head=19*b(.18,.59);tuck=b(.33,.7);sprawl=b(.62,.91);break
   case 'fleet':case 'coffee':sprawl=b(.17,.81);open=.81*b(.46,.84);back=punch;head=14*h;break
-  case 'debate':case 'bag':cover=b(.13,.72);tuck=.71*cover;open=b(.65,.92);shock=.48*b(.218,.72);break
+  case 'bag':{
+   // Each visitor reaches for the knocker before the door strikes back.
+   const ask=b(.03,.212)+b(.276,.465)+b(.583,.778)
+   body[0]+=11*ask;body[5]+=(.12-body[5])*ask
+   body[6]+=(-.119-body[6])*ask;body[7]+=(.91-body[7])*ask
+   cover=.46*b(.18,.323)+.64*b(.437,.558);back=punch;sprawl=b(.713,.947);head=8*ask
+   break
+  }
+  case 'debate':cover=b(.13,.72);tuck=.71*cover;open=b(.65,.92);shock=.48*b(.218,.72);break
   case 'lanterns':case 'rocket':case 'tipoff':open=b(.04,.57);fold=b(.48,.83);tuck=b(.64,.89);head=-12*open;break
-  case 'tripod':case 'parachute':cover=b(.051,.67);head=-17*cover;fold=b(.61,.96);back=.32*punch;break
-  case 'clock':case 'solo':sprawl=.77*b(.19,.84);open=b(.68,.97);back=.83*punch;head=11*h;break
+  case 'tripod':sprawl=b(.143,.639);head=18*b(.328,.677);tuck=.47*b(.482,.74);fold=b(.672,.939);break
+  case 'parachute':cover=b(.051,.67);head=-17*cover;fold=b(.61,.96);back=.32*punch;break
+  case 'clock':sprawl=.77*b(.19,.84);open=b(.68,.97);back=.83*punch;head=11*h;break
+  case 'solo':{
+   // Pull the guard back to the chest as the leading shoulder enters.
+   // The heel flick is a cue for the dancer, not a blow to the opponent.
+   const brace=(r(.123,.238)-r(.707,.785))*(1-.67*punch)
+   for(const i of [5,8]){
+    body[i]+=(.064-body[i])*brace
+    body[i+1]+=((i===5?.046:-.128)-body[i+1])*brace
+    body[i+2]+=(.325-body[i+2])*brace
+   }
+   sprawl=.76*b(.273,.503)+.63*b(.686,.886)
+   open=b(.699,.956);back=.7*punch;head=13*b(.13,.272)+8*h
+   break
+  }
   case 'encore':case 'disconnect':tuck=b(.22,.412);back=b(.45,.76);shock=.48*b(.41,.7);sprawl=.73*b(.63,.88);break
   case 'buzzer':head=-22*b(.166,.63);cover=b(.35,.707);sprawl=b(.663,.893);break
   case 'double':case 'desk':shock=.62*b(.21,.75);tuck=.8*b(.25,.73);back=punch;sprawl=b(.63,.944);break

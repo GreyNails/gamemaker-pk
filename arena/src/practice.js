@@ -52,10 +52,10 @@ export function practice(panel,view,sound,current,alternate,mirrored,changeSide,
    b.textContent=aerial?['←','起跳',key,'','→'][j]:(j===2?'':pad[j]+' + ')+key
   }
   const prompt=(way<0?'':keys[way]+' + ')+key+'　 /　 '+arrow+'RT'
-  const tip={riff:'命中后跟着三个圆环，松开再按奇招',screen:'对手会出拳，抓住机会绕到背后',
+  const tip={bag:'陪练会举盾，第三次敲门得一计',solo:'贴身破防，起跳能避开',lanterns:'趁陪练起跳，收回主灯续命',riff:'命中后跟着三个圆环，松开再按奇招',screen:'对手会出拳，抓住机会绕到背后',
    salon:'对手会举盾，试试直接给他剪刘海',luna:'对手会跳起，对空命中再加 5 点'}[act.extra.id]
   if(aerial){
-   instruction(keys[4]+' → '+key+'　 /　 A → RT',act.extra.id==='quiz'?'先跳起再按奇招，出题后用左右方向代答':'先起跳，到空中再按奇招。也可以点下方按钮')
+   instruction(keys[4]+' → '+key+'　 /　 A → RT',act.extra.id==='buzzer'?'离地按奇招，松开后等球入箱再按一次补票':act.extra.id==='quiz'?'先跳起再按奇招，出题后用左右方向代答':'先起跳，到空中再按奇招。也可以点下方按钮')
   }else instruction(prompt,options[act.k-8]+'出招　·　'+(tip||'用键盘、手柄，或点下方组合键'))
   view.reset();view.draw(attempt.f,tick)
  }
@@ -89,7 +89,7 @@ export function practice(panel,view,sound,current,alternate,mirrored,changeSide,
   if(attempt.started&&mode==='ready'){
    mode='active';el.className='active'
   }
-  el.classList.toggle('rhythm',clip.cut?.a.id==='riff')
+  el.classList.toggle('rhythm',['riff','buzzer'].includes(clip.cut?.a.id))
   el.classList.toggle('answer',!!clip.cut?.quiz)
   if(!attempt.started&&current().k===13){
    const air=clip.players[0].ground<0

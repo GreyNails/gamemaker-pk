@@ -24,6 +24,7 @@ export function contactFrames(s){
 }
 // Coordinates below are in metres, always measured from the caster towards
 // their opponent. XY, depth and body roll run on different curves.
+export const summit=u=>1.48*(step(u,.106,.413)-step(u,.557,.709))
 export function placePair(f,s){
  const {a,d,x0,x1,y0,y1,u,powered}=s,p=f.players[s.i],q=f.players[s.j]
  const range=abs(x1-x0)
@@ -45,12 +46,14 @@ export function placePair(f,s){
    turn=-PI*L(.307,.587);spin=PI*L(.447,.709)
    h+=.29*shock(.192)+.73*B(.701,.955);roll=.49*B(.7,.957)
    break
-  case 'debate':
+  case 'debate':{
+   const [one,two,three,four,seal]=accents.debate
    x=-.26*B(0,.48)+.43*L(.511,.76)
-   j=space(2.6)+.16*shock(.221)+.18*shock(.385)+.29*shock(.558)+1.28*E(.74,.949)
-   h+=.2*B(.22,.39)+.36*B(.391,.56)+.53*B(.562,.74)+.32*B(.745,.95)
-   roll=.21*sin(PI*8*u)*B(.19,.92)
+   j=space(2.6)+.11*shock(one)+.16*shock(two)+.19*shock(three)+.23*shock(four)+1.28*E(seal,.949)
+   h+=.093*B(one,two)+.274*B(two,.414)+.186*B(three,four)+.33*B(four,seal)+.65*B(seal,.95)
+   roll=-.19*B(one,two)+.22*B(two,.414)-.26*B(three,four)+.29*B(four,seal)-.48*B(seal,.95)
    break
+  }
   case 'lanterns':
    x=.38*L(.017,.271)-.39*B(.27,.71);y=.225*B(.17,.69)
    j=space(1.86)+.57*E(.699,.972)
@@ -58,15 +61,17 @@ export function placePair(f,s){
    spin=2*PI*L(.204,.699);roll=.41*B(.195,.66)
    break
   case 'bag':
-   x=-.28*B(.022,.456)+.34*E(.531,.726);j=space(1.52)+.21*shock(.245)+.34*shock(.477)+1.25*E(.692,.982)
-   h+=.23*B(.246,.474)+.49*B(.477,.69)+.845*B(.69,.974)
-   roll=-.49*B(.475,.691)-.53*B(.693,.961)
+   // Two closed-door refusals, then the answer and an open-door launch.
+   x=-.22*L(0,.096)+.46*L(.609,.739)
+   j=space(1.57)-.35*B(.057,.167)+.4*B(.16,.333)-.35*B(.331,.422)+.4*B(.418,.607)-.32*B(.61,.735)+1.44*E(.738,.941)
+   h+=.21*B(.16,.296)+.29*B(.417,.575)+.93*B(.739,.946)
+   roll=-.34*B(.16,.301)-.42*B(.418,.588)-.78*B(.739,.951)
    break
   case 'tripod':
-   x=.48*L(.39,.67);y=y0*(pull-L(.38,.675))+.412*B(.032,.57)
-   j=space(2.31)+.34*B(.239,.463)-.3*B(.464,.673)+.31*E(.671,.918)
-   h+=.21*B(.237,.46)+.47*B(.465,.668)+.09*B(.68,.776)
-   roll=.35*B(.24,.46)-.32*B(.46,.67)
+   x=.28*L(.46,.74);y=y0*(pull-L(.26,.592))+.32*B(.011,.43)
+   j=space(2.43)+.11*shock(.232)+.09*shock(.521)+.31*E(.711,.924)
+   h+=summit(u)+.27*B(.711,.902)
+   roll=.18*B(.232,.41)-.29*B(.522,.703)+.24*B(.709,.878)
    break
   case 'clock':
    x=.21*L(0,.216)+.57*E(.54,.731);z=.32*B(.135,.634)
@@ -76,8 +81,8 @@ export function placePair(f,s){
    roll=-.5*B(.732,.979)
    break
   case 'crossover':
-   x=.44*L(.03,.2)+(range+.66)*L(.25,.626);z=.94*B(.183,.65);angle=-.18*B(.2,.585)
-   j=range-.15*L(.161,.374)-1.54*E(.69,.935);v=-.32*B(.193,.661)
+   x=.44*L(.03,.2)+(range+.66)*L(.25,.626);z=-1.03*B(.183,.65);angle=-.15*B(.2,.585)
+   j=range-.15*L(.161,.374)-1.54*E(.69,.935);v=.062*B(.193,.661)
    turn=-PI*L(.421,.676);spin=PI*L(.447,.69)
    h+=.21*B(.458,.685)+.56*B(.693,.942);roll=.47*B(.69,.937)
    break
@@ -88,17 +93,17 @@ export function placePair(f,s){
    roll=-.33*B(.207,.423)+.39*B(.426,.687)
    break
   case 'tipoff':
-   x=.71*L(.069,.402)-.41*L(.694,.927);y=1.52*B(.111,.744)
-   j=space(1.85)+1.19*E(.681,.947)
-   h=y1*(1-L(.036,.33))+2.09*B(.093,.684)+.48*B(.687,.93)
-   roll=-.53*B(.209,.654)+.44*B(.68,.914)
+   x=.39*L(.079,.323)-.29*B(.33,.56);y=.34*B(.294,.611)
+   j=space(1.62)+.64*L(.306,.484)+1.07*E(.682,.95)
+   h=y1*(1-L(.04,.265))+.26*B(.036,.247)+2.61*B(.27,.681)+.49*B(.685,.936)
+   roll=-.47*B(.32,.599)+.41*B(.683,.921)
    break
   case 'solo':
-   x=.26*B(.145,.318)-.25*B(.321,.491)+.41*E(.507,.71)
-   y=.15*B(.171,.33)+.21*B(.33,.492)+.37*B(.493,.703)
-   turn=-2*PI*L(.488,.716);j=space(1.42)+.99*E(.703,.96)
-   h+=.22*B(.18,.33)+.32*B(.33,.49)+.44*B(.49,.707)+1.09*B(.71,.972)
-   roll=-.44*B(.71,.95)
+   x=.137*L(.112,.263)+.339*L(.595,.692)
+   v=-.267*(L(.133,.267)-L(.719,.898))
+   j=space(1.027)+.16*shock(.279)+.21*shock(.431)+.317*L(.462,.582)+1.73*E(.706,.964)
+   h+=.104*B(.279,.428)+.19*B(.431,.608)+1.03*B(.707,.978)
+   roll=-.21*B(.268,.42)-.26*B(.428,.58)-.73*B(.708,.951)
    break
   case 'buzzer':
    x=-.52*B(.031,.51)+1.31*L(.51,.723)
@@ -283,7 +288,9 @@ export function placePair(f,s){
  const shift=clamp(x0,-limit-min(d*x,d*j),limit-max(d*x,d*j))
  p.x=shift+d*x;q.x=shift+d*j
  p.y=y+y0*(1-pull);q.y=max(0,h)
- p.ground=p.y>.008?-1:0;q.ground=q.y>.008?-1:0
+ p.ground=p.y>.008?-1:0
+ // The rising terrace is a moving surface for the victim's leg solver.
+ q.ground=q.y>.008&&!(a.id==='tripod'&&u>=.213&&u<.71)?-1:0
  Object.assign(p.cue,{z,spin:turn*d,roll:angle})
  Object.assign(q.cue,{z:v,spin:spin*d,roll:roll*d})
  p.t=q.t=s.t

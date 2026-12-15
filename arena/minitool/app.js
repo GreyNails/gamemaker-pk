@@ -5,7 +5,7 @@ import {tick} from '../src/fight.js'
 import {stages,roster,clamp} from '../src/data.js'
 import {acts,stageAct} from '../src/demonstration.js'
 import {trial} from '../src/drill.js'
-import {examStart,examEnd} from '../src/tricks.js'
+import {examStart,examEnd,ballotFrame,ballotWindow} from '../src/tricks.js'
 import {StageView} from '../src/scene.js'
 import {Controls} from './pad.js'
 import {battleCard,saveCard} from './report.js'
@@ -359,13 +359,20 @@ function hud(){
     ui.el.classList.toggle('danger',life<24)
     ui.el.classList.toggle('charged',p.energy>=100)
     if(ui.ult)ui.ult.classList.toggle('charged',p.energy>=100)
-    if(ui.cd)text(ui.cd,p.trickCD>.03?p.trickCD.toFixed(1):'')
+    if(ui.cd){
+      const s=f.cut,box=s?.a.id==='buzzer'&&s.i===i
+      const open=box&&!s.voted&&s.bonus<5&&Math.abs(s.n-ballotFrame)<=ballotWindow
+      ui.cd.parentElement.classList.toggle('vote',!!open)
+      text(ui.cd,box?'':p.trickCD>.03?p.trickCD.toFixed(1):'')
+    }
   }
   if(mode==='try'){
     text(info,lesson.act.name)
     text(round,'练习')
     text(l,ui.commands[lesson.act.k])
-    text(r,lesson.demo.started?'判定中':'按提示出招')
+    const s=f.cut
+    const vote=s?.a.id==='buzzer'?(s.voted?'补票成功':s.bonus===5?'已满五票':s.n<ballotFrame-ballotWindow?'松开奇招':s.n<=ballotFrame+ballotWindow?'再按奇招补票':'投票结束'):''
+    text(r,vote||(lesson.demo.started?'判定中':'按提示出招'))
   }else if(match.lab){
     const rep=f.report
     text(round,'训练')

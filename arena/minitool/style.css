@@ -496,3 +496,5 @@ h1,h2,h3,strong{font-weight:700}
  .pick .bio p{line-height:1.29}
  .pick .choices{gap:4px}
 }
+
+.game .cmd.trick.vote{color:#291703;background:#ffdd81;border-color:#fff8c2;box-shadow:0 0 0 3px #ffb24899,0 0 18px #ffe694}

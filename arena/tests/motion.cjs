@@ -30,6 +30,10 @@ const roll=[
  ...[0,1,2,3,4,5].map(c=>['willow',[2,c,0,3,c===1?2:1],[244,272,304,322,329,344,392,455,462,485,550]]),
  ...[0,1,2,3,4,5].map(c=>['air',[c,0,0,3],[4,12,16,26,35,42,50,59]]),
  ...[0,1,2,3,4,5].map(c=>['dash',[c,0,0,3],[4,8,12,14,18,21,26,33,42,53]]),
+ ...[-1,1].flatMap(d=>[
+  ['shoulder',[4,0,0,2.05,1,d],[4,8,15,19,22,30,34,41,45,51,57,61,62,70,82,94,105]],
+  ['tap',[4,0,0,1.62,1,d],[2,5,8,11,12,18,25,35,44]]
+ ]),
  ...[3,4,5].flatMap(c=>[
   ['run',[c,0,0,4],[0,4,7,12,19,26,32,40,47,53,61,69,74,80]],
   ['ko',[0,c,1,1.08,1,-1],[24,36,44,51,59,75,102]],
@@ -114,6 +118,33 @@ function skating(all){
     }
    }
    const last=all.at(-1)
+   if(kind==='shoulder'||kind==='tap'){
+    const sign=init[5],charge=kind==='shoulder'
+    const contact=all.find(frame=>frame.damage)
+    assert(contact&&contact.damage===(charge?24:12))
+    assert(Math.abs(contact.x[0]-contact.x[1])<.88,'shoulder out of reach')
+    const a=contact.a
+    const wrist=Math.max(sign*a.left[0],sign*a.right[0])
+    assert(sign*a.shoulder[0]-wrist>.136,'wrist overtook shoulder')
+    if(charge){
+     const joint=side=>Object.keys(a).find(k=>k.endsWith(side+'Foot'))
+     const leg=joint(sign===1?'Right':'Left')
+     for(const {a} of all.slice(6,13)){
+      assert(dist(a.left,a.right)>.26,'palms crossed during the turn')
+      for(const hand of [a.left,a.right])assert(dist(hand,a.head)>.16,'hand too close to face')
+     }
+     assert(all[15].a[leg][1]-all[22].a[leg][1]>.42,'missing heel flick')
+     assert(Math.abs(all[26].a[joint('Left')][0]-all[26].a[joint('Right')][0])>.87,'stance too narrow')
+     for(const side of ['Left','Right']){
+      const boot=joint(side)
+      for(const s of all.slice(22,46))assert(dist(s.a[boot],all[22].a[boot])<.004,'sliding on charge')
+     }
+     const hips=Object.keys(a).find(k=>k.endsWith('Hips'))
+     assert(all[36].a[hips][1]-all[30].a[hips][1]>.12,'missing hip dip')
+     assert(all[36].a.head[1]-all[30].a.head[1]>.23,'missing rise on the second beat')
+     assert(sign*(all[34].a.shoulder[0]-all[30].a.shoulder[0])>.19,'missing shoulder pop')
+    }
+   }
    if(kind==='run'){console.log('Run',init[0],init[4]||1);skating(all)}
    if(['throwko','ko','willow'].includes(kind)){
     assert(last.def&&last.states[1]==='down'&&last.down!=null)
