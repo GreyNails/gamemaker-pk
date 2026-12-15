@@ -78,7 +78,7 @@ function applyOptions(){
     if(quality&&view.web.software){
       quality.disabled=true
       quality.setAttribute('aria-checked','false')
-      text($('.config .note'),'本设备使用兼容画质，场景与光效已简化。内置语音为合成配音。')
+      text($('.config .note'),'本设备使用兼容画质，场景与光效已简化。原声剪辑与合成配音。')
     }
   }
   refresh=true

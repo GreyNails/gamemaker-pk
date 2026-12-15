@@ -4,7 +4,7 @@ import {T} from './art.js'
 // The second sample trails the first, so a cuff continues moving after a stop.
 export function fabricSolver(bones,pivot){
  const joints=['RightSleeve','LeftSleeve','Hips','Hips'].map((name,i)=>({
-  node:bones[name]||bones.Hips,origin:new T.Vector3(i>1?(i===2?-.12:.12):0,0,0),
+  node:bones[name]||bones[name.replace('Sleeve','ForeArm')]||bones.Hips,origin:new T.Vector3(i>1?(i===2?-.12:.12):0,0,0),
   at:new T.Vector3(),near:new T.Vector3(),end:new T.Vector3(),
   v1:new T.Vector3(),v2:new T.Vector3()
  }))

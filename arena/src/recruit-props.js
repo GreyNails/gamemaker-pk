@@ -123,9 +123,9 @@ export const stagePieces={edict:scroll,ship:paperShip,ox,lantern,gate,lute,pouch
  truth:sign('服','#ffffd9','#c33922',.47,.55)}
 
 function ball(g){
- oval(g,'#ff721c',0,0,0,.203)
- for(let j=0;j<3;j++)ring(g,black,0,0,0,.201,.006).rotation.y=j*pi/3
- ring(g,black,0,0,0,.202,.006,true)
+ oval(g,'#ff721c',0,0,0,.138)
+ for(let j=0;j<3;j++)ring(g,black,0,0,0,.137,.004).rotation.y=j*pi/3
+ ring(g,black,0,0,0,.137,.004,true)
 }
 function rim(g){
  box(g,'#27486b',0,.426,-.412,1.437,.827,.087,.026)

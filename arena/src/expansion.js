@@ -1,15 +1,15 @@
 // Append-only slots. The id is shared by the match, inputs, audio, and replay URL.
-// The two coaches have static Meshy cards and their own original playable mascots.
+// UI aliases are independent of asset URLs, saves and move IDs.
 export const strategic=3, courtAce=4, streamer=5
 export const recruits=[
  {id:'zhuge',name:'诸葛亮',en:'ZHUGE LIANG',role:'布阵',color:'#83f7cf',mass:1.04,speed:4.92,jump:10.9,h:1.93,
   passive:'运筹帷幄',tip:'羽书命中获得一计，最多两计。两计时用重击命中，追加 5 点并封招 1.2 秒。对手可以跳过羽书。',
   moves:['羽扇点兵','长袖定军','羽书飞传','木牛流马','孔明灯','八阵图','万事俱备，只欠东风']},
- {id:'cai',name:'蔡徐坤',en:'CAI XUKUN',role:'节奏',color:'#ffab55',mass:.97,speed:5.69,jump:12.45,h:1.73,
-  avatar:'篮球精灵',passive:'练习时长',tip:'篮球精灵出战。累计 2.5 秒获得一次聚光，下一次轻击、重击或技能命中追加 4 点。对手可通过格挡拖住节奏。',
+ {id:'cai',name:'KUN',en:'KUN',role:'节奏',color:'#ffab55',mass:.97,speed:5.69,jump:12.45,h:1.84,
+  passive:'练习时长',tip:'累计 2.5 秒获得一次聚光，下一次轻击、重击或技能命中追加 4 点。对手可通过格挡拖住节奏。',
   moves:['交叉运球','铁山靠','击地传球','背后换手','空接起飞','胯下急停','唱跳说唱篮球']},
- {id:'lu',name:'卢本伟',en:'LU BENWEI',role:'逆转',color:'#73c8ff',mass:1.12,speed:5.08,jump:10.85,h:1.68,
-  avatar:'直播机甲',passive:'五五开',tip:'直播机甲出战。生命落后 15 点以上时，重击命中回 5 点生命、加 5 点能量，冷却 5 秒。加时赛禁用回血。',
+ {id:'lu',name:'五五开',en:'WU WU KAI',role:'逆转',color:'#73c8ff',mass:1.12,speed:5.08,jump:10.85,h:1.78,
+  passive:'五五开',tip:'生命落后 15 点以上时，重击命中回 5 点生命、加 5 点能量，冷却 5 秒。加时赛禁用回血。',
   moves:['机械键盘三连','拍桌警告','弹幕穿屏','闪现进场','起飞咯','一键静音','十七张牌，你能秒我？']}
 ]
 export const newDetails=[
@@ -44,15 +44,15 @@ export const newCuts=[
  ]
 ]
 export const newLines={
- zhuge:['点兵！','定军！','羽书飞传！','出发！','点亮孔明灯！','布阵。','万事俱备，只欠东风！','',
-   '多谢送来的好招。','城门大开，请。','诸位，听我一言！','七星不熄，借寿七日。','别急，里头还有一个。','天下三分，你接哪一份？'],
- cai:['好球！','看我铁山靠！','传你！','换手！','起跳！','急停！','唱，跳，说唱，篮球！','',
+ zhuge:['点兵！','定军！','羽书飞传！','出发！','孔明灯，起！','布阵。','万事俱备，只欠东风！','',
+   '多谢送来的好招。','城门大开，请。','请诸位静听！','七星不熄，借寿七日。','别急，里头还有一个。','天下三分，你接哪一份？'],
+ cai:['好球！','看我铁山靠！','传你！','换手！','起跳！','急停！','唱、跳、Rap、篮球！','',
    '练习时长，两年半！','看球，球拐弯了！','你干嘛？回放一下！','这球我接了！','地板也得跟着跳！','压哨三分，进啦！'],
- lu:['疯狂连点！','拍桌！','弹幕走起！','闪现！','起飞！','静音！','十七张牌，你能秒我？','',
+ lu:['连点！','拍桌！','弹幕走起！','闪现！','起飞！','静音！','十七张牌，你能秒我？','',
    '给阿姨倒一杯卡布奇诺！','反手一个超级加倍！','谁拔了我网线？','感谢送来的火箭！','这张桌子有问题！','伞兵一号，准备就绪！']
 }
 export const newCalls={
- zhuge:{select:'且看这一局。',throw:'请回。',win:'略施小计。',break:'变阵！',parry:'早有准备。'},
- cai:{select:'篮球精灵，上场！',throw:'走你！',win:'好球，收工！',break:'换拍！',parry:'踩准了！'},
- lu:{select:'直播机甲，开机！',throw:'下去吧！',win:'这局拿下！',break:'重连！',parry:'我预判了！'}
+ zhuge:{select:'我有一言。',throw:'请回。',win:'略施小计。',break:'住口！',parry:'早有准备。'},
+ cai:{select:'全民制作人们，大家好！',throw:'走你！',win:'好球，收工！',break:'换拍！',parry:'踩准了！'},
+ lu:{select:'五五开，上场！',throw:'下去吧！',win:'漂亮！',break:'重新连接！',parry:'我预判了！'}
 }

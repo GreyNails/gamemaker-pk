@@ -1,16 +1,17 @@
+import {voiceSource} from './voice-sources.js'
 // Recording changes are local to the current browser profile and origin.
 import {replaceRecording,hasRecording,recording} from './voice.js'
 import {lines} from './repertoire.js'
 export function booth(panel,sound,view,current,pause){
  const doc=document.createElement('dialog')
  doc.id='booth'
- doc.innerHTML='<form method="dialog"><button aria-label="关闭">×</button></form><small>VOICE　/　LOCAL</small><h3></h3><p id="script"></p><div id="toggleLine"><label><input type="checkbox" id="speech">招式配音</label><label><input type="checkbox" id="caption">字幕</label></div><p id="takeState" aria-live="polite"></p><div class="audioRow"><button id="testTake">试听</button><button id="loadTake">替换录音</button><button id="restoreTake">恢复内置</button></div><input type="file" id="inputTake" accept="audio/*,.wav,.mp3,.ogg,.m4a,.flac" hidden><p class="tip">内置台词为合成配音。选择这招的录音即可在试演和实战中使用。音频只保存在本机浏览器。换用录音后，原台词字幕自动隐藏。</p>'
+ doc.innerHTML='<form method="dialog"><button aria-label="关闭">×</button></form><small>VOICE　/　LOCAL</small><h3></h3><p id="script"></p><div id="toggleLine"><label><input type="checkbox" id="speech">招式配音</label><label><input type="checkbox" id="caption">字幕</label></div><p id="takeState" aria-live="polite"></p><div class="audioRow"><button id="testTake">试听</button><button id="loadTake">替换录音</button><button id="restoreTake">恢复内置</button></div><input type="file" id="inputTake" accept="audio/*,.wav,.mp3,.ogg,.m4a,.flac" hidden><p class="tip">选择这招的录音即可在试演和实战中使用。音频只保存在本机浏览器。换用录音后，原台词字幕自动隐藏。</p>'
  panel.append(doc)
  const el=s=>doc.querySelector(s)
  const key=()=>current().id+'-'+current().k
  const state=(message='')=>{
   const custom=hasRecording(key())
-  el('#takeState').textContent=message||(custom?'当前使用本地录音':'当前使用内置合成配音')
+  el('#takeState').textContent=message||(custom?'当前使用本地录音':'当前使用内置'+voiceSource(key()))
   el('#restoreTake').disabled=!custom
   el('#script').textContent=custom?'已替换此招的配音':'「'+lines[current().id][current().k]+'」'
  }

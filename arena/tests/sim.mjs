@@ -26,6 +26,7 @@ function assertWorld(f){
 }
 assert.equal(defaults.length,2)
 assert.deepEqual(roster.map(c=>c.id),['iori','star','lin','zhuge','cai','lu'])
+assert.deepEqual(roster.slice(4).map(c=>c.name),['KUN','五五开'])
 assert.equal(LENGTH,456)
 near(LENGTH*tick,7.60)
 assert.deepEqual(cues.map(([frame])=>frame),[0,30,81,130,164,239,266,326,361])

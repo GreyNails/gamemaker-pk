@@ -1,3 +1,4 @@
+import {voiceSource} from './voice-sources.js'
 import {recording,loadRecordings,replaceRecording,hasRecording} from './voice.js'
 import {calls,entrances} from './calls.js'
 import {lines} from './repertoire.js'
@@ -10,9 +11,9 @@ const cast={
  star:['派大星','央视普通话版对白参考','12'],
  star2:['肌肉形态','派大星 · 变身后','13'],
  iori:['八神庵','冷声短句 · 中文','select'],
- zhuge:['诸葛亮','儒雅低声 · 中文','6'],
- cai:['蔡徐坤','篮球精灵 · 合成角色声','8'],
- lu:['卢本伟','直播机甲 · 合成角色声','8'],
+ zhuge:['诸葛亮','阵前对白 · 原声与合成配音','6'],
+ cai:['KUN','练习生 · 原声与合成配音','8'],
+ lu:['五五开','直播 · 原声与合成配音','8'],
  ref:['英文裁判','擂台报幕 · 英文','fight']
 }
 const ids=Object.keys(cast)
@@ -49,7 +50,7 @@ export class ListeningRoom{
         <span id="takeNote" role="status"></span></div>
     </section>
     <div class="takeTable" aria-label="台词列表">${this.rows.map(row).join('')}</div></section>
-    <div class="recordCaption"><span>内置台词为合成演绎。替换的录音仅保存在本机浏览器。</span><button data-do="options">声音设置</button></div>`,'library')
+    <div class="recordCaption"><span>替换的录音仅保存在本机浏览器。</span><button data-do="options">声音设置</button></div>`,'library')
   this.list=[...this.modal.querySelectorAll('.recordLine')]
   this.modal.querySelector('#recordFile').onchange=e=>{
    const file=e.target.files?.[0]
@@ -90,7 +91,7 @@ export class ListeningRoom{
   if(!ctx)return
   const buf=this.buf=recording(ctx,this.key,this.cache)
   const own=hasRecording(this.key)
-  this.modal.querySelector('#takeNote').textContent=(own?'本地录音':'内置合成')+'　·　'+buf.duration.toFixed(2)+' 秒'
+  this.modal.querySelector('#takeNote').textContent=(own?'本地录音':'内置'+voiceSource(this.key))+'　·　'+buf.duration.toFixed(2)+' 秒'
   this.modal.querySelector('[data-do="recordRestore"]').disabled=!own
   const samples=buf.getChannelData(0)
   this.bars=Array.from({length:92},(_,i)=>{

@@ -35,7 +35,7 @@ if not audio.exists():
 with wave.open(str(audio),'rb') as f:
     assert abs(f.getnframes()/f.getframerate()-seconds) < .001 and f.getnchannels() == 2
 assert all((folder/f'frame-{i:05}.jpg').stat().st_size > 1000 for i in range(offset, offset+frames))
-meta = [';FFMETADATA1','title=次元擂台 · '+('诸葛亮、篮球精灵与直播机甲' if expansion else '奇招六式' if opt.new else '首发阵容试演')]
+meta = [';FFMETADATA1','title=次元擂台 · '+('诸葛亮、KUN 与五五开' if expansion else '奇招六式' if opt.new else '首发阵容试演')]
 starts = [round(c[1]*fps)-offset for c in cuts]+[frames]
 keys = ','.join(f'{frame/fps:.7f}' for frame in starts[:-1])
 for i, (_,start,hero,skill) in enumerate(cuts):

@@ -9,9 +9,9 @@ export const menus=web=>[
  ['solo','单人对战','ARCADE'],['pair','双人对战','VERSUS'],['lab','训练道场','TRAINING'],
  ['preview','招式试演','MOVES'],...(web?[['theatre','放映厅','CINEMA']]:[]),['options','设置','OPTIONS']
 ]
-const nameList=['短打连击','重装压制','控场反击','羽书布阵','篮球精灵','直播机甲']
+const nameList=['短打连击','重装压制','控场反击','羽书布阵','运球变向','牌局逆转']
 const accent=['#87dbfb','#ff8f69']
-const bios=['贴身追击　·　紫印引爆','半血觉醒　·　反转方向','落点埋伏　·　扇风反制','飞书积计　·　羽扇封招','篮球精灵　·　节奏强化','直播机甲　·　逆风回血']
+const bios=['贴身追击　·　紫印引爆','半血觉醒　·　反转方向','落点埋伏　·　扇风反制','飞书积计　·　羽扇封招','运球变向　·　节奏强化','牌局逆转　·　逆风回血']
 const line=`<svg class="filigree" viewBox="0 0 240 11" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6H97L105 2H116L120 6L124 2H135L143 6H240M100 6H111L115 9H125L129 6H140" fill="none" stroke="currentColor"/><path d="M116 5.5L120 1.5L124 5.5L120 9.5Z" fill="currentColor"/></svg>`
 export const sigil=`<svg viewBox="0 0 120 120" class="eclipseSeal" aria-hidden="true" fill="none" stroke="currentColor">
  <circle cx="60" cy="60" r="50" opacity=".46"/><circle cx="60" cy="60" r="44" stroke-width=".8"/>

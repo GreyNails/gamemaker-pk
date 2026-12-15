@@ -370,7 +370,7 @@ export function makeRig(c,i,obj,pivot,root,b,capsules,gravity,prop){
    const out=pose[a],height=pose[a+1],depth=pose[a+2]
    const lead=side===(k===0&&p.combo===2?1:-1)
    local(name+'Shoulder',-height*4,-side*clamp(depth*13,-7,11),side*height*9)
-   goal.set(side*(lin?Math.max(.04,out):out),height,depth).multiplyScalar(upper.length+lower.length)
+   goal.set(side*(lin?Math.max(.04,out):c>=4?Math.max(-.23,out):out),height,depth).multiplyScalar(upper.length+lower.length)
    if(p.throwPose?.thrower){
     const v=p.throwPose.v
     const w=(.54+.46*ramp(v.n,0,4))*(1-ramp(v.n,18,24))
@@ -394,7 +394,7 @@ export function makeRig(c,i,obj,pivot,root,b,capsules,gravity,prop){
     goal.lerp(tip,play.grip)
    }
    const poseFlex=transform?flex*(ramp(p.transformTime,.69,.89)-ramp(p.transformTime,1.21,1.41)):0
-   pole.set(side*(lin?1.52:buff?1.38:star?.79:1),-1.14+.63*height,-.56)
+   pole.set(side*(lin?1.52:c>=4?1.23:buff?1.38:star?.79:1),-1.14+.63*height,-.56)
    if(poseFlex>0)pole.lerp(pin.set(side*1.8,-.51,-.21),poseFlex)
    if(receiver?.arms){
     const h=receiver.hands,w=side<0?0:3
@@ -421,12 +421,15 @@ export function makeRig(c,i,obj,pivot,root,b,capsules,gravity,prop){
    if(grip&&side<0){
     const fold=p.attempt||p.throwPose?1:receiver?.tuck!=null?1-receiver.tuck:p.state==='recover'?1-ramp(p.t,.01,.16):0
     grip.pose({elbow,absolute,local,aim,fanWeight:act?.fan??play?.fan??1,fold,angle:pose[11],twirl:time,grip:act?.grip||play?.grip||0,dt:dtPose,first:young,wind:act?.wind||play?.wind||0})
-   }else if(c===0||lin){
+   }else if(!star){
     const tension=(act?clamp(.14+.7*act.grip,.11,.89):lin&&play?.grip>.08?.39:lin?.12:clamp(.35+.46*p.charge+.14*react-.23*power+.046*swing+(receiver?.tension||0)*.43,.1,.91))*(1-palmPlant)
     const rake=c===0&&move?power*(lead?1:k===5||k===6?.92:.46):0
     for(let f=0;f<4;f++){
      const finger=name+'Hand'+fingers[f]
-     const bend=tension*(.78+.085*f)
+     const pointing=c===5&&side<0&&(portrait||k===6)
+     const roll=c===5&&k===0?.14*sin(moveU*6*pi+f*1.25):0
+     const curl=pointing?(f===0?.035:.74):c===4&&!move?.23:tension
+     const bend=clamp(curl*(.78+.085*f)+roll,.025,.93)
      // A raking hand leads with the index knuckle. The outer fingers
      // curl first, then reopen as the forearm decelerates.
      const hook=rake*(.74+.09*f+.11*sin(moveU*2*pi+f*.55))
@@ -467,7 +470,7 @@ export function makeRig(c,i,obj,pivot,root,b,capsules,gravity,prop){
   }
   gravity.value.set(time,drag*.046,.024+lift*.008,(pivot.position.y+p.y)/pivot.scale.y)
   inverse.copy(pivot.matrixWorld).invert()
-  if(lin)colliderNames.forEach((name,j)=>capsules[j].setFromMatrixPosition(b[name].matrixWorld).applyMatrix4(inverse))
+  if(lin||c>=4)colliderNames.forEach((name,j)=>capsules[j].setFromMatrixPosition(b[name].matrixWorld).applyMatrix4(inverse))
   for(const j of sides){
    const palm=j.handCenter
    palm.set(0,star?.071:.066,.009)

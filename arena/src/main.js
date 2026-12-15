@@ -309,14 +309,14 @@ function boot(){
   const chips=(key,name)=>`<button data-do="test ${key}">${icon('play')}${name}</button>`
   dialog('设置','OPTIONS',`<div class="settingsGrid"><section><h3>声音</h3>
     ${slider('master','总音量')}${slider('music','配乐')}${slider('effects','音效')}${slider('dialogue','人物台词')}${slider('announcer','英文裁判')}
-    <div class="tabs playback">${chips('2','林黛玉')}${chips('1','派大星')}${chips('0','八神庵')}${chips('3','诸葛亮')}${chips('4','篮球精灵')}${chips('5','直播机甲')}${chips('ref','裁判')}</div>
+    <div class="tabs playback">${chips('2','林黛玉')}${chips('1','派大星')}${chips('0','八神庵')}${chips('3','诸葛亮')}${chips('4','KUN')}${chips('5','五五开')}${chips('ref','裁判')}</div>
    </section><section><h3>画面与操作</h3>
    ${choice('画质','low',[false,true],['精细','流畅'],view,'screen')}
    ${choice('镜头','reduced',[false,true],['动感','平稳'],view,'screen')}
    ${choice('字幕','subtitles',[true,false],['开启','关闭'],view,'screen')}
    <div class="menu"><button data-do="controls">控制器</button><button data-do="sound">${sound.on?'静音':'开启声音'}</button><button data-do="fullscreen">全屏</button></div>
    </section></div>
-   <div class="voiceLink"><span>本机保存设置　·　内置语音为合成演绎</span><button data-do="voices">台词试听与替换　→</button></div>
+   <div class="voiceLink"><span>本机保存设置　·　原声剪辑与合成配音</span><button data-do="voices">台词试听与替换　→</button></div>
    <button class="confirm" data-do="close">完成</button>`,'settings')
  }
  function tactics(keys){

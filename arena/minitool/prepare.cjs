@@ -125,11 +125,11 @@ async function pack(id, save) {
     bind:Buffer.from(bind.buffer, bind.byteOffset, bind.byteLength).toString('base64'),
     length:idx.length, data:blob.toString('base64') }
   const m = g.materials[prim.material], pbr = m.pbrMetallicRoughness
-  const big = ['lin','iori','zhuge'].includes(id), bot = id==='cai'||id==='lu'
+  const big = id!=='star' && id!=='star2'
   for (const [type, spec, size, quality] of [
-    ['color',pbr.baseColorTexture, bot ? 128 : big ? 1440 : 864, bot ? 99 : big ? 86 : 82],
-    ['surface',pbr.metallicRoughnessTexture, bot ? 16 : big ? 448 : 256, 75],
-    ['normal',m.normalTexture,bot ? 16 : big ? 640 : 320, 81]
+    ['color',pbr.baseColorTexture, big ? 1152 : 800, big ? 82 : 80],
+    ['surface',pbr.metallicRoughnessTexture, big ? 288 : 224, 70],
+    ['normal',m.normalTexture,big ? 384 : 288, 74]
   ]) {
     const src = g.images[g.textures[spec.index].source]
     const bytes = image(slice(g.bufferViews[src.bufferView]), size, quality)

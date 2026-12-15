@@ -29,3 +29,6 @@ node_modules/
 # Local 60 fps masters exceed the GitHub file limit.
 /arena/Daiyu-vs-Patrick.mp4
 /arena/Daiyu-vs-Patrick-4K.mp4
+
+# Keep the source videos for local voice preparation out of releases.
+/ref/

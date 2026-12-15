@@ -123,7 +123,7 @@ export function settings(cfg){
   return `<div class="config">${toggle('游戏声音','sound',cfg.sound)}${toggle('背景音乐','music',cfg.music)}
   ${toggle('角色配音','voice',cfg.voice)}${toggle('英文裁判','ref',cfg.ref)}${toggle('台词字幕','subtitles',cfg.subtitles)}
   ${toggle('减少镜头晃动','steady',cfg.steady)}${toggle('高清画质','quality',cfg.quality)}
-  <p class="note">高清画质开启动态阴影和镜头光效。卡顿或发热时建议关闭。内置语音为合成配音。</p></div>`
+  <p class="note">高清画质开启动态阴影和镜头光效。卡顿或发热时建议关闭。原声剪辑与合成配音。</p></div>`
 }
 function health(c,i,cfg){
   return `<div class="fighter f${i}" data-fighter="${i}"><div class="who"><span>${badge(i,cfg)}</span> <b>${roster[c].name}</b><strong>100</strong></div>

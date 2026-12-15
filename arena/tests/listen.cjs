@@ -19,12 +19,22 @@ const {pathToFileURL}=require('node:url')
   await click('hear')
   await page.waitForFunction(()=>document.querySelector('#listenNow').textContent==='停止')
   await photo('lin')
-  let total=0
+  let total=0,originals=0
   for(let j=0;j<8;j++){
    await click('role '+j)
    const count=await page.locator('.recordLine').count()
    assert.equal(count,[18,19,13,18,18,18,18,26][j])
    total+=count
+   if(j>=4&&j<=6){
+    assert.equal(await page.locator('.recordArt h3').textContent(),['诸葛亮','KUN','五五开'][j-4])
+    const sources=await page.evaluate(()=>[...document.querySelectorAll('.recordLine')].map(button=>{
+     button.click()
+     return document.querySelector('#takeNote').textContent.split('　')[0]
+    }))
+    assert.equal(sources.filter(v=>v==='内置原声剪辑').length,3)
+    assert.equal(sources.filter(v=>v==='内置合成配音').length,15)
+    originals+=3
+   }
    if(j===1)await photo('star')
    if(j===7)await photo('ref')
    assert(await page.evaluate(()=>[...document.querySelectorAll('.recordLine')].every(button=>{
@@ -32,6 +42,7 @@ const {pathToFileURL}=require('node:url')
     return document.querySelector('#recordWords').innerText===button.querySelector('span').innerText
    })))
   }
+  assert.equal(originals,9)
   assert.equal(total,148)
   await click('role 7')
   const buf=Buffer.alloc(44+4800*2)

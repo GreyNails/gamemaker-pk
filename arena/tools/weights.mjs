@@ -1,5 +1,27 @@
 import fs from 'node:fs'
-for(const id of ['lin','iori','zhuge']){
+// Smooth seam masks in bind-space metres for the two one-piece scans.
+// Preserve the original skin weights. Mask channels are displacement, sleeves,
+// loose leg fabric and shirt. Hands, neck, shoes and exposed forearms stay rigid.
+function fade(lo,hi,x){
+ const t=Math.min(1,Math.max(0,(x-lo)/(hi-lo)))
+ return t*t*(3-2*t)
+}
+function streetwear(court,x,y,zone){
+ const [arm,fore,leg,torso]=zone
+ const cuff=court?fade(.677,.60,x):fade(.409,.355,x)
+ const sleeve=(arm+(court?fore:0))*fade(.18,.32,x)*cuff
+ const rise=court?.99:.88
+ const ankle=fade(court?.112:.136,court?.224:.252,y)
+ const pants=leg*ankle*fade(rise+.04,rise-.12,y)
+ const shirt=torso*fade(court?1.05:.84,court?1.13:.956,y)*fade(court?1.51:1.414,court?1.34:1.25,y)
+ const hem=fade(1.28,.9,y)
+ const motion=sleeve*(court?.158:.243)*fade(.18,court?.551:.347,x)
+   +pants*(court?.232:.095)*fade(rise,.34,y)+shirt*(court?.055:.147)*hem
+ return [motion,sleeve,pants*(court?.56:.34),shirt]
+}
+for(const id of ['lin','iori','zhuge','cai','lu']){
+ const modern=id==='cai'||id==='lu'
+
  const file='dist/media/'+id+'.glb',data=fs.readFileSync(file),len=data.readUInt32LE(12)
  const json=JSON.parse(data.subarray(20,20+len)),bin=data.subarray(28+len)
  const attr=json.meshes[0].primitives[0].attributes
@@ -17,9 +39,14 @@ for(const id of ['lin','iori','zhuge']){
  let stats=[0,0,0,0]
  for(let i=0;i<count;i++){
   const y=bin.readFloatLE(p+i*12+4)
-  let sum=0,mask=[0,0,0,0]
+  let sum=0,zone=[0,0,0,0],mask=[0,0,0,0]
   for(let q=0;q<4;q++){
    const n=i*4+q,v=bin.readFloatLE(w+n*4),key=names[bin.readUInt8(j+n)],factor=factors[key]
+   if(modern){
+    const part=key==='Arm'?0:key==='ForeArm'?1:/^(UpLeg|Leg)$/.test(key)?2:/(Hips|Spine[12]?)$/.test(key)?3:-1
+    if(part>=0)zone[part]+=v
+    continue
+   }
    if(!factor)continue
    const [a,k]=factor
    // Fade from the attachment seam to the free edge. Keep the knee straps taut.
@@ -29,7 +56,8 @@ for(const id of ['lin','iori','zhuge']){
    mask[0]+=v*a*(.4+.6*t*t*(3-2*t))
    mask[k]+=v
   }
-  mask[0]*=sum
+  if(modern)mask=streetwear(id==='cai',Math.abs(bin.readFloatLE(p+i*12)),y,zone)
+  else mask[0]*=sum
   for(let k=0;k<4;k++){
    let v=output[i*4+k]=Math.round(255*Math.min(1,mask[k]))
    stats[k]+=v>0

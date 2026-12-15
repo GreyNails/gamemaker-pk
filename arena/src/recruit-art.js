@@ -104,7 +104,10 @@ export function liveArt(fx,f,actors,t){
     orbit(fx,x,y+.94,z,.86,5,'edict',a,intro*4,.41)
    }
    if(c===4){
-    fx.prop('basket',r.x,r.y+.134,r.z+.054,.93*a,intro*8)
+    // Spin away from the face on both player sides.
+    const dx=r.x-h.head.x,dy=r.y-h.head.y
+    const avoid=1-ramp(Math.hypot(dx,dy),.12,.39)
+    fx.prop('basket',r.x+.051*d,r.y-.107-avoid*.178,r.z+.082,.92*a,intro*8)
     fx.prop('dial25',x-.52*d,y+1.51,z-.53,.77*a,-.21*d,.28*d)
    }
    if(c===5)orbit(fx,x,y+1.08,z,.71,17,'poker',a,intro*3,.92,true)
@@ -118,7 +121,7 @@ export function liveArt(fx,f,actors,t){
   if(k===0&&c===4){
    // Bounce between wrist and floor, always returning to the leading hand.
    const w=sin(pi*u),a=life(p.t,0,.04,m.duration-.065,m.duration)
-   fx.prop('basket',lead.x+d*(.091+.22*w),mix(lead.y-.11,y+.21,w),lead.z+.086,.87*a,d*t*16)
+   fx.prop('basket',lead.x+d*(.091+.22*w),mix(lead.y-.112,y+.128,w),lead.z+.086,.87*a,d*t*16)
   }
   if(k===1&&c===5)fx.prop('deck',x+.71*d,y+.63,z+.067,.91*load*(1-ramp(u,.48,.789)),.05*d,.37*d,.49)
   if(k===6){

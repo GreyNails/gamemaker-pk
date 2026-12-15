@@ -1,7 +1,7 @@
 import {dress,fabricSolver} from './fabric.js'
 import {plume} from './plume.js'
 import {makeRig} from './rig.js'
-import {T,group,oval,rod,ring,glow,add,pi,sin,soft,paint,batch,seedRandom} from './art.js'
+import {T,group,oval,cyl,rod,ring,glow,add,pi,sin,soft,paint,batch,seedRandom} from './art.js'
 import {asset,roster,colors} from './data.js'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {clone} from 'three/addons/utils/SkeletonUtils.js'
@@ -152,14 +152,54 @@ function defense(i){
  })
  return material
 }
+// Sample the ear, collar and hem in the bind pose, then follow each anchor's
+// bone. Segment lengths are evaluated from the pose, including in replays.
+function earphones(pivot,bones){
+ const wire=group(pivot),white='#f0f0e9',up=new T.Vector3(0,1,0)
+ const points=[],edges=[],dir=new T.Vector3(),inverse=new T.Matrix4()
+ function pin(name,x,y,z,slack=0){
+  const bone=bones[name],at=new T.Vector3(x,y,z)
+  const local=bone.worldToLocal(at.clone().applyMatrix4(pivot.matrixWorld))
+  points.push({bone,local,at,slack})
+  return at
+ }
+ function cable(a,b,r=.0022){edges.push({a,b,tube:cyl(wire,white,0,0,0,r,r,1,5)})}
+ const join=pin('Spine2',.012,1.292,.128,.007)
+ for(const sign of [-1,1]){
+  const ear=pin('Head',sign*.092,1.595,.017)
+  const stem=pin('Head',sign*.094,1.559,.023)
+  const neck=pin('Neck',sign*.086,1.464,.071,.006)
+  const collar=pin('Spine2',sign*.067,1.373,.109,.009)
+  points.find(pt=>pt.at===ear).bud=oval(wire,white,0,0,0,.012,.014,.011)
+  cable(ear,stem,.005);cable(stem,neck);cable(neck,collar);cable(collar,join)
+ }
+ const chest=pin('Spine1',.022,1.144,.144,.012)
+ const hem=pin('Spine',.069,1.019,.147,.019)
+ const loop=pin('Hips',.119,.895,.151,.017)
+ cable(join,chest);cable(chest,hem);cable(hem,loop);cable(loop,pin('Hips',.17,.921,.063))
+ return t=>{
+  inverse.copy(pivot.matrixWorld).invert()
+  for(const pt of points){
+   pt.at.copy(pt.local).applyMatrix4(pt.bone.matrixWorld).applyMatrix4(inverse)
+   pt.at.x+=pt.slack*sin(4.32*t-pt.at.y*5)
+   if(pt.bud)pt.bud.position.copy(pt.at)
+  }
+  for(const {a,b,tube} of edges){
+   tube.position.lerpVectors(a,b,.5)
+   tube.scale.y=dir.subVectors(b,a).length()
+   tube.quaternion.setFromUnitVectors(up,dir.normalize())
+  }
+ }
+}
+
 export async function actor(scene,c,i){
  const def=roster[c],root=group(scene)
  async function variant(id,height){
   const pivot=group(root),template=(await models[id]).scene,obj=clone(template)
-  pivot.scale.setScalar(height/[1.82,1.4,1.68,1.91,1.73,1.68][c]);pivot.add(obj)
+  pivot.scale.setScalar(height/[1.82,1.4,1.68,1.91,1.84,1.78][c]);pivot.add(obj)
   const capsules=Array.from({length:6},()=>new T.Vector3()),bones={},gravity={value:new T.Vector4()}
   obj.traverse(o=>{if(o.isBone)bones[normalName(o)]=o})
-  const solver=c===1||c>=4?null:fabricSolver(bones,pivot)
+  const solver=c===1?null:fabricSolver(bones,pivot)
   obj.traverse(o=>{
    if(o.isSkinnedMesh){
     o.frustumCulled=false
@@ -169,7 +209,9 @@ export async function actor(scene,c,i){
   })
   const prop=c===2?fan(bones.RightHand):c===3?plume(bones.RightHand):null
   const rig=makeRig(c,i,obj,pivot,root,bones,capsules,gravity,prop)
-  return {pivot,rig,solver,template,reset(){rig.reset();solver?.reset()}}
+  const phones=c===5?earphones(pivot,bones):null
+  const held=c===4?ball(root,.125):null
+  return {pivot,rig,solver,template,held,phones,reset(){rig.reset();solver?.reset()}}
  }
  const normal=await variant(def.id,def.h),power=c===1?await variant('star2',1.77):null
  let active=normal
@@ -202,6 +244,17 @@ export async function actor(scene,c,i){
   if(power&&p.transformTime!=null&&form===normal)power.rig.update(p,time,dt,portrait)
   active.rig.update(p,time,dt,portrait)
   active.solver?.update(time,dt)
+  active.phones?.(time)
+  if(active.held){
+   const ball=active.held
+   ball.visible=portrait
+   if(portrait){
+    root.worldToLocal(ball.position.copy(active.rig.anchors.left))
+    ball.position.y-=.102
+    ball.position.z+=.069
+    ball.rotation.y=time*.37
+   }
+  }
   const air=p.ground<0,breathe=sin(time*3.6+i)
   const guard=p.guard,superMove=p.move?.k===6,hit=p.state==='hit'
   shadow.visible=!air;marker.visible=!air;charge.visible=p.charge>0||p.energy>=100

@@ -13,8 +13,8 @@ const forms=[
  {id:'star',c:1,phase:1,title:'派大星原形'},
  {id:'star2',c:1,phase:2,title:'派大星肌肉'},
  {id:'zhuge',c:3,phase:1,title:'诸葛亮'},
- {id:'cai',c:4,phase:1,title:'篮球精灵'},
- {id:'lu',c:5,phase:1,title:'直播机甲'}
+ {id:'cai',c:4,phase:1,title:'KUN'},
+ {id:'lu',c:5,phase:1,title:'五五开'}
 ]
 
 async function sample({id,c,phase,title}){
@@ -237,7 +237,7 @@ function notes(items){
   '| '+c.name+' | '+c.end+' | '+(c.end/60).toFixed(2)+' 秒 |').join('\n')).join('\n\n')
  return `# 次元擂台 · 角色动作库
 
-七个独立 GLB 文件包含实战模型、材质、蒙皮和 ${items.reduce((n,it)=>n+it.clips.length,0)} 段中文动作。每段从第 0 帧开始，每秒采样 60 次。诸葛亮使用游戏版 Meshy 模型。cai.glb 是篮球精灵，lu.glb 是直播机甲，两者均为原创机械角色。
+七个独立 GLB 文件包含实战模型、材质、蒙皮和 ${items.reduce((n,it)=>n+it.clips.length,0)} 段中文动作。每段从第 0 帧开始，每秒采样 60 次。诸葛亮、KUN（cai.glb）、五五开（lu.glb）均使用游戏版 Meshy 模型。
 
 ## 在 Blender 中选招
 

@@ -1,8 +1,8 @@
 // Local joint targets, solved by the existing two-bone IK layer. A loose sleeve
-// needs outward elbow room. The two small bots use a much lower centre of mass.
+// needs outward elbow room. Set a low crossover stance and a taller, off-centre keyboard guard.
 const poise=[1,-13,3,.1,-.04,.37,-.45,.61,.44,-.59,.28,-9]
-const set=[12,-18,-6,.38,.19,.25,-.51,.55,.02,-.13,.68,12]
-const boot=[7,6,1,.28,-.14,.35,-.28,.53,.18,-.22,.51,4]
+const set=[9,-17,-4,.32,.12,.22,-.57,.48,.12,-.26,.62,6]
+const boot=[6,12,-3,.22,-.09,.21,-.12,.58,.24,-.52,.31,-4]
 export const rests=[poise,set,boot]
 const consult=[5,-24,4,.33,-.22,.17,-.24,.59,.32,-.43,.42,24]
 const signal=[-7,11,-4,.12,.15,.46,.37,.66,.49,-.52,.02,39]

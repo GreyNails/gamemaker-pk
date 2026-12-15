@@ -6,7 +6,7 @@ import os
 root = Path(__file__).resolve().parents[1]
 archive = root/'Rift-Rumble.zip'
 tmp = root/'Rift-Rumble.zip.part'
-files = ['Rift-Rumble.html','windows_multikey.py','README.md','设计.md','新增角色.md','Voice-Check.mp3',
+files = ['Rift-Rumble.html','windows_multikey.py','README.md','设计.md','新增角色.md','Voice-Check.mp3','Roster-Voices.mp3',
          'fonts/cinzel-OFL.txt','fonts/mashanzheng-OFL.txt','dist/three-LICENSE.txt'
          ]+['dist/media/stage%d.jpg'%i for i in range(3)]
 with ZipFile(tmp,'w',compression=ZIP_DEFLATED,compresslevel=6) as z:

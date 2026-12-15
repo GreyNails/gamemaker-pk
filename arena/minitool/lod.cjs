@@ -3,7 +3,7 @@
 // edges in flat areas first, measuring normal, UV and cloth-channel error too.
 const {MeshoptSimplifier:simplifier}=require('meshoptimizer')
 const assert=require('node:assert/strict')
-const budget={lin:54100,iori:54100,zhuge:55500,star:33200,star2:38500}
+const budget={lin:44000,iori:44000,zhuge:47000,star:30000,star2:33000,cai:42700,lu:41400}
 const ids=['lin','iori','star','star2','zhuge','cai','lu']
 async function mobileIndices(id,read,prim){
  const original=read(prim.indices)
